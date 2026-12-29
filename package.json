@@ -1,0 +1,33 @@
+{
+  "name": "deadlock-planner-v2",
+  "private": true,
+  "version": "2.0.0-alpha.0",
+  "displayVersion": "2.0-alpha.0",
+  "description": "Deadlock Planner 2.0 桌面教练",
+  "type": "module",
+  "main": "app/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "studio": "electron . --studio",
+    "demo": "node demo.mjs",
+    "test": "node --test *.test.mjs tests/*.test.mjs",
+    "test:desktop": "node scripts/agent-ui-test.mjs",
+    "test:agent": "node evaluate.mjs --offline",
+    "eval": "node evaluate.mjs",
+    "export:langsmith": "node export-langsmith.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1",
+    "esbuild": "0.25.12"
+  },
+  "dependencies": {
+    "@langchain/core": "1.5.7",
+    "@langchain/langgraph": "1.8.2",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "langsmith": "0.16.2",
+    "zod": "4.6.7"
+  }
+}

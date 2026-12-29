@@ -1,0 +1,722 @@
+{
+  "mode": "offline-fixture",
+  "hashes": {
+    "graph": "91ed77d3da5dcc01e29fa23eb15786c40aa4adf2313beae978e32d7d79ee75be",
+    "optimized": "99143b0877d40b0e8927770868dbafee0a47bf9b9b1a622ad6fbcecb9b25262d"
+  },
+  "model": null,
+  "limits": null,
+  "source": "standard broadcast snapshots, no personal history",
+  "timing": "controller.start to overlay double requestAnimationFrame, excludes trigger schedule",
+  "pairs": [
+    {
+      "id": "G1-360",
+      "version": 6916,
+      "sec": 357,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": false,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 21.41319999999996,
+        "modelMs": 0.8058000000000902,
+        "publishMs": 40.78649999999993,
+        "hudMs": 62.056699999999864,
+        "localMs": 61.250899999999774,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 21.41319999999996,
+            "submit": false,
+            "bytes": 34577,
+            "ms": 0.7690000000000055
+          },
+          {
+            "offsetMs": 29.60649999999987,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.036800000000084765
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 35274
+      },
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": false,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 19.497399999999743,
+        "modelMs": 0.4311999999999898,
+        "publishMs": 33.54269999999997,
+        "hudMs": 51.32559999999967,
+        "localMs": 50.89439999999968,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 19.497399999999743,
+            "submit": false,
+            "bytes": 34755,
+            "ms": 0.4311999999999898
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 34755
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G1-900",
+      "version": 6916,
+      "sec": 885,
+      "first": "optimized",
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 3.6671000000001186,
+        "modelMs": 0.5199999999999818,
+        "publishMs": 10.022500000000036,
+        "hudMs": 11.469100000000253,
+        "localMs": 10.949100000000271,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 3.6671000000001186,
+            "submit": false,
+            "bytes": 34186,
+            "ms": 0.5199999999999818
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 34186
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 3.6554000000000997,
+        "modelMs": 0.49770000000035,
+        "publishMs": 11.270400000000336,
+        "hudMs": 14.602200000000266,
+        "localMs": 14.104499999999916,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 3.6554000000000997,
+            "submit": false,
+            "bytes": 34020,
+            "ms": 0.46900000000005093
+          },
+          {
+            "offsetMs": 7.416999999999916,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.028700000000299042
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 34717
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G1-1500",
+      "version": 6916,
+      "sec": 1497,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 4.483799999999974,
+        "modelMs": 0.4499000000000706,
+        "publishMs": 10.272500000000036,
+        "hudMs": 16.270500000000084,
+        "localMs": 15.820600000000013,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 4.483799999999974,
+            "submit": false,
+            "bytes": 32710,
+            "ms": 0.426600000000235
+          },
+          {
+            "offsetMs": 7.6413000000002285,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.023299999999835563
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 33407
+      },
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 3.7260000000001128,
+        "modelMs": 0.5572999999999411,
+        "publishMs": 8.957000000000335,
+        "hudMs": 10.54130000000032,
+        "localMs": 9.984000000000378,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 3.7260000000001128,
+            "submit": false,
+            "bytes": 32884,
+            "ms": 0.5572999999999411
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 32884
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G2-360",
+      "version": 6916,
+      "sec": 357,
+      "first": "optimized",
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 2.270299999999679,
+        "modelMs": 0.43659999999999854,
+        "publishMs": 6.28690000000006,
+        "hudMs": 8.161299999999756,
+        "localMs": 7.724699999999757,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 2.270299999999679,
+            "submit": false,
+            "bytes": 34196,
+            "ms": 0.43659999999999854
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 34196
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.345800000000054,
+        "modelMs": 0.4153999999998632,
+        "publishMs": 6.673499999999876,
+        "hudMs": 10.772300000000087,
+        "localMs": 10.356900000000223,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.345800000000054,
+            "submit": false,
+            "bytes": 34083,
+            "ms": 0.3939999999997781
+          },
+          {
+            "offsetMs": 4.740800000000036,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.02140000000008513
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 34780
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G2-900",
+      "version": 6916,
+      "sec": 897,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.330199999999877,
+        "modelMs": 0.5073999999999614,
+        "publishMs": 7.322699999999713,
+        "hudMs": 15.297399999999925,
+        "localMs": 14.789999999999964,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.330199999999877,
+            "submit": false,
+            "bytes": 34943,
+            "ms": 0.48549999999977445
+          },
+          {
+            "offsetMs": 5.230099999999766,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.021900000000186992
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 35640
+      },
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 2.484400000000278,
+        "modelMs": 0.38799999999991996,
+        "publishMs": 6.256000000000313,
+        "hudMs": 11.47880000000032,
+        "localMs": 11.0908000000004,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 2.484400000000278,
+            "submit": false,
+            "bytes": 31895,
+            "ms": 0.38799999999991996
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 31895
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G2-1500",
+      "version": 6916,
+      "sec": 1494,
+      "first": "optimized",
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 2.3688999999999396,
+        "modelMs": 0.3735999999998967,
+        "publishMs": 5.710599999999886,
+        "hudMs": 8.277999999999793,
+        "localMs": 7.904399999999896,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 2.3688999999999396,
+            "submit": false,
+            "bytes": 32206,
+            "ms": 0.3735999999998967
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 32206
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 3.702400000000125,
+        "modelMs": 0.5174999999999272,
+        "publishMs": 9.140100000000075,
+        "hudMs": 14.747100000000046,
+        "localMs": 14.229600000000119,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 3.702400000000125,
+            "submit": false,
+            "bytes": 32055,
+            "ms": 0.49290000000019063
+          },
+          {
+            "offsetMs": 7.021100000000388,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.02459999999973661
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 32752
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G3-360",
+      "version": 6965,
+      "sec": 359,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.9259000000001834,
+        "modelMs": 0.4072999999998501,
+        "publishMs": 7.086800000000039,
+        "hudMs": 13.44399999999996,
+        "localMs": 13.03670000000011,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.9259000000001834,
+            "submit": false,
+            "bytes": 32118,
+            "ms": 0.39059999999972206
+          },
+          {
+            "offsetMs": 5.373700000000099,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.016700000000128057
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 32815
+      },
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 2.4932999999996355,
+        "modelMs": 0.37570000000005166,
+        "publishMs": 6.149399999999787,
+        "hudMs": 9.12019999999984,
+        "localMs": 8.744499999999789,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 2.4932999999996355,
+            "submit": false,
+            "bytes": 32332,
+            "ms": 0.37570000000005166
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 32332
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G3-900",
+      "version": 6965,
+      "sec": 899,
+      "first": "optimized",
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 2.9734999999996035,
+        "modelMs": 0.5270000000000437,
+        "publishMs": 6.8409999999998945,
+        "hudMs": 8.008100000000013,
+        "localMs": 7.481099999999969,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 2.9734999999996035,
+            "submit": false,
+            "bytes": 33726,
+            "ms": 0.5270000000000437
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 33726
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.7527000000000044,
+        "modelMs": 0.5962000000004082,
+        "publishMs": 7.454600000000028,
+        "hudMs": 10.534400000000005,
+        "localMs": 9.938199999999597,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.7527000000000044,
+            "submit": false,
+            "bytes": 33518,
+            "ms": 0.5738000000001193
+          },
+          {
+            "offsetMs": 5.428199999999833,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.022400000000288856
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 34215
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    },
+    {
+      "id": "G3-1500",
+      "version": 6965,
+      "sec": 1499,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.9438999999997577,
+        "modelMs": 0.48030000000017026,
+        "publishMs": 7.560199999999895,
+        "hudMs": 14.94419999999991,
+        "localMs": 14.46389999999974,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.9438999999997577,
+            "submit": false,
+            "bytes": 34269,
+            "ms": 0.44780000000037035
+          },
+          {
+            "offsetMs": 5.505900000000111,
+            "submit": true,
+            "bytes": 697,
+            "ms": 0.03249999999979991
+          }
+        ],
+        "failures": [],
+        "localSubmission": false,
+        "bytes": 34966
+      },
+      "optimized": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 1,
+        "firstRequestMs": 3.660899999999856,
+        "modelMs": 0.4974000000001979,
+        "publishMs": 7.78899999999976,
+        "hudMs": 11.488800000000083,
+        "localMs": 10.991399999999885,
+        "calls": 1,
+        "requests": [
+          {
+            "offsetMs": 3.660899999999856,
+            "submit": false,
+            "bytes": 34478,
+            "ms": 0.4974000000001979
+          }
+        ],
+        "failures": [],
+        "localSubmission": true,
+        "bytes": 34478
+      },
+      "sameInput": true,
+      "sameFirstRequest": false,
+      "sameScenario": true
+    }
+  ],
+  "comparison": "Released auto graph vs optimized auto graph. Same input digest, roster and legal choices. Request bodies may differ.",
+  "bytes": "UTF-8 JSON of {messages,tools}",
+  "summary": {
+    "attempted": 9,
+    "paired": 9,
+    "graph": {
+      "attempted": 9,
+      "published": 9,
+      "firstRequestMs": {
+        "n": 9,
+        "mean": 5.17,
+        "p50": 2.94,
+        "p95": 21.41
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": 0.52,
+        "p50": 0.5,
+        "p95": 0.81
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": 11.95,
+        "p50": 7.56,
+        "p95": 40.79
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": 19.19,
+        "p50": 14.75,
+        "p95": 62.06
+      },
+      "localMs": {
+        "n": 9,
+        "mean": 18.67,
+        "p50": 14.23,
+        "p95": 61.25
+      },
+      "calls": {
+        "n": 9,
+        "mean": 2,
+        "p50": 2,
+        "p95": 2
+      },
+      "bytes": {
+        "n": 9,
+        "mean": 34285.11,
+        "p50": 34717,
+        "p95": 35640
+      }
+    },
+    "optimized": {
+      "attempted": 9,
+      "published": 9,
+      "firstRequestMs": {
+        "n": 9,
+        "mean": 4.79,
+        "p50": 2.97,
+        "p95": 19.5
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": 0.46,
+        "p50": 0.44,
+        "p95": 0.56
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": 10.17,
+        "p50": 6.84,
+        "p95": 33.54
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": 14.43,
+        "p50": 10.54,
+        "p95": 51.33
+      },
+      "localMs": {
+        "n": 9,
+        "mean": 13.97,
+        "p50": 9.98,
+        "p95": 50.89
+      },
+      "calls": {
+        "n": 9,
+        "mean": 1,
+        "p50": 1,
+        "p95": 1
+      },
+      "bytes": {
+        "n": 9,
+        "mean": 33406.44,
+        "p50": 33726,
+        "p95": 34755
+      }
+    },
+    "optimizedMinusGraph": {
+      "firstRequestMs": {
+        "n": 9,
+        "mean": -0.38,
+        "p50": -0.08,
+        "p95": 0.72
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": -0.06,
+        "p50": -0.03,
+        "p95": 0.11
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": -1.78,
+        "p50": -1.07,
+        "p95": 0.23
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": -4.76,
+        "p50": -3.82,
+        "p95": -2.53
+      },
+      "localMs": {
+        "n": 9,
+        "mean": -4.69,
+        "p50": -3.7,
+        "p95": -2.46
+      },
+      "calls": {
+        "n": 9,
+        "mean": -1,
+        "p50": -1,
+        "p95": -1
+      },
+      "bytes": {
+        "n": 9,
+        "mean": -878.67,
+        "p50": -523,
+        "p95": -483
+      }
+    }
+  }
+}

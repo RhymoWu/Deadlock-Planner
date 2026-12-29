@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {watchOverwolf,readNative,describe} from './overwolf.mjs';
+import {createReceiver,summaries} from '../gep.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const tmp=fs.mkdtempSync(path.join(root,'ow-test-'));
+const file=path.join(tmp,'gep','native.json');
+fs.mkdirSync(path.dirname(file));
+try {
+  const load=name=>fs.readFileSync(new URL('../overwolf/'+name,import.meta.url),'utf8');
+  const manifest=JSON.parse(load('manifest.json'));
+  assert.deepEqual(manifest.data.game_events,[24482]);
+  assert.deepEqual(manifest.data.game_targeting.game_ids,[24482]);
+  assert(manifest.permissions.includes('GameInfo'));
+  assert(manifest.permissions.includes('FileSystem'));
+  const replay=createReceiver();
+  const flat={gameId:24482,feature:'match_info',key:'roster_8',value:'{"hero_id":13,"assist":3,"souls":0,"player_name":"private"}'};
+  assert(replay.accept(flat));
+  assert.deepEqual(replay.state.roster[8],{hero_id:13,assists:3,souls:0});
+  assert(!replay.accept({...flat,gameId:555}));
+  assert(!replay.accept({...flat,feature:'unrelated'}));
+  const nested={feature:'match_info',info:JSON.stringify({match_info:{roster_8:flat.value,items_8:'{"items":[{"id":17}]}'}})};
+  assert.equal(summaries(nested).length,2);
+  assert(replay.accept(nested));
+  assert(replay.accept({events:[{name:'kill'},{name:'game_paused',data:'false'}]},'events'));
+  assert.equal(replay.state.events.kill,1);
+  assert.equal(replay.state.paused,false);
+  assert(!JSON.stringify(replay.state).includes('private'));
+  const log=[],timers=[],elements={};
+  const poll=watchOverwolf(tmp,{log:v=>log.push(v)});
+  const signal=()=>({addListener(fn){this.emit=fn}});
+  const events={onNewEvents:signal(),onError:signal(),onInfoUpdates2:signal()};
+  let game={classId:24482,isRunning:false},sub,now=1797760300000,info={};
+  events.setRequiredFeatures=(features,cb)=>{
+    assert.deepEqual([...features],['game_info','match_info']);sub=cb;
+  };
+  events.getInfo=cb=>cb({success:true,res:info});
+  const games={events,onGameInfoUpdated:signal(),getRunningGameInfo2:cb=>cb(game)};
+  const io={enums:{eEncoding:{UTF8:'UTF8'}},writeFileContents(target,content,enc,uac,cb){
+    assert.equal(target,file);assert.equal(enc,'UTF8');assert.equal(uac,false);
+    fs.writeFileSync(file,content);cb({success:true});
+  }};
+  const make=()=>({children:[],append(el){this.children.push(el)},replaceChildren(){this.children=[]}});
+  const document={getElementById:k=>elements[k]??=make(),createElement:make};
+  const context=vm.createContext({document,overwolf:{games,io},PlannerConfig:{output:file,heroes:{},items:{}},
+    Date:class extends Date{static now(){return now}},setInterval:(fn,delay)=>{timers[delay]=fn}});
+  vm.runInContext(load('session.js'),context);
+  vm.runInContext(load('app.js'),context);
+  const tick=()=>{now+=500;timers[400]();return poll(now)};
+  const read=()=>readNative(tmp,now);
+  assert.equal(read().status,'waiting');
+  assert(!fs.existsSync(path.join(tmp,'gep','latest.json')));
+  games.onGameInfoUpdated.emit({gameInfo:{classId:1,isRunning:true}});
+  assert(!sub);
+  game={id:244821,isRunning:true};games.onGameInfoUpdated.emit({gameInfo:game});
+  sub({success:false,error:'private'});tick();assert.equal(read().status,'failed');
+  now+=16000;timers[3000]();
+  const roster={match_id:'123456786',items_1:JSON.stringify({items:[]})};
+  for(let i=1;i<=12;i++)roster['roster_'+i]=JSON.stringify({hero_id:10+i,team_id:i<=6?2:3,player_name:'private',
+    steam_id:'76561199999999999',is_local:i===3,kills:0,assist:4,souls:450});
+  info={match_info:roster,game_info:{game_mode:'{"game_mode":"Normal"}',phase:'GameInProgress'}};
+  sub({success:true,supportedFeatures:['game_info','match_info']});
+  assert.equal(tick(),123456786);
+  assert.equal(elements.players.children.length,12);
+  assert.deepEqual(read().counts,{heroes:12,expected:12,itemSlots:1,nonempty:0,paired:0,local:'3',changes:0});
+  assert.equal(read().roster[3].assists,4);
+  assert.deepEqual(read().receipts,{info:0,events:0,snapshot:1});
+  events.onNewEvents.emit({events:[{name:'match_clock',data:'12:14'}]});
+  events.onInfoUpdates2.emit({info:{match_info:{items_3:JSON.stringify({player_name:'private',items:[{id:4000000012,enhanced:true}]})}}});
+  const updates={};
+  for(let i=1;i<=12;i++)updates['items_'+i]={items:[{id:i+15}]};
+  events.onInfoUpdates2.emit({info:{match_info:updates}});
+  events.onInfoUpdates2.emit({info:{match_info:updates}});
+  events.onInfoUpdates2.emit({gameId:24482,key:'roster_3',data:'{"kills":2}'});
+  events.onInfoUpdates2.emit({gameId:555,key:'items_3',value:{items:[]}});
+  tick();
+  assert.equal(read().clock,'12:14');
+  assert.deepEqual(read().receipts,{info:4,events:1,snapshot:1});
+  assert.equal(read().counts.paired,12);
+  assert.equal(read().counts.changes,2);
+  assert.equal(read().roster[3].kills,2);
+  assert.equal(read().items[3][0].id,18);
+  assert.match(describe(read()),/英雄 12\/12/);
+  events.onInfoUpdates2.emit({key:'items_3',data:'malformed'});tick();
+  assert.equal(read().invalid,1);
+  assert.equal(read().items[3][0].id,18);
+  const old=read().session;
+  events.onNewEvents.emit({events:[{name:'match_end'}]});tick();
+  assert(read().ended);
+  events.onInfoUpdates2.emit({info:{match_info:{match_id:123456787}}});tick();
+  assert.notEqual(read().session,old);
+  assert.equal(read().counts.heroes,0);
+  assert.equal(read().counts.itemSlots,0);
+  assert.equal(readNative(tmp,now+9000),null);
+  games.onGameInfoUpdated.emit({gameInfo:{isRunning:false,classId:24482}});tick();
+  assert.equal(read().status,'closed');
+  assert(fs.existsSync(path.join(tmp,'gep',old+'.jsonl')));
+  for(const name of fs.readdirSync(path.dirname(file))){
+    const content=fs.readFileSync(path.join(tmp,'gep',name),'utf8');
+    assert(!/76561199999999999|private|player_name|steam_id/.test(content));
+    if(name.endsWith('.jsonl'))for(const line of content.trim().split('\n'))JSON.parse(line);
+  }
+  fs.writeFileSync(file,'{"partial":');assert.equal(read(),null);
+  console.log('PASS simulated Native GEP: registration, 12 heroes, empty and populated inventories, item changes, isolation, redaction, stale/partial snapshots');
+}finally{
+  assert.equal(path.dirname(tmp),path.resolve(root));
+  assert(path.basename(tmp).startsWith('ow-test-'));
+  fs.rmSync(tmp,{recursive:true,force:true});
+}

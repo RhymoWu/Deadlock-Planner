@@ -1,0 +1,5876 @@
+{
+  "version": 6915,
+  "heroes": [
+    {
+      "id": 1,
+      "name": "炽焱",
+      "items": {
+        "weapon_primary": "citadel_weapon_inferno_set",
+        "weapon_melee": "ability_melee_inferno",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_incendiary_projectile",
+        "signature2": "ability_flame_dash",
+        "signature3": "ability_afterburn",
+        "signature4": "ability_fire_bomb"
+      }
+    },
+    {
+      "id": 2,
+      "name": "柒",
+      "items": {
+        "weapon_primary": "citadel_weapon_gigawatt_set",
+        "weapon_melee": "citadel_ability_melee_gigawatt",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_lightning_ball",
+        "signature2": "citadel_ability_static_charge",
+        "signature3": "ability_power_surge",
+        "signature4": "citadel_ability_storm_cloud"
+      }
+    },
+    {
+      "id": 3,
+      "name": "薇妲",
+      "items": {
+        "weapon_primary": "citadel_weapon_hornet_set",
+        "weapon_melee": "citadel_ability_melee_hornet",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_hornet_chain",
+        "signature2": "citadel_ability_hornet_leap",
+        "signature3": "citadel_ability_hornet_sting",
+        "signature4": "citadel_ability_hornet_snipe"
+      }
+    },
+    {
+      "id": 4,
+      "name": "盖斯特夫人",
+      "items": {
+        "weapon_primary": "citadel_weapon_ghost_set",
+        "weapon_melee": "ability_melee_ghost",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_blood_bomb",
+        "signature2": "ability_life_drain",
+        "signature3": "ability_blood_shards",
+        "signature4": "ability_health_swap"
+      }
+    },
+    {
+      "id": 6,
+      "name": "亚伯兰",
+      "items": {
+        "weapon_primary": "citadel_weapon_bull_set",
+        "weapon_melee": "citadel_ability_melee_bull",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_bull_heal",
+        "signature2": "citadel_ability_bull_charge",
+        "signature3": "citadel_ability_passive_beefy",
+        "signature4": "citadel_ability_bull_leap"
+      }
+    },
+    {
+      "id": 7,
+      "name": "灵魅",
+      "items": {
+        "weapon_primary": "citadel_weapon_wraith_set",
+        "weapon_melee": "citadel_ability_melee_wraith",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_card_toss",
+        "signature2": "citadel_ability_projectmind",
+        "signature3": "citadel_ability_wraith_rapidfire",
+        "signature4": "citadel_ability_psychic_lift"
+      }
+    },
+    {
+      "id": 8,
+      "name": "麦金妮",
+      "items": {
+        "weapon_primary": "citadel_weapon_engineer_set",
+        "weapon_melee": "citadel_ability_melee_engineer",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_shieldedsentry",
+        "signature2": "citadel_ability_mobile_resupply",
+        "signature3": "citadel_ability_fissure_wall",
+        "signature4": "citadel_ability_rocket_barrage"
+      }
+    },
+    {
+      "id": 10,
+      "name": "悖论",
+      "items": {
+        "weapon_primary": "citadel_weapon_chrono_set",
+        "weapon_melee": "citadel_ability_melee_chrono",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_chrono_pulse_grenade",
+        "signature2": "citadel_ability_chrono_time_wall",
+        "signature3": "citadel_ability_chrono_kinetic_carbine",
+        "signature4": "citadel_ability_chrono_swap"
+      }
+    },
+    {
+      "id": 11,
+      "name": "奇能",
+      "items": {
+        "weapon_primary": "citadel_weapon_sumo_set",
+        "weapon_melee": "citadel_ability_melee_sumo",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_stomp",
+        "signature2": "citadel_ability_void_sphere",
+        "signature3": "citadel_ability_nikuman",
+        "signature4": "citadel_ability_self_vacuum"
+      }
+    },
+    {
+      "id": 12,
+      "name": "开尔文",
+      "items": {
+        "weapon_primary": "citadel_weapon_kelvin_set",
+        "weapon_melee": "ability_melee_kelvin",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_ice_grenade",
+        "signature2": "ability_icepath",
+        "signature3": "ability_icebeam",
+        "signature4": "ability_ice_dome"
+      }
+    },
+    {
+      "id": 13,
+      "name": "岚梦",
+      "items": {
+        "weapon_primary": "citadel_weapon_haze_set",
+        "weapon_melee": "ability_melee_haze",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_sleep_dagger",
+        "signature2": "ability_smoke_bomb",
+        "signature3": "ability_stacking_damage",
+        "signature4": "ability_bullet_flurry"
+      }
+    },
+    {
+      "id": 14,
+      "name": "哈雷黛",
+      "items": {
+        "weapon_primary": "citadel_weapon_astro_set",
+        "weapon_melee": "ability_melee_astro",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_explosive_barrel",
+        "signature2": "ability_bounce_pad",
+        "signature3": "ability_crackshot",
+        "signature4": "ability_gravity_lasso"
+      }
+    },
+    {
+      "id": 15,
+      "name": "比波普",
+      "items": {
+        "weapon_primary": "citadel_weapon_bebop_set",
+        "weapon_melee": "citadel_ability_melee_bebop",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_uppercut",
+        "signature2": "citadel_ability_sticky_bomb",
+        "signature3": "citadel_ability_hook",
+        "signature4": "citadel_ability_bebop_laser_beam"
+      }
+    },
+    {
+      "id": 16,
+      "name": "卡厉可",
+      "items": {
+        "weapon_primary": "citadel_weapon_nano_set",
+        "weapon_melee": "ability_melee_nano",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_nano_clustergrenade",
+        "signature2": "ability_nano_dash",
+        "signature3": "ability_nano_catform",
+        "signature4": "ability_nano_shadow_pulse"
+      }
+    },
+    {
+      "id": 17,
+      "name": "灰爪",
+      "items": {
+        "weapon_primary": "citadel_weapon_archer_set",
+        "weapon_melee": "ability_melee_archer",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_charged_shot",
+        "signature2": "ability_power_jump",
+        "signature3": "ability_immobilize_trap",
+        "signature4": "ability_guided_arrow"
+      }
+    },
+    {
+      "id": 18,
+      "name": "莫克双雄",
+      "items": {
+        "weapon_primary": "citadel_weapon_digger_set",
+        "weapon_melee": "ability_melee_digger",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_intimidate",
+        "signature2": "ability_burrow",
+        "signature3": "ability_throw_sand",
+        "signature4": "ability_ult_combo"
+      }
+    },
+    {
+      "id": 19,
+      "name": "希弗",
+      "items": {
+        "weapon_primary": "citadel_weapon_shiv_set",
+        "weapon_melee": "citadel_ability_melee_shiv",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "weapon_secondary": "citadel_weapon_shiv_alt",
+        "signature1": "citadel_ability_shiv_dagger",
+        "signature2": "citadel_ability_shiv_dash",
+        "signature3": "citadel_ability_shiv_defer_damage",
+        "signature4": "citadel_ability_shiv_killing_blow"
+      }
+    },
+    {
+      "id": 20,
+      "name": "青藤",
+      "items": {
+        "weapon_primary": "citadel_weapon_tengu_set",
+        "weapon_melee": "citadel_ability_melee_tengu",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_tengu_urn",
+        "signature2": "citadel_ability_tangotether",
+        "signature3": "citadel_ability_tengu_stone_form",
+        "signature4": "citadel_ability_tengu_airlift"
+      }
+    },
+    {
+      "id": 25,
+      "name": "沃督",
+      "items": {
+        "weapon_primary": "citadel_weapon_warden_set",
+        "weapon_melee": "citadel_ability_melee_warden",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_warden_crowd_control",
+        "signature2": "ability_warden_high_alert",
+        "signature3": "ability_warden_lock_down",
+        "signature4": "ability_warden_riot_protocol"
+      }
+    },
+    {
+      "id": 27,
+      "name": "大和",
+      "items": {
+        "weapon_primary": "citadel_weapon_yamato_set",
+        "weapon_melee": "ability_melee_yamato",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "weapon_secondary": "citadel_weapon_yamato_alt",
+        "signature1": "citadel_ability_power_slash",
+        "signature2": "citadel_ability_flying_strike",
+        "signature3": "citadel_ability_healing_slash",
+        "signature4": "citadel_ability_infinity_slash"
+      }
+    },
+    {
+      "id": 31,
+      "name": "劳什",
+      "items": {
+        "weapon_primary": "citadel_weapon_lash_set",
+        "weapon_melee": "ability_melee_lash",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "citadel_ability_lash_down_strike",
+        "signature2": "citadel_ability_lash",
+        "signature3": "ability_lash_flog",
+        "signature4": "citadel_ability_lash_ultimate"
+      }
+    },
+    {
+      "id": 35,
+      "name": "魔液",
+      "items": {
+        "weapon_primary": "citadel_weapon_viscous_set",
+        "weapon_melee": "ability_melee_viscous",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "viscous_goo_grenade",
+        "signature2": "viscous_restorative_goo",
+        "signature3": "viscous_telepunch",
+        "signature4": "viscous_goo_bowling_ball",
+        "weapon_secondary": "citadel_weapon_viscous_set_2"
+      }
+    },
+    {
+      "id": 50,
+      "name": "口袋",
+      "items": {
+        "weapon_primary": "citadel_weapon_synth_set",
+        "weapon_melee": "citadel_ability_melee_genericperson",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "synth_barrage",
+        "signature2": "synth_plasma_flux",
+        "signature3": "synth_pulse",
+        "signature4": "synth_affliction"
+      }
+    },
+    {
+      "id": 52,
+      "name": "蜃景",
+      "items": {
+        "weapon_primary": "citadel_weapon_mirage_set",
+        "weapon_melee": "ability_melee_mirage",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "mirage_fire_beetles",
+        "signature2": "mirage_tornado",
+        "signature3": "mirage_sand_phantom",
+        "signature4": "mirage_teleport"
+      }
+    },
+    {
+      "id": 58,
+      "name": "蝰邪",
+      "items": {
+        "weapon_primary": "citadel_weapon_viper_set",
+        "weapon_melee": "ability_melee_viper",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_viper_debuffdagger",
+        "signature2": "ability_viper_venom",
+        "signature3": "ability_viper_snakedash",
+        "signature4": "ability_viper_petrifybola"
+      }
+    },
+    {
+      "id": 60,
+      "name": "无双魔术师",
+      "items": {
+        "weapon_primary": "citadel_weapon_magician_set",
+        "weapon_melee": "ability_melee_magician",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_magician_magicbolt",
+        "signature2": "ability_magician_cloneturret",
+        "signature3": "ability_magician_animalhexarea",
+        "signature4": "ability_magician_copyult"
+      }
+    },
+    {
+      "id": 63,
+      "name": "米娜",
+      "items": {
+        "weapon_primary": "citadel_weapon_vampirebat_set",
+        "weapon_melee": "ability_melee_vampirebat",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_vampirebat_steallife",
+        "signature2": "ability_vampirebat_batblink",
+        "signature3": "ability_vampirebat_lovebites",
+        "signature4": "ability_vampirebat_batswarm"
+      }
+    },
+    {
+      "id": 64,
+      "name": "孤猎",
+      "items": {
+        "weapon_primary": "citadel_weapon_drifter_set",
+        "weapon_melee": "ability_melee_drifter",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "drifter_blood_blast",
+        "signature2": "drifter_shadow_mark",
+        "signature3": "ability_drifter_hunger",
+        "signature4": "drifter_darkness"
+      }
+    },
+    {
+      "id": 65,
+      "name": "诛邪者",
+      "items": {
+        "weapon_primary": "citadel_weapon_priest_set",
+        "weapon_melee": "ability_melee_priest",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_priest_flashbang",
+        "signature2": "ability_priest_knockback",
+        "signature3": "ability_priest_beartrap",
+        "signature4": "ability_priest_weaponswap"
+      }
+    },
+    {
+      "id": 66,
+      "name": "维克多",
+      "items": {
+        "weapon_primary": "citadel_weapon_frank_set2",
+        "weapon_melee": "ability_melee_frank",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_frank_shocktarget2",
+        "signature2": "ability_frank_selfzap",
+        "signature3": "ability_frank_painaura",
+        "signature4": "ability_frank_revive"
+      }
+    },
+    {
+      "id": 67,
+      "name": "佩吉",
+      "items": {
+        "weapon_primary": "citadel_weapon_bookworm_set2",
+        "weapon_melee": "ability_melee_bookworm",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_bookworm_dragonfire",
+        "signature2": "ability_bookworm_knightbarrier",
+        "signature3": "ability_bookworm_aoemagic",
+        "signature4": "ability_bookworm_knightcharge"
+      }
+    },
+    {
+      "id": 69,
+      "name": "门侍",
+      "items": {
+        "weapon_primary": "citadel_weapon_doorman_set",
+        "weapon_melee": "ability_melee_doorman",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_doorman_bomb",
+        "signature2": "ability_doorman_doorway",
+        "signature3": "ability_doorman_luggage_cart",
+        "signature4": "ability_doorman_hotel"
+      }
+    },
+    {
+      "id": 72,
+      "name": "比利",
+      "items": {
+        "weapon_primary": "citadel_weapon_punkgoat_set",
+        "weapon_melee": "ability_melee_punkgoat",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "ability_punkgoat_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_punkgoat_ult",
+        "signature2": "ability_punkgoat_goatflip",
+        "signature3": "ability_punkgoat_blasted",
+        "signature4": "ability_punkgoat_tether"
+      }
+    },
+    {
+      "id": 76,
+      "name": "格瑞墓",
+      "items": {
+        "weapon_primary": "citadel_weapon_necro_set",
+        "weapon_melee": "ability_melee_necro",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_necro_hauntingskull",
+        "signature2": "ability_necro_zombiewall",
+        "signature3": "ability_necro_fear",
+        "signature4": "ability_necro_gravestone"
+      }
+    },
+    {
+      "id": 77,
+      "name": "阿波罗",
+      "items": {
+        "weapon_primary": "citadel_weapon_fencer_set",
+        "weapon_melee": "ability_melee_fencer",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_fencer_throwblade",
+        "signature2": "ability_fencer_riposte",
+        "signature3": "ability_fencer_lunge",
+        "signature4": "ability_fencer_ultimate"
+      }
+    },
+    {
+      "id": 78,
+      "name": "空骨丹尼",
+      "items": {
+        "weapon_primary": "ability_deadpack_primary_weapon_charge",
+        "weapon_melee": "ability_melee_deadpack",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "ability_deadpack_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_deadpack_chargeblast",
+        "signature2": "ability_deadpack_rocketeer",
+        "signature3": "ability_deadpack_flamethrower",
+        "signature4": "ability_deadpack_ultimate"
+      }
+    },
+    {
+      "id": 79,
+      "name": "雷姆",
+      "items": {
+        "weapon_primary": "ability_familiar_primary_weapon_bubblegun",
+        "weapon_melee": "ability_melee_familiar",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_familiar_ability02",
+        "signature2": "ability_familiar_attach",
+        "signature3": "ability_familiar_helpinghands",
+        "signature4": "ability_familiar_ability01"
+      }
+    },
+    {
+      "id": 80,
+      "name": "西尔芙",
+      "items": {
+        "weapon_primary": "citadel_weapon_werewolf_rifle",
+        "weapon_melee": "ability_melee_werewolf",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_werewolf_unloadgun",
+        "signature2": "ability_werewolf_kickflip",
+        "signature3": "ability_werewolf_netshot",
+        "signature4": "ability_werewolf_transformation"
+      }
+    },
+    {
+      "id": 81,
+      "name": "赛凌",
+      "items": {
+        "weapon_primary": "citadel_weapon_unicorn_set",
+        "weapon_melee": "ability_melee_unicorn",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_unicorn_radiantblast",
+        "signature2": "ability_unicorn_prismaticguard",
+        "signature3": "ability_unicorn_luminousstrike",
+        "signature4": "ability_unicorn_dazzlingorb"
+      }
+    },
+    {
+      "id": 84,
+      "name": "鼠王",
+      "items": {
+        "weapon_primary": "citadel_weapon_ratking_set",
+        "weapon_melee": "ability_melee_ratking",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump_ratking",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_ratking_scrap_grenade",
+        "signature2": "ability_ratking_ratnibble",
+        "signature3": "ability_ratking_ratarmor",
+        "signature4": "ability_ratking_standard_bearer"
+      }
+    },
+    {
+      "id": 85,
+      "name": "所罗门",
+      "items": {
+        "weapon_primary": "citadel_weapon_chessmaster_shotgun",
+        "weapon_melee": "ability_melee_chessmaster",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_chessmaster_throwbishop",
+        "signature2": "ability_chessmaster_knightbuff",
+        "signature3": "ability_chessmaster_forkpiece",
+        "signature4": "ability_chessmaster_queen"
+      }
+    },
+    {
+      "id": 86,
+      "name": "阿紫",
+      "items": {
+        "weapon_primary": "citadel_weapon_artist_set",
+        "weapon_melee": "ability_melee_artist",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_artist_homingbrush",
+        "signature2": "ability_artist_rollingprojectile",
+        "signature3": "ability_artist_tether",
+        "signature4": "ability_artist_bamboogrove"
+      }
+    },
+    {
+      "id": 87,
+      "name": "亥芮护士",
+      "items": {
+        "weapon_primary": "citadel_weapon_nurse_set",
+        "weapon_melee": "ability_melee_nurse",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_nurse_leech_therapy",
+        "signature2": "ability_nurse_adrenaline_rush",
+        "signature3": "ability_nurse_healing_needles",
+        "signature4": "ability_nurse_fear"
+      }
+    },
+    {
+      "id": 88,
+      "name": "婆婆",
+      "items": {
+        "weapon_primary": "citadel_weapon_baba_set",
+        "weapon_melee": "ability_melee_baba",
+        "ability_mantle": "citadel_ability_mantle",
+        "ability_jump": "citadel_ability_jump",
+        "ability_slide": "citadel_ability_slide",
+        "ability_zip_line": "citadel_ability_zip_line",
+        "ability_zip_line_boost": "citadel_ability_zipline_boost",
+        "ability_climb_rope": "citadel_ability_climb_rope",
+        "ability_innate1": "citadel_ability_dash",
+        "ability_innate2": "citadel_ability_sprint",
+        "ability_innate3": "citadel_ability_melee_parry",
+        "signature1": "ability_baba_bubbling_brew",
+        "signature2": "ability_baba_bench_run",
+        "signature3": "ability_baba_hexing_brew",
+        "signature4": "ability_baba_ultimate_2"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": 2521299219,
+      "name": "灵瓮",
+      "class_name": "ability_golden_idol",
+      "type": "ability"
+    },
+    {
+      "id": 2641680935,
+      "name": "ability_item_pickup_effects",
+      "class_name": "ability_item_pickup_effects",
+      "type": "ability"
+    },
+    {
+      "id": 2573821048,
+      "name": "被撞下滑索",
+      "class_name": "citadel_ability_zip_line",
+      "type": "ability"
+    },
+    {
+      "id": 875395762,
+      "name": "citadel_ability_zipline_boost",
+      "class_name": "citadel_ability_zipline_boost",
+      "type": "ability"
+    },
+    {
+      "id": 4109126631,
+      "name": "攀爬",
+      "class_name": "citadel_ability_mantle",
+      "type": "ability"
+    },
+    {
+      "id": 4261702459,
+      "name": "citadel_ability_climb_rope",
+      "class_name": "citadel_ability_climb_rope",
+      "type": "ability"
+    },
+    {
+      "id": 1466127517,
+      "name": "跳跃",
+      "class_name": "citadel_ability_jump",
+      "type": "ability"
+    },
+    {
+      "id": 1443159618,
+      "name": "",
+      "class_name": "citadel_ability_sprint",
+      "type": "ability"
+    },
+    {
+      "id": 2207638101,
+      "name": "冲刺",
+      "class_name": "citadel_ability_dash",
+      "type": "ability"
+    },
+    {
+      "id": 2335418656,
+      "name": "滑行",
+      "class_name": "citadel_ability_slide",
+      "type": "ability"
+    },
+    {
+      "id": 664285540,
+      "name": "格挡",
+      "class_name": "citadel_ability_melee_parry",
+      "type": "ability"
+    },
+    {
+      "id": 384715776,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_genericperson",
+      "type": "ability"
+    },
+    {
+      "id": 2826225210,
+      "name": "weapon_alternative_rmb_activate",
+      "class_name": "weapon_alternative_rmb_activate",
+      "type": "weapon"
+    },
+    {
+      "id": 1983361803,
+      "name": "weapon_alternative_rmb+lmb_activate",
+      "class_name": "weapon_alternative_rmb+lmb_activate",
+      "type": "weapon"
+    },
+    {
+      "id": 2470199706,
+      "name": "citadel_weapon_rutger_set",
+      "class_name": "citadel_weapon_rutger_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1115497205,
+      "name": "citadel_weapon_kali_set",
+      "class_name": "citadel_weapon_kali_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2790538565,
+      "name": "citadel_weapon_gunslinger_set",
+      "class_name": "citadel_weapon_gunslinger_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2772141905,
+      "name": "citadel_weapon_yakuza_set",
+      "class_name": "citadel_weapon_yakuza_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3033433915,
+      "name": "citadel_weapon_architect_set",
+      "class_name": "citadel_weapon_architect_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2914777625,
+      "name": "citadel_weapon_thumper_set",
+      "class_name": "citadel_weapon_thumper_set",
+      "type": "weapon"
+    },
+    {
+      "id": 677666973,
+      "name": "ability_melee_butcher",
+      "class_name": "ability_melee_butcher",
+      "type": "ability"
+    },
+    {
+      "id": 2950623773,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_kali",
+      "type": "ability"
+    },
+    {
+      "id": 755819616,
+      "name": "citadel_ability_melee_butcher",
+      "class_name": "citadel_ability_melee_butcher",
+      "type": "ability"
+    },
+    {
+      "id": 3299584775,
+      "name": "citadel_ability_melee_gunslinger",
+      "class_name": "citadel_ability_melee_gunslinger",
+      "type": "ability"
+    },
+    {
+      "id": 3571834135,
+      "name": "citadel_ability_melee_yakuza",
+      "class_name": "citadel_ability_melee_yakuza",
+      "type": "ability"
+    },
+    {
+      "id": 1208692244,
+      "name": "citadel_ability_melee_thumper",
+      "class_name": "citadel_ability_melee_thumper",
+      "type": "ability"
+    },
+    {
+      "id": 3123925900,
+      "name": "citadel_ability_melee_architect",
+      "class_name": "citadel_ability_melee_architect",
+      "type": "ability"
+    },
+    {
+      "id": 4182904284,
+      "name": "rutger_rocket",
+      "class_name": "rutger_rocket",
+      "type": "ability"
+    },
+    {
+      "id": 639385332,
+      "name": "rutger_force_field",
+      "class_name": "rutger_force_field",
+      "type": "ability"
+    },
+    {
+      "id": 1613872264,
+      "name": "rutger_cheat_death",
+      "class_name": "rutger_cheat_death",
+      "type": "ability"
+    },
+    {
+      "id": 363299194,
+      "name": "rutger_pulse",
+      "class_name": "rutger_pulse",
+      "type": "ability"
+    },
+    {
+      "id": 4260284622,
+      "name": "citadel_ability_kali_spinning_blade",
+      "class_name": "citadel_ability_kali_spinning_blade",
+      "type": "ability"
+    },
+    {
+      "id": 21628267,
+      "name": "ability_kali_dust_storm",
+      "class_name": "ability_kali_dust_storm",
+      "type": "ability"
+    },
+    {
+      "id": 3219375905,
+      "name": "citadel_ability_kali_disruptive_charge",
+      "class_name": "citadel_ability_kali_disruptive_charge",
+      "type": "ability"
+    },
+    {
+      "id": 488392205,
+      "name": "ability_kali_trappers_bolo",
+      "class_name": "ability_kali_trappers_bolo",
+      "type": "ability"
+    },
+    {
+      "id": 2219528978,
+      "name": "gunslinger_rapid_fire",
+      "class_name": "gunslinger_rapid_fire",
+      "type": "ability"
+    },
+    {
+      "id": 809682515,
+      "name": "gunslinger_rocket_launcher",
+      "class_name": "gunslinger_rocket_launcher",
+      "type": "ability"
+    },
+    {
+      "id": 3359246481,
+      "name": "gunslinger_tenacity",
+      "class_name": "gunslinger_tenacity",
+      "type": "ability"
+    },
+    {
+      "id": 948328221,
+      "name": "gunslinger_sleep_bomb",
+      "class_name": "gunslinger_sleep_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 2984400727,
+      "name": "yakuza_kobun",
+      "class_name": "yakuza_kobun",
+      "type": "ability"
+    },
+    {
+      "id": 3577477084,
+      "name": "yakuza_shakedown_target",
+      "class_name": "yakuza_shakedown_target",
+      "type": "ability"
+    },
+    {
+      "id": 3108273022,
+      "name": "yakuza_shakedown",
+      "class_name": "yakuza_shakedown",
+      "type": "ability"
+    },
+    {
+      "id": 3908497730,
+      "name": "yakuza_setting_sun",
+      "class_name": "yakuza_setting_sun",
+      "type": "ability"
+    },
+    {
+      "id": 2250508707,
+      "name": "yakuza_gang_activity",
+      "class_name": "yakuza_gang_activity",
+      "type": "ability"
+    },
+    {
+      "id": 1685078091,
+      "name": "yakuza_gang_activity_cancel",
+      "class_name": "yakuza_gang_activity_cancel",
+      "type": "ability"
+    },
+    {
+      "id": 523691429,
+      "name": "yakuza_summon_gangster",
+      "class_name": "yakuza_summon_gangster",
+      "type": "ability"
+    },
+    {
+      "id": 2340315673,
+      "name": "yakuza_teleport_to_gangster",
+      "class_name": "yakuza_teleport_to_gangster",
+      "type": "ability"
+    },
+    {
+      "id": 3176860010,
+      "name": "yakuza_fealty",
+      "class_name": "yakuza_fealty",
+      "type": "ability"
+    },
+    {
+      "id": 1584495732,
+      "name": "yakuza_protection_racket",
+      "class_name": "yakuza_protection_racket",
+      "type": "ability"
+    },
+    {
+      "id": 348689004,
+      "name": "thumper_ability_1",
+      "class_name": "thumper_ability_1",
+      "type": "ability"
+    },
+    {
+      "id": 2086284285,
+      "name": "thumper_ability_2",
+      "class_name": "thumper_ability_2",
+      "type": "ability"
+    },
+    {
+      "id": 2489807574,
+      "name": "thumper_ability_3",
+      "class_name": "thumper_ability_3",
+      "type": "ability"
+    },
+    {
+      "id": 2563620507,
+      "name": "thumper_ability_4",
+      "class_name": "thumper_ability_4",
+      "type": "ability"
+    },
+    {
+      "id": 2976789773,
+      "name": "citadel_weapon_bosstier2_set",
+      "class_name": "citadel_weapon_bosstier2_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3317486525,
+      "name": "citadel_weapon_bosstier3_set",
+      "class_name": "citadel_weapon_bosstier3_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1889173382,
+      "name": "ability_medic_trooper_heal",
+      "class_name": "ability_medic_trooper_heal",
+      "type": "ability"
+    },
+    {
+      "id": 1751980904,
+      "name": "citadel_ability_trooper_zip_line",
+      "class_name": "citadel_ability_trooper_zip_line",
+      "type": "ability"
+    },
+    {
+      "id": 1792983333,
+      "name": "火箭弹幕",
+      "class_name": "citadel_ability_tier2boss_rocket_barrage",
+      "type": "ability"
+    },
+    {
+      "id": 4101890370,
+      "name": "激光",
+      "class_name": "citadel_ability_tier2boss_laser_beam",
+      "type": "ability"
+    },
+    {
+      "id": 1233550373,
+      "name": "践踏",
+      "class_name": "citadel_ability_tier2boss_stomp",
+      "type": "ability"
+    },
+    {
+      "id": 1083734528,
+      "name": "citadel_ability_tier2boss_aoe_wave",
+      "class_name": "citadel_ability_tier2boss_aoe_wave",
+      "type": "ability"
+    },
+    {
+      "id": 337723920,
+      "name": "守护神激光",
+      "class_name": "citadel_ability_tier3boss_laser_beam",
+      "type": "ability"
+    },
+    {
+      "id": 1440185561,
+      "name": "守护神",
+      "class_name": "citadel_ability_tier3boss_aoe_wave",
+      "type": "ability"
+    },
+    {
+      "id": 10116178,
+      "name": "守护神",
+      "class_name": "citadel_ability_tier3boss_drop_bombs",
+      "type": "ability"
+    },
+    {
+      "id": 1681330920,
+      "name": "守护神",
+      "class_name": "citadel_ability_tier3boss_rocket_barrage",
+      "type": "ability"
+    },
+    {
+      "id": 239553513,
+      "name": "vanguard_aoe_buff",
+      "class_name": "vanguard_aoe_buff",
+      "type": "ability"
+    },
+    {
+      "id": 2073346996,
+      "name": "ability_npc_shield",
+      "class_name": "ability_npc_shield",
+      "type": "ability"
+    },
+    {
+      "id": 2082220949,
+      "name": "谨遵医嘱",
+      "class_name": "citadel_weapon_astro_set",
+      "type": "weapon"
+    },
+    {
+      "id": 519260576,
+      "name": "近战",
+      "class_name": "ability_melee_astro",
+      "type": "ability"
+    },
+    {
+      "id": 1235098866,
+      "name": "火药桶",
+      "class_name": "ability_explosive_barrel",
+      "type": "ability"
+    },
+    {
+      "id": 2240607294,
+      "name": "弹跳垫",
+      "class_name": "ability_bounce_pad",
+      "type": "ability"
+    },
+    {
+      "id": 3190606822,
+      "name": "元灵套索",
+      "class_name": "ability_gravity_lasso",
+      "type": "ability"
+    },
+    {
+      "id": 4179229681,
+      "name": "神枪手",
+      "class_name": "ability_crackshot",
+      "type": "ability"
+    },
+    {
+      "id": 3609948706,
+      "name": "水落石出",
+      "class_name": "citadel_weapon_bull_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3415298717,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_bull",
+      "type": "ability"
+    },
+    {
+      "id": 2824119765,
+      "name": "冲锋陷阵",
+      "class_name": "citadel_ability_bull_charge",
+      "type": "ability"
+    },
+    {
+      "id": 715762406,
+      "name": "顽胄韧甲",
+      "class_name": "citadel_ability_passive_beefy",
+      "type": "ability"
+    },
+    {
+      "id": 509856396,
+      "name": "撼天动地",
+      "class_name": "citadel_ability_bull_leap",
+      "type": "ability"
+    },
+    {
+      "id": 4072270083,
+      "name": "生命汲取",
+      "class_name": "citadel_ability_bull_heal",
+      "type": "ability"
+    },
+    {
+      "id": 3764085067,
+      "name": "谦卑之训",
+      "class_name": "citadel_weapon_bebop_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2373292985,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_bebop",
+      "type": "ability"
+    },
+    {
+      "id": 3089858203,
+      "name": "爆炸勾拳",
+      "class_name": "citadel_ability_uppercut",
+      "type": "ability"
+    },
+    {
+      "id": 2521902222,
+      "name": "粘性炸弹",
+      "class_name": "citadel_ability_sticky_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 3832675871,
+      "name": "超级光束",
+      "class_name": "citadel_ability_bebop_laser_beam",
+      "type": "ability"
+    },
+    {
+      "id": 1928108461,
+      "name": "抓钩臂",
+      "class_name": "citadel_ability_hook",
+      "type": "ability"
+    },
+    {
+      "id": 3303049331,
+      "name": "粘性炸弹",
+      "class_name": "ability_bebop_stickybomb2",
+      "type": "ability"
+    },
+    {
+      "id": 2605652378,
+      "name": "citadel_weapon_bomber_set",
+      "class_name": "citadel_weapon_bomber_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1759542823,
+      "name": "ability_melee_bomber",
+      "class_name": "ability_melee_bomber",
+      "type": "ability"
+    },
+    {
+      "id": 3338528319,
+      "name": "ability_charged_bomb",
+      "class_name": "ability_charged_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 511336372,
+      "name": "ability_charged_bomb_throw",
+      "class_name": "ability_charged_bomb_throw",
+      "type": "ability"
+    },
+    {
+      "id": 3875361929,
+      "name": "ability_bomber_ability02",
+      "class_name": "ability_bomber_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 4081662205,
+      "name": "ability_bomber_ability03",
+      "class_name": "ability_bomber_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 3232290270,
+      "name": "ability_bomber_ult",
+      "class_name": "ability_bomber_ult",
+      "type": "ability"
+    },
+    {
+      "id": 3155417712,
+      "name": "citadel_weapon_cadence_set",
+      "class_name": "citadel_weapon_cadence_set",
+      "type": "weapon"
+    },
+    {
+      "id": 852374872,
+      "name": "citadel_ability_melee_cadence",
+      "class_name": "citadel_ability_melee_cadence",
+      "type": "ability"
+    },
+    {
+      "id": 1157620447,
+      "name": "cadence_ability_anthem",
+      "class_name": "cadence_ability_anthem",
+      "type": "ability"
+    },
+    {
+      "id": 957095276,
+      "name": "cadence_ability_lullaby",
+      "class_name": "cadence_ability_lullaby",
+      "type": "ability"
+    },
+    {
+      "id": 421275722,
+      "name": "cadence_ability_silencecontraptions",
+      "class_name": "cadence_ability_silencecontraptions",
+      "type": "ability"
+    },
+    {
+      "id": 3356256357,
+      "name": "cadence_ability_grandfinale",
+      "class_name": "cadence_ability_grandfinale",
+      "type": "ability"
+    },
+    {
+      "id": 599532073,
+      "name": "cadence_ability_crescendo",
+      "class_name": "cadence_ability_crescendo",
+      "type": "ability"
+    },
+    {
+      "id": 2390964381,
+      "name": "行业机密",
+      "class_name": "citadel_weapon_chrono_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3672737523,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_chrono",
+      "type": "ability"
+    },
+    {
+      "id": 58655583,
+      "name": "脉冲手雷",
+      "class_name": "citadel_ability_chrono_pulse_grenade",
+      "type": "ability"
+    },
+    {
+      "id": 1366719170,
+      "name": "时间之墙",
+      "class_name": "citadel_ability_chrono_time_wall",
+      "type": "ability"
+    },
+    {
+      "id": 1128670012,
+      "name": "动力卡宾枪",
+      "class_name": "citadel_ability_chrono_kinetic_carbine",
+      "type": "ability"
+    },
+    {
+      "id": 2917891787,
+      "name": "悖论置换",
+      "class_name": "citadel_ability_chrono_swap",
+      "type": "ability"
+    },
+    {
+      "id": 602440127,
+      "name": "冯内古枪",
+      "class_name": "citadel_weapon_sumo_set",
+      "type": "weapon"
+    },
+    {
+      "id": 855695370,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_sumo",
+      "type": "ability"
+    },
+    {
+      "id": 3760705623,
+      "name": "动能脉冲",
+      "class_name": "citadel_ability_stomp",
+      "type": "ability"
+    },
+    {
+      "id": 2031714424,
+      "name": "量子闪现",
+      "class_name": "citadel_ability_void_sphere",
+      "type": "ability"
+    },
+    {
+      "id": 3954890388,
+      "name": "citadel_ability_charged_tackle",
+      "class_name": "citadel_ability_charged_tackle",
+      "type": "ability"
+    },
+    {
+      "id": 492030745,
+      "name": "回春极光",
+      "class_name": "citadel_ability_nikuman",
+      "type": "ability"
+    },
+    {
+      "id": 249410288,
+      "name": "奇点",
+      "class_name": "citadel_ability_self_vacuum",
+      "type": "ability"
+    },
+    {
+      "id": 1975078202,
+      "name": "使命达成",
+      "class_name": "citadel_weapon_engineer_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2660222379,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_engineer",
+      "type": "ability"
+    },
+    {
+      "id": 2142734020,
+      "name": "疗伤幽灵",
+      "class_name": "citadel_ability_mobile_resupply",
+      "type": "ability"
+    },
+    {
+      "id": 3133377790,
+      "name": "迷你炮塔",
+      "class_name": "citadel_ability_shieldedsentry",
+      "type": "ability"
+    },
+    {
+      "id": 1725685134,
+      "name": "幻影屏障",
+      "class_name": "citadel_ability_fissure_wall",
+      "type": "ability"
+    },
+    {
+      "id": 318567870,
+      "name": "citadel_ability_fissure_wall_trigger",
+      "class_name": "citadel_ability_fissure_wall_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1690335039,
+      "name": "citadel_ability_fissure_wall_cancel",
+      "class_name": "citadel_ability_fissure_wall_cancel",
+      "type": "ability"
+    },
+    {
+      "id": 3503044146,
+      "name": "重炮轰击",
+      "class_name": "citadel_ability_rocket_barrage",
+      "type": "ability"
+    },
+    {
+      "id": 1150061901,
+      "name": "citadel_weapon_genericperson_set",
+      "class_name": "citadel_weapon_genericperson_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1558668879,
+      "name": "爱郎献礼",
+      "class_name": "citadel_weapon_ghost_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2500675101,
+      "name": "近战",
+      "class_name": "ability_melee_ghost",
+      "type": "ability"
+    },
+    {
+      "id": 715325746,
+      "name": "精华炸弹",
+      "class_name": "ability_blood_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 3230530872,
+      "name": "怨念",
+      "class_name": "ability_blood_shards",
+      "type": "ability"
+    },
+    {
+      "id": 218284420,
+      "name": "生命吸取",
+      "class_name": "ability_life_drain",
+      "type": "ability"
+    },
+    {
+      "id": 2364803451,
+      "name": "ability_death_tax",
+      "class_name": "ability_death_tax",
+      "type": "ability"
+    },
+    {
+      "id": 1307289689,
+      "name": "灵魂互换",
+      "class_name": "ability_health_swap",
+      "type": "ability"
+    },
+    {
+      "id": 2695625322,
+      "name": "冰冷筹算",
+      "class_name": "citadel_weapon_gigawatt_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2372182196,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_gigawatt",
+      "type": "ability"
+    },
+    {
+      "id": 1065103387,
+      "name": "球状闪电",
+      "class_name": "citadel_ability_lightning_ball",
+      "type": "ability"
+    },
+    {
+      "id": 1074714947,
+      "name": "静态电荷",
+      "class_name": "citadel_ability_static_charge",
+      "type": "ability"
+    },
+    {
+      "id": 1939833676,
+      "name": "静态电荷",
+      "class_name": "citadel_ability_static_charge_v2",
+      "type": "ability"
+    },
+    {
+      "id": 3534969709,
+      "name": "citadel_ability_chain_lightning",
+      "class_name": "citadel_ability_chain_lightning",
+      "type": "ability"
+    },
+    {
+      "id": 539192269,
+      "name": "澎湃电力",
+      "class_name": "ability_power_surge",
+      "type": "ability"
+    },
+    {
+      "id": 2061574352,
+      "name": "雷霆风暴",
+      "class_name": "citadel_ability_storm_cloud",
+      "type": "ability"
+    },
+    {
+      "id": 2679155647,
+      "name": "责与赎",
+      "class_name": "citadel_weapon_haze_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3104292528,
+      "name": "近战",
+      "class_name": "ability_melee_haze",
+      "type": "ability"
+    },
+    {
+      "id": 2948410412,
+      "name": "沉睡匕首",
+      "class_name": "ability_sleep_dagger",
+      "type": "ability"
+    },
+    {
+      "id": 2414191464,
+      "name": "烟雾弹",
+      "class_name": "ability_smoke_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 1080948381,
+      "name": "锁定",
+      "class_name": "ability_stacking_damage",
+      "type": "ability"
+    },
+    {
+      "id": 731943444,
+      "name": "子弹之舞",
+      "class_name": "ability_bullet_flurry",
+      "type": "ability"
+    },
+    {
+      "id": 3510968490,
+      "name": "孤芳雪恨",
+      "class_name": "citadel_weapon_hornet_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1619999260,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_hornet",
+      "type": "ability"
+    },
+    {
+      "id": 537527508,
+      "name": "钉桩",
+      "class_name": "citadel_ability_hornet_chain",
+      "type": "ability"
+    },
+    {
+      "id": 1796564033,
+      "name": "飞行",
+      "class_name": "citadel_ability_hornet_leap",
+      "type": "ability"
+    },
+    {
+      "id": 2048438176,
+      "name": "渡鸦仆使",
+      "class_name": "citadel_ability_hornet_sting",
+      "type": "ability"
+    },
+    {
+      "id": 775377419,
+      "name": "狙击",
+      "class_name": "citadel_ability_hornet_snipe",
+      "type": "ability"
+    },
+    {
+      "id": 556186193,
+      "name": "焚心烈语",
+      "class_name": "citadel_weapon_inferno_set",
+      "type": "weapon"
+    },
+    {
+      "id": 750371308,
+      "name": "近战",
+      "class_name": "ability_melee_inferno",
+      "type": "ability"
+    },
+    {
+      "id": 1142270357,
+      "name": "震荡燃烧",
+      "class_name": "ability_fire_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 3516947824,
+      "name": "烈焰冲刺",
+      "class_name": "ability_flame_dash",
+      "type": "ability"
+    },
+    {
+      "id": 491391007,
+      "name": "凝固汽油弹",
+      "class_name": "ability_incendiary_projectile",
+      "type": "ability"
+    },
+    {
+      "id": 1593133799,
+      "name": "复燃",
+      "class_name": "ability_afterburn",
+      "type": "ability"
+    },
+    {
+      "id": 3576988085,
+      "name": "远征终局",
+      "class_name": "citadel_weapon_kelvin_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3403409980,
+      "name": "近战",
+      "class_name": "ability_melee_kelvin",
+      "type": "ability"
+    },
+    {
+      "id": 2351041382,
+      "name": "极寒光束",
+      "class_name": "ability_icebeam",
+      "type": "ability"
+    },
+    {
+      "id": 1963397252,
+      "name": "冰封路径",
+      "class_name": "ability_icepath",
+      "type": "ability"
+    },
+    {
+      "id": 18921423,
+      "name": "冰霜手雷",
+      "class_name": "ability_ice_grenade",
+      "type": "ability"
+    },
+    {
+      "id": 3826390464,
+      "name": "冰冻庇护",
+      "class_name": "ability_ice_dome",
+      "type": "ability"
+    },
+    {
+      "id": 852962635,
+      "name": "冰冻庇护",
+      "class_name": "ability_ice_dome_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 2896288811,
+      "name": "长索传奇",
+      "class_name": "citadel_weapon_lash_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3283820257,
+      "name": "近战",
+      "class_name": "ability_melee_lash",
+      "type": "ability"
+    },
+    {
+      "id": 2670099061,
+      "name": "鞭长可及",
+      "class_name": "citadel_ability_lash",
+      "type": "ability"
+    },
+    {
+      "id": 3561817145,
+      "name": "震撼大地",
+      "class_name": "citadel_ability_lash_down_strike",
+      "type": "ability"
+    },
+    {
+      "id": 397010810,
+      "name": "死亡猛击",
+      "class_name": "citadel_ability_lash_ultimate",
+      "type": "ability"
+    },
+    {
+      "id": 519124136,
+      "name": "鞭笞",
+      "class_name": "ability_lash_flog",
+      "type": "ability"
+    },
+    {
+      "id": 2942562744,
+      "name": "一诺千金",
+      "class_name": "citadel_weapon_mirage_set",
+      "type": "weapon"
+    },
+    {
+      "id": 511524160,
+      "name": "近战",
+      "class_name": "ability_melee_mirage",
+      "type": "ability"
+    },
+    {
+      "id": 1336069669,
+      "name": "尘卷风",
+      "class_name": "mirage_tornado",
+      "type": "ability"
+    },
+    {
+      "id": 2221949202,
+      "name": "镇尼之印",
+      "class_name": "mirage_sand_phantom",
+      "type": "ability"
+    },
+    {
+      "id": 3733594387,
+      "name": "烈焰圣甲虫",
+      "class_name": "mirage_fire_beetles",
+      "type": "ability"
+    },
+    {
+      "id": 2604653402,
+      "name": "旅行者",
+      "class_name": "mirage_teleport",
+      "type": "ability"
+    },
+    {
+      "id": 1895060499,
+      "name": "金黄丝雀",
+      "class_name": "citadel_weapon_digger_set",
+      "type": "weapon"
+    },
+    {
+      "id": 597292183,
+      "name": "正在挖掘...",
+      "class_name": "ability_digger_entertunnel",
+      "type": "ability"
+    },
+    {
+      "id": 1400683724,
+      "name": "近战",
+      "class_name": "ability_melee_digger",
+      "type": "ability"
+    },
+    {
+      "id": 1454278799,
+      "name": "蔑视",
+      "class_name": "ability_intimidate",
+      "type": "ability"
+    },
+    {
+      "id": 2406758797,
+      "name": "钻地",
+      "class_name": "ability_burrow",
+      "type": "ability"
+    },
+    {
+      "id": 1914797280,
+      "name": "沙暴",
+      "class_name": "ability_throw_sand",
+      "type": "ability"
+    },
+    {
+      "id": 1917840730,
+      "name": "连招",
+      "class_name": "ability_ult_combo",
+      "type": "ability"
+    },
+    {
+      "id": 1273162367,
+      "name": "金黄丝雀",
+      "class_name": "citadel_weapon_digger_set2",
+      "type": "weapon"
+    },
+    {
+      "id": 3108987282,
+      "name": "至甜谎言",
+      "class_name": "citadel_weapon_nano_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3386449071,
+      "name": "至甜谎言",
+      "class_name": "citadel_weapon_nano_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 3861289372,
+      "name": "近战",
+      "class_name": "ability_melee_nano",
+      "type": "ability"
+    },
+    {
+      "id": 3377867107,
+      "name": "塞赫麦特之灵",
+      "class_name": "ability_perched_predator",
+      "type": "ability"
+    },
+    {
+      "id": 3380228790,
+      "name": "ability_perched_predator_trigger",
+      "class_name": "ability_perched_predator_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1565699451,
+      "name": "ability_rolling_fireball",
+      "class_name": "ability_rolling_fireball",
+      "type": "ability"
+    },
+    {
+      "id": 3467292895,
+      "name": "迅猛突袭",
+      "class_name": "ability_nano_pounce",
+      "type": "ability"
+    },
+    {
+      "id": 1430464147,
+      "name": "ability_nano_pounce_instant",
+      "class_name": "ability_nano_pounce_instant",
+      "type": "ability"
+    },
+    {
+      "id": 755723302,
+      "name": "猫又守卫",
+      "class_name": "ability_nano_proximity_ritual",
+      "type": "ability"
+    },
+    {
+      "id": 4081368554,
+      "name": "幽冥女王",
+      "class_name": "ability_nano_shadow_step",
+      "type": "ability"
+    },
+    {
+      "id": 1009029159,
+      "name": "艾娃",
+      "class_name": "ability_nano_catform",
+      "type": "ability"
+    },
+    {
+      "id": 847436099,
+      "name": "ability_nano_catform_trigger",
+      "class_name": "ability_nano_catform_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 3975527743,
+      "name": "ability_nano_catform_pounce",
+      "class_name": "ability_nano_catform_pounce",
+      "type": "ability"
+    },
+    {
+      "id": 4131517918,
+      "name": "阴郁炸弹",
+      "class_name": "ability_nano_clustergrenade",
+      "type": "ability"
+    },
+    {
+      "id": 2054144742,
+      "name": "重返阴影",
+      "class_name": "ability_nano_shadow_pulse",
+      "type": "ability"
+    },
+    {
+      "id": 1426567660,
+      "name": "跃进爪击",
+      "class_name": "ability_nano_dash",
+      "type": "ability"
+    },
+    {
+      "id": 2402901451,
+      "name": "哀晨降临",
+      "class_name": "citadel_weapon_archer_set",
+      "type": "weapon"
+    },
+    {
+      "id": 4220996204,
+      "name": "近战",
+      "class_name": "ability_melee_archer",
+      "type": "ability"
+    },
+    {
+      "id": 548943648,
+      "name": "蓄力射击",
+      "class_name": "ability_charged_shot",
+      "type": "ability"
+    },
+    {
+      "id": 3452399392,
+      "name": "箭雨",
+      "class_name": "ability_power_jump",
+      "type": "ability"
+    },
+    {
+      "id": 512733154,
+      "name": "伏灵陷阱",
+      "class_name": "ability_immobilize_trap",
+      "type": "ability"
+    },
+    {
+      "id": 3242902780,
+      "name": "遥控夜枭",
+      "class_name": "ability_guided_arrow",
+      "type": "ability"
+    },
+    {
+      "id": 3121968594,
+      "name": "落空王牌",
+      "class_name": "citadel_weapon_shiv_set",
+      "type": "weapon"
+    },
+    {
+      "id": 225271804,
+      "name": "落空王牌",
+      "class_name": "citadel_weapon_shiv_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 11664367,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_shiv",
+      "type": "ability"
+    },
+    {
+      "id": 2460791803,
+      "name": "尖锋短刀",
+      "class_name": "citadel_ability_shiv_dagger",
+      "type": "ability"
+    },
+    {
+      "id": 1458044103,
+      "name": "一网打尽",
+      "class_name": "citadel_ability_shiv_dash",
+      "type": "ability"
+    },
+    {
+      "id": 1537272748,
+      "name": "缓伤之法",
+      "class_name": "citadel_ability_shiv_defer_damage",
+      "type": "ability"
+    },
+    {
+      "id": 1835738020,
+      "name": "乘胜追击",
+      "class_name": "citadel_ability_shiv_killing_blow",
+      "type": "ability"
+    },
+    {
+      "id": 215719738,
+      "name": "citadel_weapon_shieldguy_set",
+      "class_name": "citadel_weapon_shieldguy_set",
+      "type": "weapon"
+    },
+    {
+      "id": 17949280,
+      "name": "ability_melee_shieldguy",
+      "class_name": "ability_melee_shieldguy",
+      "type": "ability"
+    },
+    {
+      "id": 2935955509,
+      "name": "ability_shieldguy_ability01",
+      "class_name": "ability_shieldguy_ability01",
+      "type": "ability"
+    },
+    {
+      "id": 2322200384,
+      "name": "ability_shieldguy_ability02",
+      "class_name": "ability_shieldguy_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 1105433407,
+      "name": "ability_shieldguy_ability03",
+      "class_name": "ability_shieldguy_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 2824729668,
+      "name": "ability_shieldguy_ult",
+      "class_name": "ability_shieldguy_ult",
+      "type": "ability"
+    },
+    {
+      "id": 2080724972,
+      "name": "怒海狂潮",
+      "class_name": "citadel_weapon_slork_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3383556212,
+      "name": "不羁真我",
+      "class_name": "citadel_weapon_synth_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1976701714,
+      "name": "飞行斗篷",
+      "class_name": "synth_plasma_flux",
+      "type": "ability"
+    },
+    {
+      "id": 15584241,
+      "name": "synth_plasma_flux_trigger",
+      "class_name": "synth_plasma_flux_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 3747867012,
+      "name": "提箱遁形",
+      "class_name": "synth_pulse",
+      "type": "ability"
+    },
+    {
+      "id": 938149308,
+      "name": "弹幕",
+      "class_name": "synth_barrage",
+      "type": "ability"
+    },
+    {
+      "id": 2954330093,
+      "name": "痛苦",
+      "class_name": "synth_affliction",
+      "type": "ability"
+    },
+    {
+      "id": 1961353863,
+      "name": "护佑之握",
+      "class_name": "citadel_weapon_tengu_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2840115251,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_tengu",
+      "type": "ability"
+    },
+    {
+      "id": 1531378655,
+      "name": "葛根连结",
+      "class_name": "citadel_ability_tangotether",
+      "type": "ability"
+    },
+    {
+      "id": 3491113888,
+      "name": "citadel_ability_tangotether_trigger",
+      "class_name": "citadel_ability_tangotether_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 4111222521,
+      "name": "纠缠荆棘",
+      "class_name": "citadel_ability_tengu_urn",
+      "type": "ability"
+    },
+    {
+      "id": 3642273386,
+      "name": "石像形态",
+      "class_name": "citadel_ability_tengu_stone_form",
+      "type": "ability"
+    },
+    {
+      "id": 1247583368,
+      "name": "空投",
+      "class_name": "citadel_ability_tengu_airlift",
+      "type": "ability"
+    },
+    {
+      "id": 3413773852,
+      "name": "深海使节",
+      "class_name": "citadel_weapon_viscous_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3819944797,
+      "name": "深海使节",
+      "class_name": "citadel_weapon_viscous_set_2",
+      "type": "weapon"
+    },
+    {
+      "id": 3914911135,
+      "name": "近战",
+      "class_name": "ability_melee_viscous",
+      "type": "ability"
+    },
+    {
+      "id": 3247040238,
+      "name": "爆汁魔球",
+      "class_name": "viscous_goo_grenade",
+      "type": "ability"
+    },
+    {
+      "id": 3788152387,
+      "name": "复元立方",
+      "class_name": "viscous_restorative_goo",
+      "type": "ability"
+    },
+    {
+      "id": 4206531918,
+      "name": "浓浆滚滚",
+      "class_name": "viscous_goo_bowling_ball",
+      "type": "ability"
+    },
+    {
+      "id": 1020817390,
+      "name": "绿水神拳",
+      "class_name": "viscous_telepunch",
+      "type": "ability"
+    },
+    {
+      "id": 816395058,
+      "name": "自由之价",
+      "class_name": "citadel_weapon_warden_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3433765565,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_warden",
+      "type": "ability"
+    },
+    {
+      "id": 1656913918,
+      "name": "束缚之言",
+      "class_name": "ability_warden_lock_down",
+      "type": "ability"
+    },
+    {
+      "id": 2751689917,
+      "name": "意志力",
+      "class_name": "ability_warden_high_alert",
+      "type": "ability"
+    },
+    {
+      "id": 2656490109,
+      "name": "炼金瓶",
+      "class_name": "ability_warden_crowd_control",
+      "type": "ability"
+    },
+    {
+      "id": 2702908623,
+      "name": "屹立不倒",
+      "class_name": "ability_warden_riot_protocol",
+      "type": "ability"
+    },
+    {
+      "id": 1427059555,
+      "name": "欲海捞金",
+      "class_name": "citadel_weapon_wraith_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1192327851,
+      "name": "近战",
+      "class_name": "citadel_ability_melee_wraith",
+      "type": "ability"
+    },
+    {
+      "id": 2981692841,
+      "name": "念力",
+      "class_name": "citadel_ability_psychic_lift",
+      "type": "ability"
+    },
+    {
+      "id": 4147641675,
+      "name": "心灵投射",
+      "class_name": "citadel_ability_projectmind",
+      "type": "ability"
+    },
+    {
+      "id": 1842576017,
+      "name": "全自动",
+      "class_name": "citadel_ability_wraith_rapidfire",
+      "type": "ability"
+    },
+    {
+      "id": 1999680326,
+      "name": "卡牌戏法",
+      "class_name": "citadel_ability_card_toss",
+      "type": "ability"
+    },
+    {
+      "id": 495487721,
+      "name": "屠夫之手",
+      "class_name": "citadel_weapon_wrecker_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2697859853,
+      "name": "近战",
+      "class_name": "ability_melee_wrecker",
+      "type": "ability"
+    },
+    {
+      "id": 4062064977,
+      "name": "破坏球",
+      "class_name": "ability_wrecking_ball",
+      "type": "ability"
+    },
+    {
+      "id": 4016285240,
+      "name": "ability_wrecking_ball_throw",
+      "class_name": "ability_wrecking_ball_throw",
+      "type": "ability"
+    },
+    {
+      "id": 208809857,
+      "name": "灰飞烟灭",
+      "class_name": "ability_wrecker_salvage",
+      "type": "ability"
+    },
+    {
+      "id": 3422822440,
+      "name": "生物爆破",
+      "class_name": "ability_scrap_blast",
+      "type": "ability"
+    },
+    {
+      "id": 100068731,
+      "name": "磁力流",
+      "class_name": "ability_wrecker_ultimate",
+      "type": "ability"
+    },
+    {
+      "id": 2493171901,
+      "name": "灵体漫步",
+      "class_name": "ability_wrecker_teleport",
+      "type": "ability"
+    },
+    {
+      "id": 3426178920,
+      "name": "过载冲击",
+      "class_name": "citadel_ability_wrecker_garbage_suck",
+      "type": "ability"
+    },
+    {
+      "id": 2153275594,
+      "name": "破坏球",
+      "class_name": "citadel_ability_wrecker_bouldergrenade",
+      "type": "ability"
+    },
+    {
+      "id": 440716503,
+      "name": "思兄之泣",
+      "class_name": "citadel_weapon_yamato_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2725537392,
+      "name": "思兄之泣",
+      "class_name": "citadel_weapon_yamato_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 3334760137,
+      "name": "近战",
+      "class_name": "ability_melee_yamato",
+      "type": "ability"
+    },
+    {
+      "id": 3255651252,
+      "name": "剑客无情",
+      "class_name": "citadel_ability_power_slash",
+      "type": "ability"
+    },
+    {
+      "id": 2566573207,
+      "name": "飞跃斩击",
+      "class_name": "citadel_ability_flying_strike",
+      "type": "ability"
+    },
+    {
+      "id": 2366960452,
+      "name": "绯色狂刃",
+      "class_name": "citadel_ability_healing_slash",
+      "type": "ability"
+    },
+    {
+      "id": 3319782965,
+      "name": "暗影变身术",
+      "class_name": "citadel_ability_infinity_slash",
+      "type": "ability"
+    },
+    {
+      "id": 988091080,
+      "name": "震魂响尾",
+      "class_name": "citadel_weapon_viper_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1015591692,
+      "name": "近战",
+      "class_name": "ability_melee_viper",
+      "type": "ability"
+    },
+    {
+      "id": 1322882622,
+      "name": "连攻飞刃",
+      "class_name": "ability_viper_hookdagger",
+      "type": "ability"
+    },
+    {
+      "id": 1469918191,
+      "name": "蛇影疾行",
+      "class_name": "ability_viper_snakedash",
+      "type": "ability"
+    },
+    {
+      "id": 3428732129,
+      "name": "危险蛇毒",
+      "class_name": "ability_viper_venom",
+      "type": "ability"
+    },
+    {
+      "id": 2052252881,
+      "name": "石化",
+      "class_name": "ability_viper_ult",
+      "type": "ability"
+    },
+    {
+      "id": 726306979,
+      "name": "ability_viper_slide",
+      "class_name": "ability_viper_slide",
+      "type": "ability"
+    },
+    {
+      "id": 645773760,
+      "name": "突刺匕首",
+      "class_name": "ability_viper_debuffdagger",
+      "type": "ability"
+    },
+    {
+      "id": 1594727071,
+      "name": "石化飞索",
+      "class_name": "ability_viper_petrifybola",
+      "type": "ability"
+    },
+    {
+      "id": 2207852489,
+      "name": "citadel_weapon_vandal_set",
+      "class_name": "citadel_weapon_vandal_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2067539397,
+      "name": "ability_melee_vandal",
+      "class_name": "ability_melee_vandal",
+      "type": "ability"
+    },
+    {
+      "id": 1288133032,
+      "name": "citadel_ability_vandal_surge",
+      "class_name": "citadel_ability_vandal_surge",
+      "type": "ability"
+    },
+    {
+      "id": 2833514487,
+      "name": "ability_vandal_pillar",
+      "class_name": "ability_vandal_pillar",
+      "type": "ability"
+    },
+    {
+      "id": 371372145,
+      "name": "ability_haunt",
+      "class_name": "ability_haunt",
+      "type": "ability"
+    },
+    {
+      "id": 916959628,
+      "name": "citadel_ability_vandal_overflow",
+      "class_name": "citadel_ability_vandal_overflow",
+      "type": "ability"
+    },
+    {
+      "id": 2014234803,
+      "name": "出神入化",
+      "class_name": "citadel_weapon_magician_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3610020756,
+      "name": "近战",
+      "class_name": "ability_melee_magician",
+      "type": "ability"
+    },
+    {
+      "id": 3156905386,
+      "name": "乱心雷矢",
+      "class_name": "ability_magician_magicbolt",
+      "type": "ability"
+    },
+    {
+      "id": 3706135393,
+      "name": "乱影迷踪",
+      "class_name": "citadel_ability_magewalk",
+      "type": "ability"
+    },
+    {
+      "id": 994831172,
+      "name": "诡兔咒术",
+      "class_name": "ability_magician_animalcurse",
+      "type": "ability"
+    },
+    {
+      "id": 2524015798,
+      "name": "人造巨灵！",
+      "class_name": "ability_magician_shadowclone",
+      "type": "ability"
+    },
+    {
+      "id": 28521455,
+      "name": "ability_magician_magicbolt_trigger",
+      "class_name": "ability_magician_magicbolt_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 12456023,
+      "name": "幽灵助手",
+      "class_name": "ability_magician_cloneturret",
+      "type": "ability"
+    },
+    {
+      "id": 653642027,
+      "name": "幽灵助手",
+      "class_name": "ability_magician_cloneturret_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1410779535,
+      "name": "生死舞台",
+      "class_name": "ability_magician_stage",
+      "type": "ability"
+    },
+    {
+      "id": 3113315799,
+      "name": "终极大秀！",
+      "class_name": "ability_magician_bigbolt",
+      "type": "ability"
+    },
+    {
+      "id": 895140205,
+      "name": "金蝉脱壳",
+      "class_name": "ability_magician_escape",
+      "type": "ability"
+    },
+    {
+      "id": 191022746,
+      "name": "模仿大师",
+      "class_name": "ability_magician_copyult",
+      "type": "ability"
+    },
+    {
+      "id": 2142213586,
+      "name": "诡兔咒术",
+      "class_name": "ability_magician_animalhexarea",
+      "type": "ability"
+    },
+    {
+      "id": 2390247986,
+      "name": "平民之仆",
+      "class_name": "citadel_weapon_trapper_set",
+      "type": "weapon"
+    },
+    {
+      "id": 4050229048,
+      "name": "ability_melee_trapper",
+      "class_name": "ability_melee_trapper",
+      "type": "ability"
+    },
+    {
+      "id": 2675680636,
+      "name": "缓速毒瓶",
+      "class_name": "ability_trapper_poisonjar",
+      "type": "ability"
+    },
+    {
+      "id": 2876116869,
+      "name": "灵异爬虫",
+      "class_name": "ability_trapper_spiderwave",
+      "type": "ability"
+    },
+    {
+      "id": 3322902852,
+      "name": "虫障",
+      "class_name": "ability_trapper_spidershield",
+      "type": "ability"
+    },
+    {
+      "id": 1289909147,
+      "name": "诡异丝线",
+      "class_name": "ability_trapper_fear",
+      "type": "ability"
+    },
+    {
+      "id": 3360792911,
+      "name": "盘丝设困",
+      "class_name": "ability_trapper_webwall",
+      "type": "ability"
+    },
+    {
+      "id": 1502050181,
+      "name": "ability_trapper_fear1",
+      "class_name": "ability_trapper_fear1",
+      "type": "ability"
+    },
+    {
+      "id": 3294175151,
+      "name": "伞枪",
+      "class_name": "citadel_weapon_operative_set",
+      "type": "weapon"
+    },
+    {
+      "id": 4210991587,
+      "name": "雨伞戏法",
+      "class_name": "operative_umbrella_maneuver",
+      "type": "ability"
+    },
+    {
+      "id": 1773588524,
+      "name": "盲点突袭",
+      "class_name": "operative_blindside",
+      "type": "ability"
+    },
+    {
+      "id": 1101238302,
+      "name": "惊雷之示",
+      "class_name": "operative_revelation",
+      "type": "ability"
+    },
+    {
+      "id": 3318975115,
+      "name": "citadel_weapon_gunslinger2_set",
+      "class_name": "citadel_weapon_gunslinger2_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2995140627,
+      "name": "烈焰小魔",
+      "class_name": "ability_gunslinger_spreadingfire",
+      "type": "ability"
+    },
+    {
+      "id": 2610344982,
+      "name": "妙手奇技",
+      "class_name": "ability_empowerbullet",
+      "type": "ability"
+    },
+    {
+      "id": 1224888294,
+      "name": "狱火飞降",
+      "class_name": "ability_gunslinger_demon_carbine",
+      "type": "ability"
+    },
+    {
+      "id": 3248109871,
+      "name": "魔弹疾袭",
+      "class_name": "ability_gunslinger_salvo",
+      "type": "ability"
+    },
+    {
+      "id": 2839987102,
+      "name": "炼狱烙印",
+      "class_name": "gunslinger_demonMark",
+      "type": "ability"
+    },
+    {
+      "id": 289749826,
+      "name": "gunslinger_knockbackblast",
+      "class_name": "gunslinger_knockbackblast",
+      "type": "ability"
+    },
+    {
+      "id": 2502155040,
+      "name": "新晋大亨",
+      "class_name": "citadel_weapon_vampirebat_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1372322902,
+      "name": "近战",
+      "class_name": "ability_melee_vampirebat",
+      "type": "ability"
+    },
+    {
+      "id": 2398133749,
+      "name": "绯红蝠影",
+      "class_name": "ability_vampirebat_batblink",
+      "type": "ability"
+    },
+    {
+      "id": 1233782561,
+      "name": "爱的轻啮",
+      "class_name": "ability_vampirebat_lovebites",
+      "type": "ability"
+    },
+    {
+      "id": 3379486147,
+      "name": "夜晚霸主",
+      "class_name": "ability_vampirebat_batswarm",
+      "type": "ability"
+    },
+    {
+      "id": 2173193859,
+      "name": "ability_vampirebat_batblink_trigger",
+      "class_name": "ability_vampirebat_batblink_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 760825750,
+      "name": "ability_vampirebat_batcloud",
+      "class_name": "ability_vampirebat_batcloud",
+      "type": "ability"
+    },
+    {
+      "id": 193508101,
+      "name": "挥伞",
+      "class_name": "ability_vampirebat_steallife",
+      "type": "ability"
+    },
+    {
+      "id": 57866690,
+      "name": "新晋大亨",
+      "class_name": "citadel_weapon_vampirebat_set2",
+      "type": "weapon"
+    },
+    {
+      "id": 1590129566,
+      "name": "citadel_weapon_boho_set",
+      "class_name": "citadel_weapon_boho_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1318429798,
+      "name": "ability_melee_boho",
+      "class_name": "ability_melee_boho",
+      "type": "ability"
+    },
+    {
+      "id": 370209602,
+      "name": "ability_boho_damageshare",
+      "class_name": "ability_boho_damageshare",
+      "type": "ability"
+    },
+    {
+      "id": 2000761890,
+      "name": "ability_boho_bouncyprojectile",
+      "class_name": "ability_boho_bouncyprojectile",
+      "type": "ability"
+    },
+    {
+      "id": 3962304265,
+      "name": "ability_boho_doublehit",
+      "class_name": "ability_boho_doublehit",
+      "type": "ability"
+    },
+    {
+      "id": 759370291,
+      "name": "ability_boho_channeltether",
+      "class_name": "ability_boho_channeltether",
+      "type": "ability"
+    },
+    {
+      "id": 1831181190,
+      "name": "ability_boho_skipgrenade",
+      "class_name": "ability_boho_skipgrenade",
+      "type": "ability"
+    },
+    {
+      "id": 3793541808,
+      "name": "ability_boho_ability02",
+      "class_name": "ability_boho_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 2674556961,
+      "name": "ability_boho_ability03",
+      "class_name": "ability_boho_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 1069317536,
+      "name": "ability_boho_ability04",
+      "class_name": "ability_boho_ability04",
+      "type": "ability"
+    },
+    {
+      "id": 1815345037,
+      "name": "ability_boho_ridebroom",
+      "class_name": "ability_boho_ridebroom",
+      "type": "ability"
+    },
+    {
+      "id": 1761919638,
+      "name": "citadel_weapon_swan_set",
+      "class_name": "citadel_weapon_swan_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2605250528,
+      "name": "ability_melee_swan",
+      "class_name": "ability_melee_swan",
+      "type": "ability"
+    },
+    {
+      "id": 2619369142,
+      "name": "ability_swan_featherboomerang",
+      "class_name": "ability_swan_featherboomerang",
+      "type": "ability"
+    },
+    {
+      "id": 682591488,
+      "name": "凌空越步",
+      "class_name": "ability_swan_leap",
+      "type": "ability"
+    },
+    {
+      "id": 1418303954,
+      "name": "闪转腾挪",
+      "class_name": "ability_swan_acrobat",
+      "type": "ability"
+    },
+    {
+      "id": 1048488396,
+      "name": "ability_swan_ult",
+      "class_name": "ability_swan_ult",
+      "type": "ability"
+    },
+    {
+      "id": 3977811669,
+      "name": "citadel_weapon_skyrunner_set",
+      "class_name": "citadel_weapon_skyrunner_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1274698030,
+      "name": "ability_melee_skyrunner",
+      "class_name": "ability_melee_skyrunner",
+      "type": "ability"
+    },
+    {
+      "id": 228680142,
+      "name": "弹跳飞弹",
+      "class_name": "ability_skyrunner_flakshot",
+      "type": "ability"
+    },
+    {
+      "id": 3449758496,
+      "name": "ability_skyrunner_magic_beam",
+      "class_name": "ability_skyrunner_magic_beam",
+      "type": "ability"
+    },
+    {
+      "id": 201562678,
+      "name": "荡索",
+      "class_name": "ability_skyrunner_swingline",
+      "type": "ability"
+    },
+    {
+      "id": 425769687,
+      "name": "ability_skyrunner_ult",
+      "class_name": "ability_skyrunner_ult",
+      "type": "ability"
+    },
+    {
+      "id": 2330506722,
+      "name": "citadel_weapon_skyrunner_alt",
+      "class_name": "citadel_weapon_skyrunner_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 122168569,
+      "name": "citadel_weapon_druid_set",
+      "class_name": "citadel_weapon_druid_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3204148430,
+      "name": "ability_melee_druid",
+      "class_name": "ability_melee_druid",
+      "type": "ability"
+    },
+    {
+      "id": 3923533266,
+      "name": "ability_druid_leech_seed",
+      "class_name": "ability_druid_leech_seed",
+      "type": "ability"
+    },
+    {
+      "id": 2082403219,
+      "name": "ability_druid_helicopter_seeds",
+      "class_name": "ability_druid_helicopter_seeds",
+      "type": "ability"
+    },
+    {
+      "id": 2800600819,
+      "name": "ability_druid_sprout",
+      "class_name": "ability_druid_sprout",
+      "type": "ability"
+    },
+    {
+      "id": 2510227556,
+      "name": "ability_druid_ult",
+      "class_name": "ability_druid_ult",
+      "type": "ability"
+    },
+    {
+      "id": 3679258313,
+      "name": "ability_druid_plant_invis_bush",
+      "class_name": "ability_druid_plant_invis_bush",
+      "type": "ability"
+    },
+    {
+      "id": 609857027,
+      "name": "ability_druid_plant_branch_wall",
+      "class_name": "ability_druid_plant_branch_wall",
+      "type": "ability"
+    },
+    {
+      "id": 308607838,
+      "name": "ability_druid_plant_healing_tree",
+      "class_name": "ability_druid_plant_healing_tree",
+      "type": "ability"
+    },
+    {
+      "id": 3828288251,
+      "name": "ability_druid_plant_something",
+      "class_name": "ability_druid_plant_something",
+      "type": "ability"
+    },
+    {
+      "id": 581038282,
+      "name": "citadel_weapon_graf_set",
+      "class_name": "citadel_weapon_graf_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2614530871,
+      "name": "ability_melee_graf",
+      "class_name": "ability_melee_graf",
+      "type": "ability"
+    },
+    {
+      "id": 2627122290,
+      "name": "ability_graf_ability01",
+      "class_name": "ability_graf_ability01",
+      "type": "ability"
+    },
+    {
+      "id": 4197612718,
+      "name": "ability_graf_ability02",
+      "class_name": "ability_graf_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 2949458312,
+      "name": "ability_graf_ability03",
+      "class_name": "ability_graf_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 2561043068,
+      "name": "ability_graf_ult",
+      "class_name": "ability_graf_ult",
+      "type": "ability"
+    },
+    {
+      "id": 3877402249,
+      "name": "citadel_weapon_fortuna_set",
+      "class_name": "citadel_weapon_fortuna_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1388731643,
+      "name": "ability_melee_fortuna",
+      "class_name": "ability_melee_fortuna",
+      "type": "ability"
+    },
+    {
+      "id": 309803113,
+      "name": "ability_fortuna_ability01",
+      "class_name": "ability_fortuna_ability01",
+      "type": "ability"
+    },
+    {
+      "id": 3803152704,
+      "name": "ability_fortuna_ability02",
+      "class_name": "ability_fortuna_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 620778714,
+      "name": "ability_fortuna_ability03",
+      "class_name": "ability_fortuna_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 3632058121,
+      "name": "ability_fortuna_ult",
+      "class_name": "ability_fortuna_ult",
+      "type": "ability"
+    },
+    {
+      "id": 2079380905,
+      "name": "来生警示",
+      "class_name": "citadel_weapon_frank_set2",
+      "type": "weapon"
+    },
+    {
+      "id": 3745177128,
+      "name": "近战",
+      "class_name": "ability_melee_frank",
+      "type": "ability"
+    },
+    {
+      "id": 3727084744,
+      "name": "快速启动",
+      "class_name": "ability_frank_selfzap",
+      "type": "ability"
+    },
+    {
+      "id": 1472593493,
+      "name": "苦楚灵氲",
+      "class_name": "ability_frank_painaura",
+      "type": "ability"
+    },
+    {
+      "id": 3493884851,
+      "name": "骇然复苏",
+      "class_name": "ability_frank_revive",
+      "type": "ability"
+    },
+    {
+      "id": 2043074967,
+      "name": "疼痛蓄积",
+      "class_name": "ability_frank_shocktarget2",
+      "type": "ability"
+    },
+    {
+      "id": 353851685,
+      "name": "章节末尾",
+      "class_name": "citadel_weapon_bookworm_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3850113264,
+      "name": "近战",
+      "class_name": "ability_melee_bookworm",
+      "type": "ability"
+    },
+    {
+      "id": 604448162,
+      "name": "书龙",
+      "class_name": "ability_bookworm_dragonfire",
+      "type": "ability"
+    },
+    {
+      "id": 3054993162,
+      "name": "迷人读物",
+      "class_name": "ability_bookworm_aoemagic",
+      "type": "ability"
+    },
+    {
+      "id": 3553292912,
+      "name": "主角护体",
+      "class_name": "ability_bookworm_knightbarrier",
+      "type": "ability"
+    },
+    {
+      "id": 1841901343,
+      "name": "集结冲锋",
+      "class_name": "ability_bookworm_knightcharge",
+      "type": "ability"
+    },
+    {
+      "id": 4260448939,
+      "name": "章节末尾",
+      "class_name": "citadel_weapon_bookworm_set2",
+      "type": "weapon"
+    },
+    {
+      "id": 3409956698,
+      "name": "微笑服务",
+      "class_name": "citadel_weapon_doorman_set",
+      "type": "weapon"
+    },
+    {
+      "id": 4144812912,
+      "name": "微笑服务",
+      "class_name": "citadel_weapon_doorman_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 2903891855,
+      "name": "近战",
+      "class_name": "ability_melee_doorman",
+      "type": "ability"
+    },
+    {
+      "id": 109766091,
+      "name": "任意门",
+      "class_name": "ability_doorman_doorway",
+      "type": "ability"
+    },
+    {
+      "id": 3720109443,
+      "name": "关门",
+      "class_name": "ability_doorman_doorway_close",
+      "type": "ability"
+    },
+    {
+      "id": 1719512318,
+      "name": "行李车",
+      "class_name": "ability_doorman_luggage_cart",
+      "type": "ability"
+    },
+    {
+      "id": 103496908,
+      "name": "呼叫铃",
+      "class_name": "ability_doorman_bomb",
+      "type": "ability"
+    },
+    {
+      "id": 1703045691,
+      "name": "酒店宾客",
+      "class_name": "ability_doorman_hotel",
+      "type": "ability"
+    },
+    {
+      "id": 3395613043,
+      "name": "朋克摇滚羊",
+      "class_name": "citadel_weapon_punkgoat_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3152475531,
+      "name": "ability_punkgoat_slide",
+      "class_name": "ability_punkgoat_slide",
+      "type": "ability"
+    },
+    {
+      "id": 3023323617,
+      "name": "近战",
+      "class_name": "ability_melee_punkgoat",
+      "type": "ability"
+    },
+    {
+      "id": 3296031213,
+      "name": "烂醉",
+      "class_name": "ability_punkgoat_blasted",
+      "type": "ability"
+    },
+    {
+      "id": 3762861984,
+      "name": "锁链囚徒",
+      "class_name": "ability_punkgoat_tether",
+      "type": "ability"
+    },
+    {
+      "id": 1792773251,
+      "name": "暴动之羊",
+      "class_name": "ability_punkgoat_goatflip",
+      "type": "ability"
+    },
+    {
+      "id": 1841661392,
+      "name": "向下猛击",
+      "class_name": "ability_punkgoat_ult",
+      "type": "ability"
+    },
+    {
+      "id": 160782216,
+      "name": "绯红之握",
+      "class_name": "citadel_weapon_drifter_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2201766712,
+      "name": "割取者",
+      "class_name": "citadel_weapon_drifter_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 1184405291,
+      "name": "近战",
+      "class_name": "ability_melee_drifter",
+      "type": "ability"
+    },
+    {
+      "id": 3120550633,
+      "name": "撕裂",
+      "class_name": "drifter_blood_blast",
+      "type": "ability"
+    },
+    {
+      "id": 1264175662,
+      "name": "潜行印记",
+      "class_name": "drifter_shadow_mark",
+      "type": "ability"
+    },
+    {
+      "id": 3534684567,
+      "name": "伏击",
+      "class_name": "drifter_shadow_mark_teleport",
+      "type": "ability"
+    },
+    {
+      "id": 1033019133,
+      "name": "腥气",
+      "class_name": "ability_drifter_hunger",
+      "type": "ability"
+    },
+    {
+      "id": 1168182161,
+      "name": "永恒之夜",
+      "class_name": "drifter_darkness",
+      "type": "ability"
+    },
+    {
+      "id": 1866303329,
+      "name": "Opera Gun",
+      "class_name": "citadel_weapon_opera_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3326957253,
+      "name": "近战",
+      "class_name": "ability_melee_opera",
+      "type": "ability"
+    },
+    {
+      "id": 808611817,
+      "name": "ability_opera_ability01",
+      "class_name": "ability_opera_ability01",
+      "type": "ability"
+    },
+    {
+      "id": 1777250969,
+      "name": "ability_opera_ability02",
+      "class_name": "ability_opera_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 3819597066,
+      "name": "ability_opera_ability03",
+      "class_name": "ability_opera_ability03",
+      "type": "ability"
+    },
+    {
+      "id": 463497510,
+      "name": "ability_opera_ult",
+      "class_name": "ability_opera_ult",
+      "type": "ability"
+    },
+    {
+      "id": 10546756,
+      "name": "weapon_upgrade_t1",
+      "class_name": "weapon_upgrade_t1",
+      "type": "weapon"
+    },
+    {
+      "id": 1620942471,
+      "name": "weapon_upgrade_t2",
+      "class_name": "weapon_upgrade_t2",
+      "type": "weapon"
+    },
+    {
+      "id": 506109244,
+      "name": "weapon_upgrade_t3",
+      "class_name": "weapon_upgrade_t3",
+      "type": "weapon"
+    },
+    {
+      "id": 361904051,
+      "name": "weapon_upgrade_t4",
+      "class_name": "weapon_upgrade_t4",
+      "type": "weapon"
+    },
+    {
+      "id": 349524508,
+      "name": "weapon_upgrade_t5",
+      "class_name": "weapon_upgrade_t5",
+      "type": "weapon"
+    },
+    {
+      "id": 1548066885,
+      "name": "扩容弹匣",
+      "class_name": "upgrade_clip_size",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1009965641,
+      "name": "猎怪弹",
+      "class_name": "upgrade_non_player_bonus",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 709540378,
+      "name": "特异供奉",
+      "class_name": "upgrade_non_player_bonus_sacrifice",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1248737459,
+      "name": "拾弹能手",
+      "class_name": "upgrade_ammo_scavenger",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3535785353,
+      "name": "upgrade_clip_size_fixed",
+      "class_name": "upgrade_clip_size_fixed",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2861048274,
+      "name": "upgrade_clip_size_fixed_t3",
+      "class_name": "upgrade_clip_size_fixed_t3",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 811521119,
+      "name": "特斯拉弹",
+      "class_name": "upgrade_chain_lightning",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 710436191,
+      "name": "积雷电容",
+      "class_name": "upgrade_capacitor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3316018900,
+      "name": "upgrade_galvanic_storm",
+      "class_name": "upgrade_galvanic_storm",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2678489038,
+      "name": "空尖弹",
+      "class_name": "upgrade_hollow_point_rounds",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2064029594,
+      "name": "先发强袭",
+      "class_name": "upgrade_pristine_emblem",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1544322593,
+      "name": "upgrade_stabilizer",
+      "class_name": "upgrade_stabilizer",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3077079169,
+      "name": "高速弹",
+      "class_name": "upgrade_high_velocity_mag",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1437614329,
+      "name": "近战疗法",
+      "class_name": "upgrade_lifestrike_gauntlets",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 4204808176,
+      "name": "对等还击",
+      "class_name": "upgrade_melee_rebuttal",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1414025773,
+      "name": "法术反制",
+      "class_name": "upgrade_counterspell",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3791587546,
+      "name": "重压射击",
+      "class_name": "upgrade_weighted_shots",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4238249888,
+      "name": "远古战盾",
+      "class_name": "upgrade_ancient_shield",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1342610602,
+      "name": "近身决斗",
+      "class_name": "upgrade_close_range",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3331811235,
+      "name": "远击威力",
+      "class_name": "upgrade_long_range",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 393974127,
+      "name": "减速弹",
+      "class_name": "upgrade_slowing_bullets",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2037039379,
+      "name": "抑制术",
+      "class_name": "upgrade_inhibitor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1889400890,
+      "name": "upgrade_small_attack_speed",
+      "class_name": "upgrade_small_attack_speed",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1144549437,
+      "name": "碎灵子弹",
+      "class_name": "upgrade_tech_defense_shredders",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1109351073,
+      "name": "upgrade_attack_speed_1",
+      "class_name": "upgrade_attack_speed_1",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1100809516,
+      "name": "upgrade_nearby_enemy_boost",
+      "class_name": "upgrade_nearby_enemy_boost",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2108215830,
+      "name": "英雄光环",
+      "class_name": "upgrade_dps_aura",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 775925321,
+      "name": "upgrade_weapon_detention_ammo",
+      "class_name": "upgrade_weapon_detention_ammo",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 619484391,
+      "name": "沉默之潮",
+      "class_name": "upgrade_targeted_silence",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3927044172,
+      "name": "作祟尖叫",
+      "class_name": "upgrade_haunting_scream",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1113837674,
+      "name": "沉默子弹",
+      "class_name": "upgrade_proc_silence",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3133167885,
+      "name": "沉默子弹",
+      "class_name": "upgrade_silencer",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1503218332,
+      "name": "upgrade_proc_disarm",
+      "class_name": "upgrade_proc_disarm",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1414319208,
+      "name": "狂战士",
+      "class_name": "upgrade_berserker",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 339443430,
+      "name": "狂乱",
+      "class_name": "upgrade_fervor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1282141666,
+      "name": "虹吸弹",
+      "class_name": "upgrade_siphon_bullets",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2010028405,
+      "name": "头弹奖励",
+      "class_name": "upgrade_headshot_booster",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1770441818,
+      "name": "头弹弱防",
+      "class_name": "upgrade_headshot_booster2",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2152872419,
+      "name": "弹无虚发",
+      "class_name": "upgrade_sharpshooter",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4053935515,
+      "name": "猎头",
+      "class_name": "upgrade_headhunter",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4075861416,
+      "name": "元灵撕裂",
+      "class_name": "upgrade_spellslinger_headshots",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3884003354,
+      "name": "头弹破防",
+      "class_name": "upgrade_banshee_slugs",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 184951197,
+      "name": "upgrade_proc_tech_damage",
+      "class_name": "upgrade_proc_tech_damage",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 395867183,
+      "name": "秘术射击",
+      "class_name": "upgrade_crackshot",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1396247347,
+      "name": "幸运一击",
+      "class_name": "upgrade_critshot",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2095565695,
+      "name": "近身猛击",
+      "class_name": "upgrade_close_quarter_combat",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4284855775,
+      "name": "upgrade_clip_size_2",
+      "class_name": "upgrade_clip_size_2",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3449296332,
+      "name": "upgrade_clip_size_3",
+      "class_name": "upgrade_clip_size_3",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3696726732,
+      "name": "毒弹",
+      "class_name": "upgrade_toxic_bullets",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3791295884,
+      "name": "upgrade_attack_speed_2",
+      "class_name": "upgrade_attack_speed_2",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4190165534,
+      "name": "upgrade_drum_magazine",
+      "class_name": "upgrade_drum_magazine",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2480592370,
+      "name": "跳弹射击",
+      "class_name": "upgrade_ricochet",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 4149380528,
+      "name": "巅峰之战",
+      "class_name": "upgrade_apex_combat",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3633614685,
+      "name": "额外生命",
+      "class_name": "upgrade_health",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2858617477,
+      "name": "坚韧",
+      "class_name": "upgrade_health_2",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1448361452,
+      "name": "upgrade_toughness_3",
+      "class_name": "upgrade_toughness_3",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3713423303,
+      "name": "子弹护甲",
+      "class_name": "upgrade_bullet_armor",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 223594321,
+      "name": "元灵护甲",
+      "class_name": "upgrade_tech_armor",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1575167590,
+      "name": "upgrade_health_regen_1",
+      "class_name": "upgrade_health_regen_1",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 499683006,
+      "name": "子弹回复",
+      "class_name": "upgrade_vampire",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 790496977,
+      "name": "upgrade_double_jump",
+      "class_name": "upgrade_double_jump",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3321728133,
+      "name": "upgrade_health_regen_aura",
+      "class_name": "upgrade_health_regen_aura",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1047818222,
+      "name": "减益缩短",
+      "class_name": "upgrade_debuff_reducer",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3731635960,
+      "name": "驱散魔法",
+      "class_name": "upgrade_reduce_debuff_duration",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1825391146,
+      "name": "upgrade_high_impact_armor",
+      "class_name": "upgrade_high_impact_armor",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1711193274,
+      "name": "upgrade_slow_immunity",
+      "class_name": "upgrade_slow_immunity",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 471704443,
+      "name": "upgrade_weapon_power_and_health_drain",
+      "class_name": "upgrade_weapon_power_and_health_drain",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1319649491,
+      "name": "upgrade_active_bullet_shield",
+      "class_name": "upgrade_active_bullet_shield",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2163598980,
+      "name": "元灵护体",
+      "class_name": "upgrade_tech_purge",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3140772621,
+      "name": "子弹坚甲",
+      "class_name": "upgrade_improved_bullet_armor",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1378931225,
+      "name": "铜皮铁骨",
+      "class_name": "upgrade_metal_skin",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2566692615,
+      "name": "治疗强化",
+      "class_name": "upgrade_healing_booster",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3585132399,
+      "name": "坚毅之心",
+      "class_name": "upgrade_chonky",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 865846625,
+      "name": "赤蟥",
+      "class_name": "upgrade_damage_recycler",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1298427343,
+      "name": "upgrade_bullet_damage_reduction_aura",
+      "class_name": "upgrade_bullet_damage_reduction_aura",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3399065363,
+      "name": "疾跑靴",
+      "class_name": "upgrade_sprint_booster",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3074274290,
+      "name": "寻猎季节",
+      "class_name": "upgrade_trophy_collector",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2447176615,
+      "name": "疾速不怠",
+      "class_name": "upgrade_cardio_calibrator",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 334300056,
+      "name": "跑酷大师",
+      "class_name": "upgrade_superior_stamina",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 564937160,
+      "name": "空中霸权",
+      "class_name": "upgrade_aerial_supremacy",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 668299740,
+      "name": "快手连发",
+      "class_name": "upgrade_rapid_rounds",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 4139877411,
+      "name": "耐力补给",
+      "class_name": "upgrade_improved_stamina",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2481177645,
+      "name": "猎人光环",
+      "class_name": "upgrade_bullet_armor_reduction_aura",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1962740586,
+      "name": "upgrade_camouflage",
+      "class_name": "upgrade_camouflage",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3038950099,
+      "name": "upgrade_regenerative_armor",
+      "class_name": "upgrade_regenerative_armor",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1672893796,
+      "name": "刚毅",
+      "class_name": "upgrade_grit",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 805079544,
+      "name": "武器防护",
+      "class_name": "upgrade_weapon_shielding",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 112198670,
+      "name": "元灵防护",
+      "class_name": "upgrade_spirit_bubble",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1235347618,
+      "name": "战斗背心",
+      "class_name": "upgrade_regenerating_bullet_shield",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3970837787,
+      "name": "附魔师纹章",
+      "class_name": "upgrade_magic_shield",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 968099481,
+      "name": "灵力扩增",
+      "class_name": "upgrade_improved_spirit",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1439347412,
+      "name": "秘术愈疗",
+      "class_name": "upgrade_mystic_regeneration",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 7409189,
+      "name": "灵力高涨",
+      "class_name": "upgrade_soaring_spirit",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2226497419,
+      "name": "元灵漫溢",
+      "class_name": "upgrade_tech_overflow",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3361075077,
+      "name": "回应射击",
+      "class_name": "upgrade_return_fire",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1193964439,
+      "name": "强效扩张",
+      "class_name": "upgrade_tech_range",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 754480263,
+      "name": "秘术扩张",
+      "class_name": "upgrade_magic_reach",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3776945997,
+      "name": "额外充能",
+      "class_name": "upgrade_extra_charge",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 876563814,
+      "name": "元灵吸收",
+      "class_name": "upgrade_health_stealing_magic",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2645639421,
+      "name": "upgrade_disarm",
+      "class_name": "upgrade_disarm",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2971868509,
+      "name": "粉碎护甲",
+      "class_name": "upgrade_bullet_resist_shredder",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3577481646,
+      "name": "秘术余波",
+      "class_name": "upgrade_mystic_reverb",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1998374645,
+      "name": "秘术爆发",
+      "class_name": "upgrade_magic_burst",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2121044373,
+      "name": "重装克星",
+      "class_name": "upgrade_magic_shock",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1052584266,
+      "name": "upgrade_arcane_medallion",
+      "class_name": "upgrade_arcane_medallion",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2081037738,
+      "name": "秘术脆弱",
+      "class_name": "upgrade_magic_vulnerability",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2603935618,
+      "name": "不治魔咒",
+      "class_name": "upgrade_healbane",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1102081447,
+      "name": "秘术缓速",
+      "class_name": "upgrade_magic_slow",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3005970438,
+      "name": "伤上加伤",
+      "class_name": "upgrade_escalating_exposure",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 787198704,
+      "name": "火速充能",
+      "class_name": "upgrade_rapid_recharge",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 424779525,
+      "name": "跃升之印",
+      "class_name": "upgrade_omnicharge_pendant",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 380806748,
+      "name": "冷却压缩",
+      "class_name": "upgrade_magic_tempo",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3261353684,
+      "name": "超速冷却",
+      "class_name": "upgrade_cooldown_reduction",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 915014646,
+      "name": "超凡冷却",
+      "class_name": "upgrade_transcendent_cooldown",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3893702034,
+      "name": "永恒纹章",
+      "class_name": "upgrade_timeless_emblem",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3456645009,
+      "name": "幽影瞬步",
+      "class_name": "upgrade_shadow_step",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3789823638,
+      "name": "upgrade_duration_extender",
+      "class_name": "upgrade_duration_extender",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3013879715,
+      "name": "upgrade_slowing_tech",
+      "class_name": "upgrade_slowing_tech",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 1813726886,
+      "name": "减速魔咒",
+      "class_name": "upgrade_containment",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1219329868,
+      "name": "元灵衰竭",
+      "class_name": "upgrade_spirit_sap",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2142980412,
+      "name": "聚焦透镜",
+      "class_name": "upgrade_focus_lens",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2922054143,
+      "name": "锈蚀枪管",
+      "class_name": "upgrade_withering_whip",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2061878743,
+      "name": "缴械魔咒",
+      "class_name": "upgrade_greater_withering_whip",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1804594021,
+      "name": "营救光束",
+      "class_name": "upgrade_rescue_beam",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2329546537,
+      "name": "重生",
+      "class_name": "upgrade_personal_rejuvenator",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4003032160,
+      "name": "原地复活",
+      "class_name": "upgrade_rebirth",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1993213427,
+      "name": "upgrade_long_range_slowing_tech",
+      "class_name": "upgrade_long_range_slowing_tech",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3064545951,
+      "name": "upgrade_full_spectrum",
+      "class_name": "upgrade_full_spectrum",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 4249800570,
+      "name": "upgrade_tech_cleave",
+      "class_name": "upgrade_tech_cleave",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1288322878,
+      "name": "upgrade_bonus_ability_charge_3",
+      "class_name": "upgrade_bonus_ability_charge_3",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4245766497,
+      "name": "upgrade_charge_mastery",
+      "class_name": "upgrade_charge_mastery",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3144988365,
+      "name": "衰变",
+      "class_name": "upgrade_rupture",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2417568017,
+      "name": "敌之灾患",
+      "class_name": "upgrade_discord",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 776145721,
+      "name": "upgrade_aoe_tech_shield",
+      "class_name": "upgrade_aoe_tech_shield",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1254091416,
+      "name": "天锤压顶",
+      "class_name": "upgrade_target_stun",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1371725689,
+      "name": "幻影突袭",
+      "class_name": "upgrade_phantom_strike",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3270001687,
+      "name": "传送石",
+      "class_name": "upgrade_warp_stone",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1152158042,
+      "name": "雷织漩涡",
+      "class_name": "upgrade_aoe_root",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 677738769,
+      "name": "刷新环",
+      "class_name": "upgrade_ability_refresher",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 630839635,
+      "name": "回音碎片",
+      "class_name": "upgrade_ability_power_shard",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 395944548,
+      "name": "痛苦脉冲",
+      "class_name": "upgrade_tech_damage_pulse",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3361811174,
+      "name": "幸免于难",
+      "class_name": "upgrade_cheat_death",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3276909180,
+      "name": "upgrade_reload_speed",
+      "class_name": "upgrade_reload_speed",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2560018361,
+      "name": "upgrade_cloaking_device",
+      "class_name": "upgrade_cloaking_device",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1798666702,
+      "name": "来去无踪",
+      "class_name": "upgrade_cloaking_device_active",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3662153307,
+      "name": "upgrade_fire_rate_aura",
+      "class_name": "upgrade_fire_rate_aura",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 607292868,
+      "name": "upgrade_weapon_overdrive_clip",
+      "class_name": "upgrade_weapon_overdrive_clip",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3830846077,
+      "name": "升空飞跃 - 已禁用",
+      "class_name": "upgrade_rocket_boots",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 600033864,
+      "name": "升空飞跃",
+      "class_name": "upgrade_rocket_booster",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 271801138,
+      "name": "upgrade_aerial_assault",
+      "class_name": "upgrade_aerial_assault",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2956256701,
+      "name": "治疗之环",
+      "class_name": "upgrade_health_nova",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2059712766,
+      "name": "疗愈护符",
+      "class_name": "upgrade_restorative_locket",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1710079648,
+      "name": "治疗仪式",
+      "class_name": "upgrade_health_stimpak",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 4121584236,
+      "name": "缩小射线",
+      "class_name": "upgrade_shrink_ray",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1797283378,
+      "name": "灵力灌注",
+      "class_name": "upgrade_infuser",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 857669956,
+      "name": "护卫结界",
+      "class_name": "upgrade_guardian_ward",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1662311306,
+      "name": "神圣屏障",
+      "class_name": "upgrade_divine_barrier",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 937242723,
+      "name": "upgrade_aoe_smoke_bomb",
+      "class_name": "upgrade_aoe_smoke_bomb",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1932939246,
+      "name": "炼金之火",
+      "class_name": "upgrade_thermal_detonator",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 989206714,
+      "name": "殷红贡礼",
+      "class_name": "upgrade_blood_tribute",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3403085434,
+      "name": "轻盈飞步",
+      "class_name": "upgrade_fleetfoot_boots",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3977876567,
+      "name": "动能冲刺",
+      "class_name": "upgrade_kinetic_sash",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1150006784,
+      "name": "秘法涌动",
+      "class_name": "upgrade_arcane_surge",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 389243496,
+      "name": "upgrade_weapon_eater",
+      "class_name": "upgrade_weapon_eater",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 315518818,
+      "name": "upgrade_weapon_instant_reload",
+      "class_name": "upgrade_weapon_instant_reload",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3357231760,
+      "name": "势不可挡",
+      "class_name": "upgrade_unstoppable",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2407781327,
+      "name": "巨人",
+      "class_name": "upgrade_colossus",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1976391348,
+      "name": "冰天雪地",
+      "class_name": "upgrade_cold_front",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3812615317,
+      "name": "极地冰暴",
+      "class_name": "upgrade_arctic_blast",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 486220748,
+      "name": "upgrade_aoe_silence",
+      "class_name": "upgrade_aoe_silence",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2533252781,
+      "name": "身躯虚化",
+      "class_name": "upgrade_self_bubble",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 385745034,
+      "name": "upgrade_stasis_bomb",
+      "class_name": "upgrade_stasis_bomb",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1641353616,
+      "name": "upgrade_quarantine",
+      "class_name": "upgrade_quarantine",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2617435668,
+      "name": "天谴圣物",
+      "class_name": "upgrade_glitch",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1959600032,
+      "name": "upgrade_imbued_ability",
+      "class_name": "upgrade_imbued_ability",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2951612397,
+      "name": "余威回荡",
+      "class_name": "upgrade_arcane_extension",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2717651715,
+      "name": "余威久久",
+      "class_name": "upgrade_imbued_duration_extender",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 365620721,
+      "name": "玻璃大炮",
+      "class_name": "upgrade_glass_cannon",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1409190604,
+      "name": "怒意之潮",
+      "class_name": "upgrade_fury_trance",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1055679805,
+      "name": "疗愈爆发",
+      "class_name": "upgrade_surging_power",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 481022061,
+      "name": "upgrade_mod_disruptor",
+      "class_name": "upgrade_mod_disruptor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2039312305,
+      "name": "upgrade_frenzy",
+      "class_name": "upgrade_frenzy",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 253917113,
+      "name": "upgrade_burst_fire_actuator",
+      "class_name": "upgrade_burst_fire_actuator",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1252627263,
+      "name": "生命打击",
+      "class_name": "upgrade_boxing_glove",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 465043967,
+      "name": "大伤元气",
+      "class_name": "upgrade_acolytes_glove",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 3190916303,
+      "name": "元灵收割",
+      "class_name": "upgrade_spirit_snatch",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 26002154,
+      "name": "近战蓄力",
+      "class_name": "upgrade_melee_charge",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 800008313,
+      "name": "粉碎重拳",
+      "class_name": "upgrade_crushing_fists",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3572021243,
+      "name": "upgrade_charmed_wraps",
+      "class_name": "upgrade_charmed_wraps",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1326137213,
+      "name": "upgrade_belt_fed_magazine",
+      "class_name": "upgrade_belt_fed_magazine",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2820116164,
+      "name": "金刚宝衫",
+      "class_name": "upgrade_diviners_kevlar",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2947183272,
+      "name": "容光焕发",
+      "class_name": "upgrade_resonant_healing",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2519598785,
+      "name": "灵力无边",
+      "class_name": "upgrade_boundless_spirit",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2739107182,
+      "name": "健步疾射",
+      "class_name": "upgrade_burst_fire",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 558396679,
+      "name": "元灵常驻",
+      "class_name": "upgrade_resilience",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2829638276,
+      "name": "加速回复",
+      "class_name": "upgrade_endurance",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2985482185,
+      "name": "upgrade_magic_clarity",
+      "class_name": "upgrade_magic_clarity",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 1292979587,
+      "name": "灵能涌动",
+      "class_name": "upgrade_magic_storm",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1925087134,
+      "name": "元灵压制",
+      "class_name": "upgrade_suppressor",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 84321454,
+      "name": "魔力装填",
+      "class_name": "upgrade_quick_silver",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3919289022,
+      "name": "水银重弹",
+      "class_name": "upgrade_ethereal_bullets",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2717142638,
+      "name": "upgrade_arcane_eater",
+      "class_name": "upgrade_arcane_eater",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2574520834,
+      "name": "upgrade_predator_precision",
+      "class_name": "upgrade_predator_precision",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2407033488,
+      "name": "火力渐升",
+      "class_name": "upgrade_intensifying_clip",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2463960640,
+      "name": "层层防御",
+      "class_name": "upgrade_reinforcing_casings",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 4104549924,
+      "name": "迅捷突击",
+      "class_name": "upgrade_blitz_bullets",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 865958998,
+      "name": "穿幕行者",
+      "class_name": "upgrade_veil_walker",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1644605047,
+      "name": "应急屏障",
+      "class_name": "upgrade_vex_barrier",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 951866250,
+      "name": "不屈之志",
+      "class_name": "upgrade_auto_cleanse",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3862866912,
+      "name": "疗愈子弹",
+      "class_name": "upgrade_medic_bullets",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 2356412290,
+      "name": "巨型弹匣",
+      "class_name": "upgrade_titan_round",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 3647584222,
+      "name": "裂光射击",
+      "class_name": "upgrade_split_shot",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 381961617,
+      "name": "高速装填",
+      "class_name": "upgrade_active_reload",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2800629741,
+      "name": "魔毯",
+      "class_name": "upgrade_magic_carpet",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1200177229,
+      "name": "六叶结界",
+      "class_name": "upgrade_spellshield",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 2331566268,
+      "name": "咒印铁拳",
+      "class_name": "upgrade_superacolytes_glove",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 194116661,
+      "name": "召唤导弹",
+      "class_name": "upgrade_magic_missile",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 138320648,
+      "name": "守护神的治疗",
+      "class_name": "upgrade_heal_on_level",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 343572757,
+      "name": "元灵燃烧",
+      "class_name": "upgrade_spirit_burn",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 493591231,
+      "name": "雷鸣卷轴",
+      "class_name": "upgrade_ultimate_burst",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3913864662,
+      "name": "灵魂爆炸",
+      "class_name": "upgrade_corpse_explosion",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 3028234315,
+      "name": "巫师护甲",
+      "class_name": "upgrade_absorbing_armor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1427630806,
+      "name": "治疗律动",
+      "class_name": "upgrade_healbuff",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3346798998,
+      "name": "无尽弹匣",
+      "class_name": "upgrade_infinitemagazine",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1497973293,
+      "name": "玻璃大炮 v2",
+      "class_name": "upgrade_glass_cannon2",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 673001892,
+      "name": "穿甲弹",
+      "class_name": "upgrade_aprounds",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 3269957497,
+      "name": "无限弹匣",
+      "class_name": "upgrade_infinite_rounds",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3491236900,
+      "name": "铁板重甲",
+      "class_name": "upgrade_deflecting_armor",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1955841979,
+      "name": "破咒护符",
+      "class_name": "upgrade_spellbreaker",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 1250307611,
+      "name": "破阵之势",
+      "class_name": "upgrade_juggernaut",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 2221211450,
+      "name": "施术之手",
+      "class_name": "upgrade_enchanted_holsters",
+      "type": "upgrade",
+      "cost": 6400
+    },
+    {
+      "id": 98582110,
+      "name": "追猎",
+      "class_name": "upgrade_weapon_backstabber",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 690458959,
+      "name": "疾速射击",
+      "class_name": "upgrade_express_shot",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1736094134,
+      "name": "炽天使之翼",
+      "class_name": "upgrade_icarus_wings",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 2054088113,
+      "name": "神秘钢琴",
+      "class_name": "upgrade_mystical_piano",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3949773228,
+      "name": "否决爆发",
+      "class_name": "upgrade_nullification_aura",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3729138568,
+      "name": "上界福佑",
+      "class_name": "upgrade_celestial_guidance",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 230297145,
+      "name": "天赐之礼",
+      "class_name": "upgrade_eternal_gift",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 4050602737,
+      "name": "秘术管道",
+      "class_name": "upgrade_patrons_blessing",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3568217437,
+      "name": "灵异子弹",
+      "class_name": "upgrade_eldritch_shot",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3523480953,
+      "name": "机遇斗篷",
+      "class_name": "upgrade_cloak_of_opportunity",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 64550694,
+      "name": "符文手套",
+      "class_name": "upgrade_runed_gauntlets",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1825399334,
+      "name": "霹雳便鞋",
+      "class_name": "upgrade_electric_slippers",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1132564516,
+      "name": "棱镜冲击",
+      "class_name": "upgrade_prism_blast",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 1558545403,
+      "name": "不稳定化合物",
+      "class_name": "upgrade_unstable_concoction",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 2068250483,
+      "name": "寒霜护符",
+      "class_name": "upgrade_shivas_bracelet",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 2319629810,
+      "name": "暗影突袭",
+      "class_name": "upgrade_shadow_strike",
+      "type": "upgrade",
+      "cost": 9999
+    },
+    {
+      "id": 3294954488,
+      "name": "弹道附魔",
+      "class_name": "upgrade_bulletshredimbue",
+      "type": "upgrade",
+      "cost": 3200
+    },
+    {
+      "id": 1763073141,
+      "name": "能量迸发",
+      "class_name": "upgrade_rechargingbullets",
+      "type": "upgrade",
+      "cost": 1600
+    },
+    {
+      "id": 2462046703,
+      "name": "金鹅蛋",
+      "class_name": "upgrade_goose_egg",
+      "type": "upgrade",
+      "cost": 800
+    },
+    {
+      "id": 616118051,
+      "name": "seasonal_ability_eat_halloween_candy",
+      "class_name": "seasonal_ability_eat_halloween_candy",
+      "type": "ability"
+    },
+    {
+      "id": 2029849853,
+      "name": "51:20",
+      "class_name": "citadel_weapon_priest_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2559648467,
+      "name": "近战",
+      "class_name": "ability_melee_priest",
+      "type": "ability"
+    },
+    {
+      "id": 1764146857,
+      "name": "重创一击",
+      "class_name": "ability_priest_knockback",
+      "type": "ability"
+    },
+    {
+      "id": 3093645682,
+      "name": "灵雾舒愈",
+      "class_name": "ability_priest_selfheal",
+      "type": "ability"
+    },
+    {
+      "id": 2260066289,
+      "name": "隐忍",
+      "class_name": "ability_priest_stackingdefense",
+      "type": "ability"
+    },
+    {
+      "id": 519002049,
+      "name": "主的愤怒",
+      "class_name": "citadel_weapon_priest_crossbow",
+      "type": "weapon"
+    },
+    {
+      "id": 2918874166,
+      "name": "主的愤怒",
+      "class_name": "ability_priest_weaponswap",
+      "type": "ability"
+    },
+    {
+      "id": 476551004,
+      "name": "催泪手雷",
+      "class_name": "ability_priest_smokegrenade",
+      "type": "ability"
+    },
+    {
+      "id": 1034605902,
+      "name": "神佑背心",
+      "class_name": "ability_priest_antispiritvest",
+      "type": "ability"
+    },
+    {
+      "id": 2443795083,
+      "name": "窒息熏香",
+      "class_name": "ability_priest_silencebomb",
+      "type": "ability"
+    },
+    {
+      "id": 911307831,
+      "name": "祝圣榴弹",
+      "class_name": "ability_priest_flashbang",
+      "type": "ability"
+    },
+    {
+      "id": 11154161,
+      "name": "六角陷阱",
+      "class_name": "ability_priest_beartrap",
+      "type": "ability"
+    },
+    {
+      "id": 932332550,
+      "name": "ability_familiar_alt_weapon",
+      "class_name": "ability_familiar_alt_weapon",
+      "type": "weapon"
+    },
+    {
+      "id": 1961336982,
+      "name": "武器伤害",
+      "class_name": "ability_familiar_primary_weapon_bubblegun",
+      "type": "weapon"
+    },
+    {
+      "id": 2247993425,
+      "name": "近战",
+      "class_name": "ability_melee_familiar",
+      "type": "ability"
+    },
+    {
+      "id": 3692321247,
+      "name": "枕头大战",
+      "class_name": "ability_familiar_ability02",
+      "type": "ability"
+    },
+    {
+      "id": 2396527575,
+      "name": "小睡片刻",
+      "class_name": "ability_familiar_ability01",
+      "type": "ability"
+    },
+    {
+      "id": 536278136,
+      "name": "小小帮手",
+      "class_name": "ability_familiar_helpinghands",
+      "type": "ability"
+    },
+    {
+      "id": 1568845221,
+      "name": "紧跟同伴",
+      "class_name": "ability_familiar_attach",
+      "type": "ability"
+    },
+    {
+      "id": 2975289954,
+      "name": "跳到友军",
+      "class_name": "ability_familiar_attach_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1769657144,
+      "name": "伊克斯亚的骄傲",
+      "class_name": "citadel_weapon_fencer_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1470169038,
+      "name": "伊克斯亚的骄傲",
+      "class_name": "citadel_weapon_fencer_alt",
+      "type": "weapon"
+    },
+    {
+      "id": 1224118768,
+      "name": "近战",
+      "class_name": "ability_melee_fencer",
+      "type": "ability"
+    },
+    {
+      "id": 725153709,
+      "name": "脱战符文",
+      "class_name": "ability_fencer_throwblade",
+      "type": "ability"
+    },
+    {
+      "id": 2463759749,
+      "name": "ability_fencer_riposte_target_select",
+      "class_name": "ability_fencer_riposte_target_select",
+      "type": "ability"
+    },
+    {
+      "id": 2006773718,
+      "name": "还击",
+      "class_name": "ability_fencer_riposte",
+      "type": "ability"
+    },
+    {
+      "id": 147493976,
+      "name": "无瑕突进",
+      "class_name": "ability_fencer_lunge",
+      "type": "ability"
+    },
+    {
+      "id": 494112189,
+      "name": "见证精彩",
+      "class_name": "ability_fencer_ultimate",
+      "type": "ability"
+    },
+    {
+      "id": 2834635521,
+      "name": "法术之师",
+      "class_name": "citadel_weapon_necro_set",
+      "type": "weapon"
+    },
+    {
+      "id": 406697186,
+      "name": "近战",
+      "class_name": "ability_melee_necro",
+      "type": "ability"
+    },
+    {
+      "id": 2001589780,
+      "name": "束缚之爪",
+      "class_name": "ability_necro_zombiewall",
+      "type": "ability"
+    },
+    {
+      "id": 3214055642,
+      "name": "故人之罐",
+      "class_name": "ability_necro_hauntingskull",
+      "type": "ability"
+    },
+    {
+      "id": 4110547059,
+      "name": "代行敕令",
+      "class_name": "ability_necro_gravestone",
+      "type": "ability"
+    },
+    {
+      "id": 2750845124,
+      "name": "借命",
+      "class_name": "ability_necro_killsummon",
+      "type": "ability"
+    },
+    {
+      "id": 152191637,
+      "name": "ability_necro_nukemap",
+      "class_name": "ability_necro_nukemap",
+      "type": "ability"
+    },
+    {
+      "id": 3708354687,
+      "name": "ability_necro_killsummon_trigger",
+      "class_name": "ability_necro_killsummon_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1777769116,
+      "name": "退后！",
+      "class_name": "ability_necro_coffin",
+      "type": "ability"
+    },
+    {
+      "id": 629925354,
+      "name": "精华转移",
+      "class_name": "ability_necro_fear",
+      "type": "ability"
+    },
+    {
+      "id": 1991038380,
+      "name": "作祟幽影",
+      "class_name": "ability_necro_haunt",
+      "type": "ability"
+    },
+    {
+      "id": 2462670856,
+      "name": "枯萎凋零",
+      "class_name": "ability_necro_wither",
+      "type": "ability"
+    },
+    {
+      "id": 2362587754,
+      "name": "近战",
+      "class_name": "ability_melee_werewolf",
+      "type": "ability"
+    },
+    {
+      "id": 3922245490,
+      "name": "狼人野心",
+      "class_name": "citadel_weapon_werewolf_rifle",
+      "type": "weapon"
+    },
+    {
+      "id": 3995444919,
+      "name": "狼人利爪",
+      "class_name": "citadel_weapon_werewolf_claws",
+      "type": "weapon"
+    },
+    {
+      "id": 1385849824,
+      "name": "火力凶猛",
+      "class_name": "ability_werewolf_unloadgun",
+      "type": "ability"
+    },
+    {
+      "id": 2717130900,
+      "name": "狼爪飞踢",
+      "class_name": "ability_werewolf_kickflip",
+      "type": "ability"
+    },
+    {
+      "id": 4009459244,
+      "name": "撕咬跃击",
+      "class_name": "ability_werewolf_maulingleap",
+      "type": "ability"
+    },
+    {
+      "id": 3983754897,
+      "name": "缠结兽索",
+      "class_name": "ability_werewolf_netshot",
+      "type": "ability"
+    },
+    {
+      "id": 3117047651,
+      "name": "长尾猛击",
+      "class_name": "ability_werewolf_cripplingslash",
+      "type": "ability"
+    },
+    {
+      "id": 3200615766,
+      "name": "ability_werewolf_trackingbomb",
+      "class_name": "ability_werewolf_trackingbomb",
+      "type": "ability"
+    },
+    {
+      "id": 515791019,
+      "name": "狼人咒缚",
+      "class_name": "ability_werewolf_transformation",
+      "type": "ability"
+    },
+    {
+      "id": 2074867748,
+      "name": "ability_werewolf_hunt",
+      "class_name": "ability_werewolf_hunt",
+      "type": "ability"
+    },
+    {
+      "id": 1532069386,
+      "name": "ability_werewolf_passive",
+      "class_name": "ability_werewolf_passive",
+      "type": "ability"
+    },
+    {
+      "id": 2554327994,
+      "name": "狩猎中途",
+      "class_name": "ability_werewolf_onthehunt",
+      "type": "ability"
+    },
+    {
+      "id": 2792879300,
+      "name": "终止咒缚",
+      "class_name": "ability_werewolf_transformation_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 2565763509,
+      "name": "直击要害",
+      "class_name": "ability_werewolf_frenzy",
+      "type": "ability"
+    },
+    {
+      "id": 3867044190,
+      "name": "粉碎跃击",
+      "class_name": "ability_werewolf_leap",
+      "type": "ability"
+    },
+    {
+      "id": 3744272782,
+      "name": "嘉年华生活",
+      "class_name": "citadel_weapon_unicorn_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3021389868,
+      "name": "近战",
+      "class_name": "ability_melee_unicorn",
+      "type": "ability"
+    },
+    {
+      "id": 3443575800,
+      "name": "吞噬光芒",
+      "class_name": "ability_unicorn_radiantblast",
+      "type": "ability"
+    },
+    {
+      "id": 1950738949,
+      "name": "炫目戏法",
+      "class_name": "ability_unicorn_prismaticguard",
+      "type": "ability"
+    },
+    {
+      "id": 2590796390,
+      "name": "耀光奇迹",
+      "class_name": "ability_unicorn_dazzlingorb",
+      "type": "ability"
+    },
+    {
+      "id": 1011349580,
+      "name": "明辉匕首",
+      "class_name": "ability_unicorn_luminousstrike",
+      "type": "ability"
+    },
+    {
+      "id": 2482363834,
+      "name": "妙笔奇招",
+      "class_name": "citadel_weapon_artist_set",
+      "type": "weapon"
+    },
+    {
+      "id": 1789967856,
+      "name": "citadel_weapon_artist_projectile",
+      "class_name": "citadel_weapon_artist_projectile",
+      "type": "weapon"
+    },
+    {
+      "id": 1633429680,
+      "name": "近战",
+      "class_name": "ability_melee_artist",
+      "type": "ability"
+    },
+    {
+      "id": 836615329,
+      "name": "浓墨重彩",
+      "class_name": "ability_artist_homingbrush",
+      "type": "ability"
+    },
+    {
+      "id": 3389503777,
+      "name": "行云流水",
+      "class_name": "ability_artist_rollingprojectile",
+      "type": "ability"
+    },
+    {
+      "id": 436205884,
+      "name": "ability_artist_rollingprojectile_trigger",
+      "class_name": "ability_artist_rollingprojectile_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 3612874202,
+      "name": "静物",
+      "class_name": "ability_artist_tether",
+      "type": "ability"
+    },
+    {
+      "id": 2516700978,
+      "name": "点墨成境",
+      "class_name": "ability_artist_bamboogrove",
+      "type": "ability"
+    },
+    {
+      "id": 3724628144,
+      "name": "ability_artist_bamboogrove_trigger",
+      "class_name": "ability_artist_bamboogrove_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 2919934227,
+      "name": "邦科之夜特制",
+      "class_name": "citadel_weapon_baba_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2794662248,
+      "name": "近战",
+      "class_name": "ability_melee_baba",
+      "type": "ability"
+    },
+    {
+      "id": 1018021554,
+      "name": "近战",
+      "class_name": "ability_baba_bench_melee",
+      "type": "ability"
+    },
+    {
+      "id": 1282689113,
+      "name": "丝液",
+      "class_name": "ability_baba_bubbling_brew",
+      "type": "ability"
+    },
+    {
+      "id": 3122124161,
+      "name": "长腿老妪",
+      "class_name": "ability_baba_bench_run",
+      "type": "ability"
+    },
+    {
+      "id": 2003165630,
+      "name": "婆婆泡茶",
+      "class_name": "ability_baba_hexing_brew",
+      "type": "ability"
+    },
+    {
+      "id": 1169498311,
+      "name": "ability_baba_hexing_brew_throw",
+      "class_name": "ability_baba_hexing_brew_throw",
+      "type": "ability"
+    },
+    {
+      "id": 299875845,
+      "name": "喂鸟",
+      "class_name": "ability_baba_ultimate_2",
+      "type": "ability"
+    },
+    {
+      "id": 963532193,
+      "name": "阿廖欣的枪",
+      "class_name": "citadel_weapon_chessmaster_shotgun",
+      "type": "weapon"
+    },
+    {
+      "id": 2344748155,
+      "name": "阿廖欣的枪",
+      "class_name": "citadel_weapon_chessmaster_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2613762411,
+      "name": "近战",
+      "class_name": "ability_melee_chessmaster",
+      "type": "ability"
+    },
+    {
+      "id": 3284310919,
+      "name": "移动棋子",
+      "class_name": "ability_chessmaster_movechesspiece",
+      "type": "weapon"
+    },
+    {
+      "id": 4011110259,
+      "name": "摆放象",
+      "class_name": "ability_chessmaster_throwbishop",
+      "type": "ability"
+    },
+    {
+      "id": 37090126,
+      "name": "摆放象",
+      "class_name": "ability_chessmaster_throwbishop_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 4180486641,
+      "name": "王翼马",
+      "class_name": "ability_chessmaster_knightbuff",
+      "type": "ability"
+    },
+    {
+      "id": 2831262884,
+      "name": "移动王",
+      "class_name": "ability_chessmaster_knightbuff_trigger",
+      "type": "weapon"
+    },
+    {
+      "id": 2424652896,
+      "name": "车阵",
+      "class_name": "ability_chessmaster_forkpiece",
+      "type": "ability"
+    },
+    {
+      "id": 1566272751,
+      "name": "车阵",
+      "class_name": "ability_chessmaster_forkpiece_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1389230689,
+      "name": "出后",
+      "class_name": "ability_chessmaster_queen",
+      "type": "ability"
+    },
+    {
+      "id": 2487769573,
+      "name": "出后",
+      "class_name": "ability_chessmaster_queen_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 892506099,
+      "name": "ability_deadpack_zip_line",
+      "class_name": "ability_deadpack_zip_line",
+      "type": "ability"
+    },
+    {
+      "id": 1366425122,
+      "name": "奇美拉和平使者",
+      "class_name": "ability_deadpack_primary_weapon_charge",
+      "type": "weapon"
+    },
+    {
+      "id": 2867233108,
+      "name": "近战",
+      "class_name": "ability_melee_deadpack",
+      "type": "ability"
+    },
+    {
+      "id": 1904698842,
+      "name": "奇美拉1型",
+      "class_name": "ability_deadpack_rocketeer",
+      "type": "ability"
+    },
+    {
+      "id": 2603013853,
+      "name": "林鸮齐射",
+      "class_name": "ability_deadpack_chargeblast",
+      "type": "ability"
+    },
+    {
+      "id": 1026127931,
+      "name": "致命成交",
+      "class_name": "ability_deadpack_ultimate",
+      "type": "ability"
+    },
+    {
+      "id": 374042410,
+      "name": "抛洒燃料",
+      "class_name": "ability_deadpack_flamethrower",
+      "type": "ability"
+    },
+    {
+      "id": 4180982524,
+      "name": "蓝色预警",
+      "class_name": "citadel_weapon_nurse_set",
+      "type": "weapon"
+    },
+    {
+      "id": 3018958015,
+      "name": "citadel_weapon_nurse_healing_needles",
+      "class_name": "citadel_weapon_nurse_healing_needles",
+      "type": "weapon"
+    },
+    {
+      "id": 1312339700,
+      "name": "近战",
+      "class_name": "ability_melee_nurse",
+      "type": "ability"
+    },
+    {
+      "id": 267712790,
+      "name": "水蛭疗法",
+      "class_name": "ability_nurse_leech_therapy",
+      "type": "ability"
+    },
+    {
+      "id": 3427093887,
+      "name": "恐惧潜伏",
+      "class_name": "ability_nurse_fear",
+      "type": "ability"
+    },
+    {
+      "id": 683490631,
+      "name": "疗伤针头",
+      "class_name": "ability_nurse_healing_needles",
+      "type": "ability"
+    },
+    {
+      "id": 3621314027,
+      "name": "污浊蒸汽",
+      "class_name": "ability_nurse_adrenaline_rush",
+      "type": "ability"
+    },
+    {
+      "id": 3435805738,
+      "name": "君王法令",
+      "class_name": "citadel_weapon_ratking_set",
+      "type": "weapon"
+    },
+    {
+      "id": 2052857081,
+      "name": "近战",
+      "class_name": "ability_melee_ratking",
+      "type": "ability"
+    },
+    {
+      "id": 3681399397,
+      "name": "鼠群",
+      "class_name": "ability_ratking_ratnibble",
+      "type": "ability"
+    },
+    {
+      "id": 3002308408,
+      "name": "废料手雷",
+      "class_name": "ability_ratking_scrap_grenade",
+      "type": "ability"
+    },
+    {
+      "id": 690412829,
+      "name": "皇家鼠甲",
+      "class_name": "ability_ratking_ratarmor",
+      "type": "ability"
+    },
+    {
+      "id": 5742079,
+      "name": "挤进去……",
+      "class_name": "ability_ratking_entertunnel",
+      "type": "ability"
+    },
+    {
+      "id": 356935139,
+      "name": "ability_ratking_standard_bearer_trigger",
+      "class_name": "ability_ratking_standard_bearer_trigger",
+      "type": "ability"
+    },
+    {
+      "id": 1627989937,
+      "name": "统治，拉塔尼亚！",
+      "class_name": "ability_ratking_standard_bearer",
+      "type": "ability"
+    },
+    {
+      "id": 1262508092,
+      "name": "跳跃",
+      "class_name": "citadel_ability_jump_ratking",
+      "type": "ability"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Microsoft YaHei, sans-serif"
+    actorBkg: "#e0f2ee"
+    actorBorder: "#21806e"
+    actorTextColor: "#134c44"
+    signalColor: "#274964"
+    signalTextColor: "#163149"
+    labelBoxBkgColor: "#e7effd"
+    labelBoxBorderColor: "#5b80b9"
+    noteBkgColor: "#fff4d8"
+    noteBorderColor: "#b48230"
+    noteTextColor: "#634715"
+  sequence:
+    showSequenceNumbers: true
+    mirrorActors: false
+    actorMargin: 52
+    messageMargin: 32
+    width: 174
+---
+sequenceDiagram
+  participant UI as 推荐面板
+  participant C as 主进程 Controller
+  participant G as LangGraph 工作进程
+  participant S as Session
+  UI->>C: 发起手动出装任务
+  C->>G: 固定快照、知识版本及预算
+  G->>G: 查询证据，保存澄清问题
+  G-->>C: interrupt 暂停
+  C-->>UI: 展示问题与有效期
+  UI->>C: runId + questionId + index
+  C->>S: 检查局面、时限与授权
+  alt 快照失效或已撤权
+    C-->>UI: 作废本次任务
+    C-->>G: 终止并清理
+  else 同一有效任务
+    C->>G: Command 恢复原线程
+    Note over C,G: 保留证据与已用预算，废弃旧校验凭据
+    G->>G: 按新约束重验，后续轮次提交
+    G-->>C: 返回已校验方案
+    C->>S: 复核通过后提交一次
+    S-->>UI: 展示有效建议
+  end

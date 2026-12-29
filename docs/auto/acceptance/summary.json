@@ -1,0 +1,266 @@
+{
+  "mode": "offline historical response replay, not new generation",
+  "networkRequests": 0,
+  "release": "99143b0877d40b0e8927770868dbafee0a47bf9b9b1a622ad6fbcecb9b25262d",
+  "reference": 6916,
+  "versions": {
+    "6965": 220
+  },
+  "samples": 220,
+  "byMatch": [
+    {
+      "matchNumber": 1,
+      "hero": "诛邪者",
+      "restored": 2,
+      "replayable": 2,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "matchNumber": 2,
+      "hero": "赛凌",
+      "restored": 41,
+      "replayable": 41,
+      "before": 27,
+      "after": 33
+    },
+    {
+      "matchNumber": 3,
+      "hero": "雷姆",
+      "restored": 52,
+      "replayable": 52,
+      "before": 26,
+      "after": 16
+    },
+    {
+      "matchNumber": 4,
+      "hero": "赛凌",
+      "restored": 55,
+      "replayable": 55,
+      "before": 31,
+      "after": 35
+    },
+    {
+      "matchNumber": 5,
+      "hero": "赛凌",
+      "restored": 39,
+      "replayable": 39,
+      "before": 14,
+      "after": 19
+    },
+    {
+      "matchNumber": 6,
+      "hero": "赛凌",
+      "restored": 31,
+      "replayable": 30,
+      "before": 18,
+      "after": 19
+    }
+  ],
+  "heroes": {
+    "诛邪者": 2,
+    "赛凌": 166,
+    "雷姆": 52
+  },
+  "outcomes": {
+    "STIFF_REASON": 59,
+    "published": 122,
+    "WRONG_UPGRADE": 36,
+    "WRONG_EFFECT": 1,
+    "MISSING_REPAIR_FIELD": 1,
+    "MISSING_TOOL_PAYLOAD": 1
+  },
+  "previous": {
+    "STIFF_REASON": 103,
+    "published": 116,
+    "excluded": 1
+  },
+  "lost": 15,
+  "byHero": {
+    "赛凌": 106,
+    "雷姆": 16
+  },
+  "bySize": {
+    "2": 2,
+    "3": 120
+  },
+  "routes": 364,
+  "icons": 364,
+  "imbue": 7,
+  "skills": 118,
+  "short": 64,
+  "max": 36,
+  "cues": {
+    "topNamed": 122,
+    "skillNamed": 118,
+    "enemyNamed": 18,
+    "leaderNamed": 18,
+    "timingActionCue": 1
+  },
+  "displays": 366,
+  "withGameFont": 366,
+  "layoutFailures": 0,
+  "simulatedNotices": 366,
+  "noticeFailures": 0,
+  "common": 101,
+  "recovered": 21,
+  "review": {
+    "basis": "Manual review against 6916 pack, not verified live 6965 effects",
+    "conflicts": {
+      "defense": [
+        63,
+        67
+      ],
+      "nextLevel": [
+        37,
+        86,
+        134,
+        135,
+        136
+      ],
+      "imbue": [
+        91,
+        179
+      ]
+    },
+    "actionWithTargetOrTiming": [
+      22,
+      28,
+      46
+    ],
+    "previousUpgradeIssues": [
+      9,
+      82,
+      100,
+      155
+    ]
+  },
+  "wordingProbes": [
+    {
+      "index": 41,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 65,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 71,
+      "probe": "explicit upgrade",
+      "original": "published",
+      "modified": "published"
+    },
+    {
+      "index": 72,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 74,
+      "probe": "explicit upgrade",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 75,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 76,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 77,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 78,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 79,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "published"
+    },
+    {
+      "index": 80,
+      "probe": "explicit upgrade",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 81,
+      "probe": "explicit upgrade",
+      "original": "WRONG_UPGRADE",
+      "modified": "published"
+    },
+    {
+      "index": 140,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 144,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 145,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 212,
+      "probe": "word order",
+      "original": "WRONG_UPGRADE",
+      "modified": "published"
+    },
+    {
+      "index": 213,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 214,
+      "probe": "word order",
+      "original": "published",
+      "modified": "WRONG_UPGRADE"
+    },
+    {
+      "index": 215,
+      "probe": "word order",
+      "original": "published",
+      "modified": "published"
+    },
+    {
+      "index": 216,
+      "probe": "word order",
+      "original": "published",
+      "modified": "published"
+    },
+    {
+      "index": 218,
+      "probe": "word order",
+      "original": "published",
+      "modified": "published"
+    }
+  ]
+}

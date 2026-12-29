@@ -1,0 +1,74 @@
+{
+  "profile": "previous",
+  "modelDelayPerCallMs": 30,
+  "requests": 26,
+  "cold": {
+    "firstRequestMs": 1535,
+    "publishedMs": 1654,
+    "hudMs": 1679
+  },
+  "p50": 1207,
+  "p95": 1813,
+  "samples": [
+    {
+      "firstRequestMs": 1664,
+      "publishedMs": 1779,
+      "hudMs": 1790
+    },
+    {
+      "firstRequestMs": 1053,
+      "publishedMs": 1171,
+      "hudMs": 1182
+    },
+    {
+      "firstRequestMs": 1103,
+      "publishedMs": 1220,
+      "hudMs": 1230
+    },
+    {
+      "firstRequestMs": 1043,
+      "publishedMs": 1154,
+      "hudMs": 1163
+    },
+    {
+      "firstRequestMs": 1085,
+      "publishedMs": 1199,
+      "hudMs": 1207
+    },
+    {
+      "firstRequestMs": 1019,
+      "publishedMs": 1138,
+      "hudMs": 1149
+    },
+    {
+      "firstRequestMs": 1061,
+      "publishedMs": 1176,
+      "hudMs": 1184
+    },
+    {
+      "firstRequestMs": 1669,
+      "publishedMs": 1783,
+      "hudMs": 1793
+    },
+    {
+      "firstRequestMs": 1074,
+      "publishedMs": 1185,
+      "hudMs": 1193
+    },
+    {
+      "firstRequestMs": 1687,
+      "publishedMs": 1804,
+      "hudMs": 1813
+    },
+    {
+      "firstRequestMs": 1102,
+      "publishedMs": 1274,
+      "hudMs": 1284
+    },
+    {
+      "firstRequestMs": 1620,
+      "publishedMs": 1713,
+      "hudMs": 1723
+    }
+  ]
+}

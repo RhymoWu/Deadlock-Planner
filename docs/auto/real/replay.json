@@ -1,0 +1,165 @@
+{
+  "scope": "Offline replay of historical DeepSeek automatic publications (prompt/schema 6/6). No new model requests or token usage.",
+  "input": {
+    "runs": 236,
+    "published": 220,
+    "exact": 220,
+    "eligible": 219,
+    "excluded": {
+      "MISSING_TOOL_PAYLOAD": 1
+    },
+    "withLoggedWeights": 219,
+    "historicalModelCalls": 694,
+    "historicallyBilledCalls": 694,
+    "historicallyBilledTokens": 4637829
+  },
+  "historicalOnPairedPublications": {
+    "n": 116,
+    "calls": 356,
+    "tokens": 2367110
+  },
+  "legacy": {
+    "outcomes": {
+      "published": 116,
+      "MISSING_NEW_VALIDATION": 103
+    },
+    "modelCalls": 694,
+    "lastToolErrorBeforeStoppedSubmit": {
+      "STIFF_REASON": 103
+    },
+    "reboundSubmits": 116,
+    "equalToHistory": {
+      "n": 116,
+      "modelRounds": 116,
+      "toolSequence": 116,
+      "itemOrderAndImbues": 116,
+      "skill": 116,
+      "reason": 116,
+      "weights": 116,
+      "completeDecision": 116
+    },
+    "quality": {
+      "legal": {
+        "hit": 116,
+        "n": 116
+      },
+      "actionable": {
+        "hit": 2,
+        "n": 116
+      },
+      "contextCue": {
+        "hit": 114,
+        "n": 116
+      },
+      "mechanismCue": {
+        "hit": 57,
+        "n": 108
+      },
+      "focusNamed": {
+        "hit": 20,
+        "n": 116
+      }
+    }
+  },
+  "graph": {
+    "outcomes": {
+      "published": 116,
+      "MISSING_NEW_VALIDATION": 103
+    },
+    "modelCalls": 694,
+    "lastToolErrorBeforeStoppedSubmit": {
+      "STIFF_REASON": 103
+    },
+    "reboundSubmits": 116,
+    "equalToHistory": {
+      "n": 116,
+      "modelRounds": 116,
+      "toolSequence": 116,
+      "itemOrderAndImbues": 116,
+      "skill": 116,
+      "reason": 116,
+      "weights": 116,
+      "completeDecision": 116
+    },
+    "quality": {
+      "legal": {
+        "hit": 116,
+        "n": 116
+      },
+      "actionable": {
+        "hit": 2,
+        "n": 116
+      },
+      "contextCue": {
+        "hit": 114,
+        "n": 116
+      },
+      "mechanismCue": {
+        "hit": 57,
+        "n": 108
+      },
+      "focusNamed": {
+        "hit": 20,
+        "n": 116
+      }
+    }
+  },
+  "parity": {
+    "pairedPublications": 116,
+    "graphCompletionEvents": 116,
+    "requestBodiesCompared": 694,
+    "equalRequestBodiesExceptNonce": 694,
+    "allRequestsEqualExceptNonce": 219,
+    "sameModelCalls": 219,
+    "sameToolSequence": 219,
+    "sameDecision": 116,
+    "sameQuality": 116,
+    "legalItemPairs": 116,
+    "sameFirst": 116,
+    "comparableSkills": 112,
+    "sameSkill": 112
+  },
+  "timing": {
+    "scope": "In-process with fixed tool calls. No network, setup, worker startup, SQLite, IPC, HUD, transcript capture or quality scoring. Nearest rank.",
+    "warmupPairs": 4,
+    "untimedChecks": 219,
+    "passes": 3,
+    "attemptedPairs": 657,
+    "pairedPublications": 348,
+    "stable": 657,
+    "legacy": {
+      "runMs": {
+        "n": 348,
+        "p50": 15.129,
+        "p95": 17.23,
+        "mean": 15.424
+      },
+      "throughCommitMs": {
+        "n": 348,
+        "p50": 15.779,
+        "p95": 17.824,
+        "mean": 16.048
+      }
+    },
+    "graph": {
+      "runMs": {
+        "n": 348,
+        "p50": 4.326,
+        "p95": 5.656,
+        "mean": 4.372
+      },
+      "throughCommitMs": {
+        "n": 348,
+        "p50": 5.003,
+        "p95": 6.447,
+        "mean": 5.003
+      }
+    },
+    "graphMinusLegacyThroughCommitMs": {
+      "n": 348,
+      "p50": -10.931,
+      "p95": -8.792,
+      "mean": -11.045
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "tasks": 46,
+  "failedAssertions": 0,
+  "originalCases": 24,
+  "byEngine": {
+    "legacy": {
+      "tasks": 14,
+      "failedAssertions": 0,
+      "validated": 10,
+      "expectedPublications": 7,
+      "published": 7,
+      "publishRate": 1,
+      "firstPass": 6,
+      "corrected": 1,
+      "rejectedPublished": 0,
+      "duplicatePublishes": 0,
+      "repeatedReads": 2,
+      "timeouts": 0,
+      "skipped": 0,
+      "unfinished": 0,
+      "statuses": {
+        "published": 7,
+        "passed": 2,
+        "STALE_STATE": 3,
+        "INVALID_VALIDATION": 1,
+        "BUDGET_EXHAUSTED": 1
+      },
+      "latency": {
+        "n": 7,
+        "p95ms": 28.2,
+        "p95ActiveMs": 28.175
+      },
+      "first": {
+        "n": 1,
+        "p95ms": 21.348,
+        "p95ActiveMs": 21.348
+      },
+      "warm": {
+        "n": 6,
+        "p95ms": 28.2,
+        "p95ActiveMs": 28.175
+      },
+      "usage": null
+    },
+    "graph": {
+      "tasks": 14,
+      "failedAssertions": 0,
+      "validated": 10,
+      "expectedPublications": 7,
+      "published": 7,
+      "publishRate": 1,
+      "firstPass": 6,
+      "corrected": 1,
+      "rejectedPublished": 0,
+      "duplicatePublishes": 0,
+      "repeatedReads": 0,
+      "timeouts": 0,
+      "skipped": 0,
+      "unfinished": 0,
+      "statuses": {
+        "published": 7,
+        "passed": 2,
+        "STALE_STATE": 3,
+        "INVALID_VALIDATION": 1,
+        "BUDGET_EXHAUSTED": 1
+      },
+      "latency": {
+        "n": 7,
+        "p95ms": 36.092,
+        "p95ActiveMs": 36.092
+      },
+      "first": {
+        "n": 1,
+        "p95ms": 36.092,
+        "p95ActiveMs": 36.092
+      },
+      "warm": {
+        "n": 6,
+        "p95ms": 22.434,
+        "p95ActiveMs": 22.428
+      },
+      "usage": null
+    }
+  },
+  "unpaired": 18,
+  "checks": {
+    "publication": true,
+    "invalidPublishes": true,
+    "activeP95Within110Percent": null,
+    "tokensWithin105Percent": null
+  },
+  "retrieval": [
+    {
+      "mode": "lexical_only",
+      "n": 30,
+      "hit": 30,
+      "recall5": 1,
+      "mrr": 0.9416666666666667,
+      "negative": 3,
+      "rejected": 3,
+      "versionErrors": 0,
+      "misses": [],
+      "p50ms": 0.503,
+      "p95ms": 2.691
+    },
+    {
+      "mode": "vector",
+      "n": 30,
+      "hit": 28,
+      "recall5": 0.9333333333333333,
+      "mrr": 0.9166666666666666,
+      "negative": 3,
+      "rejected": 3,
+      "versionErrors": 0,
+      "misses": [
+        14,
+        21
+      ],
+      "p50ms": 0.669,
+      "p95ms": 0.82
+    },
+    {
+      "mode": "hybrid",
+      "n": 30,
+      "hit": 30,
+      "recall5": 1,
+      "mrr": 0.9566666666666667,
+      "negative": 3,
+      "rejected": 3,
+      "versionErrors": 0,
+      "misses": [],
+      "p50ms": 0.423,
+      "p95ms": 0.57
+    }
+  ],
+  "retrievalPassed": true,
+  "byReplay": []
+}

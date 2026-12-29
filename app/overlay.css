@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+html{font-size:calc(100vw / 306);color-scheme:dark;--ink:#1b1e1d;--paper:#fff1d6;--gold:#f3cb87;--number:"Cascadia Mono",Consolas,monospace}
+body{margin:0;overflow:hidden;background:transparent;user-select:none;font:700 13rem/1.35 CitadelCN,"Microsoft YaHei UI",sans-serif;color:var(--paper)}
+main{position:relative;overflow:hidden;margin:3rem;width:300rem;background:#191c1bf7;clip-path:polygon(8rem 0,calc(100% - 8rem) 0,100% 8rem,100% calc(100% - 8rem),calc(100% - 8rem) 100%,8rem 100%,0 calc(100% - 8rem),0 8rem)}
+main:after{content:"";pointer-events:none;position:absolute;inset:0;background:url("paper.svg") repeat;opacity:.05}
+header{height:27rem;display:grid;grid-template-columns:1fr 80rem 1fr;align-items:center;padding:0 12rem;color:var(--gold);background:#2f312b}
+header svg{width:80rem;height:20rem}
+header b{white-space:nowrap;font-size:12rem;letter-spacing:.6rem}
+time{text-align:right;font:700 15rem var(--number);font-variant-numeric:tabular-nums}
+#cards{display:flex;justify-content:center;gap:4rem;padding:4rem 8rem;height:114rem}
+article{width:92rem;display:flex;align-items:center;flex-direction:column;position:relative;border-radius:3rem;background:#ffffff05;--accent:#c3c1b3}
+article:first-child{background:#e3bc781e;--accent:var(--gold)}
+figure{position:relative;margin:4rem 0 2rem}
+canvas,.placeholder{display:block;width:52rem;height:52rem;border-radius:3rem;background:#363932}
+.placeholder{font-size:28rem;text-align:center;line-height:52rem}
+em{position:absolute;bottom:0;right:-7rem;padding:1rem 5rem;border-radius:2rem;background:#161a18;color:var(--gold);font-style:normal;font-size:12rem}
+label{font-size:14rem;line-height:20rem;white-space:nowrap}
+label.long{font-size:11rem}
+output{font:700 20rem/23rem var(--number);font-variant-numeric:tabular-nums;color:var(--accent)}
+progress{position:absolute;width:74rem;height:3rem;bottom:2rem;appearance:none;border:0}
+progress::-webkit-progress-bar{background:#ffffff12}
+progress::-webkit-progress-value{background:var(--accent)}
+footer{height:30rem;display:flex;justify-content:center;align-items:center;gap:12rem;background:#ffffff08}
+footer span{color:#ccc6b6;font-size:12rem;letter-spacing:1rem}
+strong{color:#bce2c3;font-size:14rem;white-space:nowrap}
+#notice{height:24rem;margin:0 8rem;text-align:center;align-content:center;color:#c8c6b9;font:600 12rem/14rem var(--number),CitadelCN,"Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere}
+.alert #notice{height:28rem;color:#ffdc97;background:#483b25;font:700 11.5rem/13rem CitadelCN,"Microsoft YaHei UI",sans-serif}
+#reason{margin:0;padding:2rem 10rem 4rem;min-height:40rem;text-align:center;align-content:center;text-wrap:balance;overflow-wrap:anywhere;color:#f6ead1;font-size:13rem;line-height:17rem}
+#reason span{color:var(--gold)}
+.probe #cards,.probe footer,.probe #notice,.probe #reason,.waiting footer,.waiting #reason,.waiting #cards,.onlySkill #cards,.draft footer,#reason:empty,#notice:empty{display:none}
+.waiting #notice{height:auto;min-height:44rem;padding:6rem;margin:0;font-size:13rem;line-height:18rem}
+.probe header{display:flex;justify-content:center;gap:8rem;height:40rem}
+.probe header b{font-size:14rem}
+.probe time,.probe svg{display:none}
+.draft article{width:152rem}
+.draft output{font:700 13rem/24rem CitadelCN,"Microsoft YaHei UI",sans-serif}
+.previous header{background:#433a29}
+#reason.tight{font-size:11.5rem;line-height:15rem}
+#reason.long{padding:0 8rem;font-size:11rem;line-height:13rem}

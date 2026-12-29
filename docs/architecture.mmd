@@ -1,0 +1,47 @@
+---
+config:
+  theme: base
+  themeVariables:
+    fontFamily: "Microsoft YaHei, sans-serif"
+    fontSize: 16px
+    primaryTextColor: "#17334b"
+    lineColor: "#52687a"
+    clusterBkg: "#f7f9fc"
+    clusterBorder: "#d5dfe9"
+    edgeLabelBackground: "#ffffff"
+  flowchart:
+    curve: basis
+    nodeSpacing: 36
+    rankSpacing: 44
+    wrappingWidth: 250
+    htmlLabels: false
+---
+flowchart TB
+  subgraph desktop["桌面应用 · 本地决策"]
+    direction TB
+    api["Deadlock API 转播"] --> live["对局快照 · 合并连续更新"]
+    live --> ctl["主进程 · 授权和预算"]
+    ui["玩家提问"] --> ctl
+    ctl -->|"局内出装、加点、乱斗"| auto["LangGraph 自动推荐<br/>预热复用 · 无需交互"]
+    ctl -->|"手动出装"| lg["LangGraph 手动推荐<br/>暂停和恢复"]
+    ctl -->|"问答等任务 / 回退"| legacy["原有执行器"]
+    lg & auto & legacy --> shared["检索、模拟、校验与提交"]
+    shared --> guard["主进程复核局面与证据"]
+    guard --> hud["桌面面板 / 右上角 HUD"]
+  end
+  subgraph tools["外部复盘 · 用户单独启动"]
+    host["MCP 客户端"] -->|"stdio"| server["只读 MCP Server"]
+    server --> sample["限定回放快照"]
+    sample --> rules["检索 / 购买模拟"]
+  end
+  subgraph evals["开发评测 · 独立运行"]
+    runner["固定回放"] --> compare["两版对照"]
+    compare --> local["本地脱敏指标"]
+    local -.->|"单独授权"| smith["LangSmith 实验"]
+  end
+  classDef base fill:#fff,stroke:#94a9bc,color:#163149
+  classDef core fill:#e0f2ee,stroke:#21806e,color:#134c44,stroke-width:2px
+  classDef source fill:#e7effd,stroke:#5b80b9,color:#203d6d
+  class ui,ctl,legacy,guard,hud,host,sample,local,runner,compare,api base
+  class lg,auto,server,smith core
+  class shared,rules,live source

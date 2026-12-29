@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Deadlock Planner · 27 条真实纠错与新旧对照</title>
+<style>
+:root{color-scheme:dark;--bg:#171a1a;--panel:#232726;--inset:#181c1b;--line:#ffffff1c;--gold:#e6c289;--mint:#acd5bc;--sub:#bbb9ab;font:15px/1.65 "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif;color:#f3ecd9;background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{max-width:1160px;margin:auto;padding:28px clamp(12px,3vw,32px) 80px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,32px);margin:6px 0}h2{font-size:18px}small,.choice,.note,footer{font-size:13px;color:var(--sub)}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:700}
+.grid,.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{grid-template-columns:repeat(3,1fr);margin:22px 0 12px}.stats div{border-top:2px solid var(--gold);padding:12px 16px;background:var(--panel)}.stats b{display:block;font-size:21px;color:var(--mint)}
+nav,.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav{position:sticky;top:0;margin:14px 0 0;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line);justify-content:flex-start}
+select,input{background:var(--panel);font:inherit;border:1px solid #ffffff30;padding:6px;border-radius:5px;max-width:100%}input{width:150px}output{color:var(--mint);margin-left:auto}
+article{margin:18px 0;padding:16px;border-radius:6px;background:var(--panel);border:1px solid var(--line);scroll-margin-top:100px}
+article>.top{margin-bottom:12px}article>.top span,section>.top b{font-size:14px;color:var(--gold)}
+.direct>.top span,section+section>.top b,.choice b,.skill{color:var(--mint)}.unclear>.top span{color:#ffb9a7}
+section{background:var(--inset);border:1px solid var(--line);border-radius:4px;padding:14px;overflow-wrap:anywhere}
+.choice{margin:10px 0 4px}.skill{font-size:13px}.why{margin-top:8px;font-size:16px}.note{padding:9px 2px 13px}.note:last-child{padding-bottom:0}
+.note b{color:var(--gold);white-space:nowrap}body[data-mode="fix"] .fresh,body[data-mode="fresh"] .fix,[hidden]{display:none}footer{margin-top:20px}
+@media(max-width:720px){.grid,.stats{grid-template-columns:1fr}.stats{gap:6px}.stats div{padding:8px 12px}.stats b{font-size:18px}article{padding:10px}nav{gap:6px}input{width:118px}select,input{font-size:13px}article>.top{gap:3px}}
+@media print{nav{display:none}article{break-inside:avoid}*{color:#111!important;background:white!important;border-color:#ccc!important}}
+</style></head>
+<body>
+<div class="eyebrow">DEADLOCK PLANNER　/　2.0-ALPHA.0　/　DEEPSEEK V4 FLASH</div>
+<h1>27 条历史建议，逐条看纠错与新旧对照</h1>
+<p>5 条直接纠正了选装或机制，20 条转为操作提示，2 条仍未说清灌注的触发条件。★ 标出上轮确认冲突的 9 条。</p>
+<div class="stats">
+<div><small>原错误后追加一次请求</small><b>27 / 27 上屏</b><small>中位 0.609 秒，共 53,275 Token</small></div>
+<div><small>独立生成 · 平均到屏时间</small><b>1.964 → 1.834 秒</b><small>17 对更快，10 对更慢</small></div>
+<div><small>独立生成 · 平均每条 Token</small><b>17,713 → 17,031</b><small>10 对节省，17 对增加</small></div>
+</div>
+<small>上排回到原报错位置，只统计新增请求。下排从同一局面重新开始，计至右上角窗口回执。差值为新版减旧版。正文展示玩家看到的文字，本地替换时另列模型原句。</small>
+<nav>
+<select id="view" aria-label="对照方式"><option value="all">两组一起看</option><option value="fix">历史纠错</option><option value="fresh">新旧对照</option></select>
+<select id="filter" aria-label="筛选局面"><option value="">全部局面</option><option value="[data-known=true]">★ 已知 9 条</option><option value="[data-plan=true]">重新选装</option><option value=".direct">直接纠正</option><option value=".redirect">改讲操作</option><option value=".unclear">触发不清</option><option value="[data-slow=true]">新版更慢</option></select>
+<input id="search" aria-label="搜索编号、英雄、装备或原句" placeholder="#74 / 英雄 / 装备">
+<output aria-live="polite">27 / 27</output>
+</nav>
+<main><!--CASES--></main>
+<footer>2026-12-27　·　5 场对局中的 27 个时点，2 名英雄。对局版本 6965，机制与升级依据为随包 6916 资料。没有实际承伤分布或胜负因果数据。每个局面单独启动并恢复当时的上一轮方向，不模拟连续提示去重。</footer>
+<script>
+const $=id=>document.getElementById(id), entries=[...document.querySelectorAll('article')];
+function refresh(){
+  const term=$('search').value.trim().toLowerCase(), filter=$('filter').value;
+  document.body.dataset.mode=$('view').value;
+  let n=0;
+  for(const el of entries){
+    const match=/^#?\d+$/.test(term)?el.id==='q'+term.replace('#',''):el.textContent.toLowerCase().includes(term);
+    el.hidden=!match||!!filter&&!el.matches(filter);
+    if(!el.hidden)n++;
+  }
+  document.querySelector('output').value=n+' / '+entries.length;
+}
+for(const id of ['view','filter','search'])$(id).addEventListener('input',refresh);
+refresh();
+</script>
+</body></html>

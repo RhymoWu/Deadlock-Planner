@@ -1,0 +1,2216 @@
+{
+  "node": "v24.9.0",
+  "knowledgeId": "kb-6916-zh-3c9e50848928",
+  "repeat": 30,
+  "warmup": 5,
+  "scope": "Synthetic 12-player live sessions. In-process runner and fixed local model replies. No network, worker startup, IPC, SQLite or HUD.",
+  "timing": "Nearest rank. runMs ends on runner return. throughCommitMs includes publication. Excludes session/context setup, warmup and assertions.",
+  "aggregate": {
+    "pairs": 150,
+    "legacy": {
+      "runMs": {
+        "p50": 0.971,
+        "p95": 1.883
+      },
+      "throughCommitMs": {
+        "p50": 1.334,
+        "p95": 2.249
+      },
+      "modelCalls": 480,
+      "published": 150
+    },
+    "graph": {
+      "runMs": {
+        "p50": 2.779,
+        "p95": 3.783
+      },
+      "throughCommitMs": {
+        "p50": 3.183,
+        "p95": 4.215
+      },
+      "modelCalls": 480,
+      "published": 150
+    },
+    "graphMinusLegacyMs": {
+      "p50": 1.564,
+      "p95": 2.307
+    },
+    "equal": {
+      "modelRoundsAndOfferedTools": 150,
+      "toolSequenceAndErrors": 150,
+      "publishedDecision": 150,
+      "evidence": 150
+    }
+  },
+  "paths": [
+    {
+      "path": "direct",
+      "gameSec": 400,
+      "callsPerTask": 2,
+      "tools": [
+        [
+          "tool.completed",
+          1,
+          "validate_plan",
+          null
+        ],
+        [
+          "tool.completed",
+          2,
+          "submit_recommendation",
+          null
+        ]
+      ],
+      "graphNodes": [
+        "model",
+        "validate",
+        "model",
+        "submit"
+      ],
+      "pairs": 30,
+      "legacy": {
+        "runMs": {
+          "p50": 0.867,
+          "p95": 0.988
+        },
+        "throughCommitMs": {
+          "p50": 1.221,
+          "p95": 1.392
+        },
+        "modelCalls": 60,
+        "published": 30
+      },
+      "graph": {
+        "runMs": {
+          "p50": 1.94,
+          "p95": 2.499
+        },
+        "throughCommitMs": {
+          "p50": 2.339,
+          "p95": 3.149
+        },
+        "modelCalls": 60,
+        "published": 30
+      },
+      "graphMinusLegacyMs": {
+        "p50": 1.127,
+        "p95": 1.819
+      },
+      "equal": {
+        "modelRoundsAndOfferedTools": 30,
+        "toolSequenceAndErrors": 30,
+        "publishedDecision": 30,
+        "evidence": 30
+      }
+    },
+    {
+      "path": "twoLookups",
+      "gameSec": 760,
+      "callsPerTask": 4,
+      "tools": [
+        [
+          "tool.completed",
+          1,
+          "search_item_knowledge",
+          null
+        ],
+        [
+          "tool.completed",
+          2,
+          "get_item_statistics",
+          null
+        ],
+        [
+          "tool.completed",
+          3,
+          "validate_plan",
+          null
+        ],
+        [
+          "tool.completed",
+          4,
+          "submit_recommendation",
+          null
+        ]
+      ],
+      "graphNodes": [
+        "model",
+        "tools",
+        "model",
+        "tools",
+        "model",
+        "validate",
+        "model",
+        "submit"
+      ],
+      "pairs": 30,
+      "legacy": {
+        "runMs": {
+          "p50": 1.663,
+          "p95": 2.065
+        },
+        "throughCommitMs": {
+          "p50": 2.024,
+          "p95": 2.591
+        },
+        "modelCalls": 120,
+        "published": 30
+      },
+      "graph": {
+        "runMs": {
+          "p50": 3.453,
+          "p95": 4.13
+        },
+        "throughCommitMs": {
+          "p50": 3.893,
+          "p95": 4.681
+        },
+        "modelCalls": 120,
+        "published": 30
+      },
+      "graphMinusLegacyMs": {
+        "p50": 1.756,
+        "p95": 2.272
+      },
+      "equal": {
+        "modelRoundsAndOfferedTools": 30,
+        "toolSequenceAndErrors": 30,
+        "publishedDecision": 30,
+        "evidence": 30
+      }
+    },
+    {
+      "path": "mixedBatch",
+      "gameSec": 960,
+      "callsPerTask": 3,
+      "tools": [
+        [
+          "tool.completed",
+          1,
+          "search_item_knowledge",
+          null
+        ],
+        [
+          "tool.deferred",
+          1,
+          "validate_plan",
+          "SEPARATE_PLAN"
+        ],
+        [
+          "tool.completed",
+          1,
+          "get_item_statistics",
+          null
+        ],
+        [
+          "tool.completed",
+          2,
+          "validate_plan",
+          null
+        ],
+        [
+          "tool.completed",
+          3,
+          "submit_recommendation",
+          null
+        ]
+      ],
+      "graphNodes": [
+        "model",
+        "tools",
+        "model",
+        "validate",
+        "model",
+        "submit"
+      ],
+      "pairs": 30,
+      "legacy": {
+        "runMs": {
+          "p50": 1.6,
+          "p95": 2.063
+        },
+        "throughCommitMs": {
+          "p50": 1.974,
+          "p95": 2.421
+        },
+        "modelCalls": 90,
+        "published": 30
+      },
+      "graph": {
+        "runMs": {
+          "p50": 2.952,
+          "p95": 3.692
+        },
+        "throughCommitMs": {
+          "p50": 3.377,
+          "p95": 4.153
+        },
+        "modelCalls": 90,
+        "published": 30
+      },
+      "graphMinusLegacyMs": {
+        "p50": 1.427,
+        "p95": 1.915
+      },
+      "equal": {
+        "modelRoundsAndOfferedTools": 30,
+        "toolSequenceAndErrors": 30,
+        "publishedDecision": 30,
+        "evidence": 30
+      }
+    },
+    {
+      "path": "invalidSlot",
+      "gameSec": 1020,
+      "callsPerTask": 3,
+      "tools": [
+        [
+          "tool.failed",
+          1,
+          "validate_plan",
+          "INVALID_ARGS"
+        ],
+        [
+          "tool.completed",
+          2,
+          "validate_plan",
+          null
+        ],
+        [
+          "tool.completed",
+          3,
+          "submit_recommendation",
+          null
+        ]
+      ],
+      "graphNodes": [
+        "model",
+        "validate",
+        "repair",
+        "model",
+        "validate",
+        "model",
+        "submit"
+      ],
+      "pairs": 30,
+      "legacy": {
+        "runMs": {
+          "p50": 0.909,
+          "p95": 1.043
+        },
+        "throughCommitMs": {
+          "p50": 1.268,
+          "p95": 1.428
+        },
+        "modelCalls": 90,
+        "published": 30
+      },
+      "graph": {
+        "runMs": {
+          "p50": 2.46,
+          "p95": 3.216
+        },
+        "throughCommitMs": {
+          "p50": 2.849,
+          "p95": 3.648
+        },
+        "modelCalls": 90,
+        "published": 30
+      },
+      "graphMinusLegacyMs": {
+        "p50": 1.556,
+        "p95": 2.274
+      },
+      "equal": {
+        "modelRoundsAndOfferedTools": 30,
+        "toolSequenceAndErrors": 30,
+        "publishedDecision": 30,
+        "evidence": 30
+      }
+    },
+    {
+      "path": "reasonRetry",
+      "gameSec": 1400,
+      "callsPerTask": 4,
+      "tools": [
+        [
+          "tool.failed",
+          1,
+          "validate_plan",
+          "ONE_SENTENCE"
+        ],
+        [
+          "reason.rewrite",
+          1,
+          null,
+          "ONE_SENTENCE"
+        ],
+        [
+          "tool.retry",
+          2,
+          null,
+          "MISSING_TOOL_CALL"
+        ],
+        [
+          "tool.completed",
+          3,
+          "validate_plan",
+          null
+        ],
+        [
+          "tool.completed",
+          4,
+          "submit_recommendation",
+          null
+        ]
+      ],
+      "graphNodes": [
+        "model",
+        "validate",
+        "repair",
+        "model",
+        "model",
+        "validate",
+        "model",
+        "submit"
+      ],
+      "pairs": 30,
+      "legacy": {
+        "runMs": {
+          "p50": 0.946,
+          "p95": 1.034
+        },
+        "throughCommitMs": {
+          "p50": 1.292,
+          "p95": 1.482
+        },
+        "modelCalls": 120,
+        "published": 30
+      },
+      "graph": {
+        "runMs": {
+          "p50": 2.679,
+          "p95": 3.557
+        },
+        "throughCommitMs": {
+          "p50": 3.072,
+          "p95": 3.961
+        },
+        "modelCalls": 120,
+        "published": 30
+      },
+      "graphMinusLegacyMs": {
+        "p50": 1.748,
+        "p95": 2.658
+      },
+      "equal": {
+        "modelRoundsAndOfferedTools": 30,
+        "toolSequenceAndErrors": 30,
+        "publishedDecision": 30,
+        "evidence": 30
+      }
+    }
+  ],
+  "samples": [
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.867,
+        1.221
+      ],
+      "graph": [
+        2.402,
+        2.811
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        2.065,
+        2.591
+      ],
+      "graph": [
+        4.13,
+        4.681
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.618,
+        2.004
+      ],
+      "graph": [
+        3.692,
+        4.153
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.934,
+        1.289
+      ],
+      "graph": [
+        3.094,
+        3.563
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.954,
+        1.31
+      ],
+      "graph": [
+        3.197,
+        3.617
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        2.017,
+        2.499
+      ],
+      "graph": [
+        4.391,
+        4.819
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.542,
+        1.932
+      ],
+      "graph": [
+        3.431,
+        3.847
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        1.043,
+        1.428
+      ],
+      "graph": [
+        3.216,
+        3.648
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.946,
+        1.304
+      ],
+      "graph": [
+        3.557,
+        3.961
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.87,
+        1.221
+      ],
+      "graph": [
+        2.278,
+        2.67
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        2.297,
+        3.454
+      ],
+      "graph": [
+        3.783,
+        4.238
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.908,
+        1.263
+      ],
+      "graph": [
+        3.119,
+        3.528
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.969,
+        1.321
+      ],
+      "graph": [
+        3.046,
+        3.441
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.988,
+        1.392
+      ],
+      "graph": [
+        2.244,
+        2.692
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.633,
+        2.024
+      ],
+      "graph": [
+        3.848,
+        4.296
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.973,
+        1.311
+      ],
+      "graph": [
+        3.413,
+        3.84
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.927,
+        1.334
+      ],
+      "graph": [
+        3.357,
+        3.765
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.952,
+        1.344
+      ],
+      "graph": [
+        2.206,
+        2.644
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.786,
+        2.182
+      ],
+      "graph": [
+        3.721,
+        4.159
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.579,
+        2.014
+      ],
+      "graph": [
+        3.338,
+        3.769
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        1.034,
+        1.368
+      ],
+      "graph": [
+        3.672,
+        4.085
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.905,
+        1.264
+      ],
+      "graph": [
+        2.202,
+        2.723
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.8,
+        2.22
+      ],
+      "graph": [
+        3.988,
+        4.449
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.684,
+        2.078
+      ],
+      "graph": [
+        3.416,
+        3.859
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.994,
+        1.375
+      ],
+      "graph": [
+        2.962,
+        3.411
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.867,
+        1.241
+      ],
+      "graph": [
+        2.376,
+        2.832
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.954,
+        2.345
+      ],
+      "graph": [
+        3.935,
+        4.348
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.602,
+        1.974
+      ],
+      "graph": [
+        3.159,
+        3.578
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.958,
+        1.302
+      ],
+      "graph": [
+        2.683,
+        3.074
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.963,
+        1.306
+      ],
+      "graph": [
+        3.023,
+        3.416
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.81,
+        2.176
+      ],
+      "graph": [
+        3.527,
+        3.949
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.6,
+        1.982
+      ],
+      "graph": [
+        3.101,
+        3.505
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.965,
+        1.299
+      ],
+      "graph": [
+        2.814,
+        3.217
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        1.018,
+        1.397
+      ],
+      "graph": [
+        3.219,
+        3.619
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.962,
+        1.326
+      ],
+      "graph": [
+        2.155,
+        2.546
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.704,
+        2.058
+      ],
+      "graph": [
+        3.285,
+        3.731
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.997,
+        1.342
+      ],
+      "graph": [
+        2.719,
+        3.183
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        1.018,
+        1.366
+      ],
+      "graph": [
+        2.903,
+        3.322
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        1.11,
+        1.574
+      ],
+      "graph": [
+        1.987,
+        2.392
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.883,
+        2.249
+      ],
+      "graph": [
+        3.469,
+        3.893
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.891,
+        1.321
+      ],
+      "graph": [
+        2.678,
+        3.084
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.972,
+        1.323
+      ],
+      "graph": [
+        3.191,
+        3.66
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.853,
+        1.33
+      ],
+      "graph": [
+        2.499,
+        3.149
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.623,
+        1.977
+      ],
+      "graph": [
+        3.7,
+        4.104
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.697,
+        2.063
+      ],
+      "graph": [
+        3.099,
+        3.531
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.905,
+        1.255
+      ],
+      "graph": [
+        2.853,
+        3.305
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.833,
+        1.184
+      ],
+      "graph": [
+        1.917,
+        2.312
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.663,
+        2.032
+      ],
+      "graph": [
+        3.553,
+        3.959
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.733,
+        2.11
+      ],
+      "graph": [
+        3.104,
+        3.545
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.95,
+        1.323
+      ],
+      "graph": [
+        2.558,
+        2.941
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.971,
+        1.319
+      ],
+      "graph": [
+        1.896,
+        2.306
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.68,
+        2.052
+      ],
+      "graph": [
+        3.56,
+        3.961
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        2.063,
+        2.421
+      ],
+      "graph": [
+        3.171,
+        3.583
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.941,
+        1.293
+      ],
+      "graph": [
+        2.46,
+        2.848
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.946,
+        1.292
+      ],
+      "graph": [
+        2.759,
+        3.17
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.609,
+        1.967
+      ],
+      "graph": [
+        3.235,
+        3.669
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.481,
+        1.811
+      ],
+      "graph": [
+        2.839,
+        3.242
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.837,
+        1.156
+      ],
+      "graph": [
+        2.383,
+        2.8
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.97,
+        1.365
+      ],
+      "graph": [
+        2.589,
+        2.976
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.812,
+        1.222
+      ],
+      "graph": [
+        2.035,
+        2.419
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.788,
+        2.171
+      ],
+      "graph": [
+        2.901,
+        3.285
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.875,
+        1.223
+      ],
+      "graph": [
+        2.368,
+        2.761
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.911,
+        1.249
+      ],
+      "graph": [
+        2.457,
+        2.832
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.795,
+        1.125
+      ],
+      "graph": [
+        1.783,
+        2.148
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.621,
+        2.013
+      ],
+      "graph": [
+        3.203,
+        3.638
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.909,
+        1.276
+      ],
+      "graph": [
+        2.564,
+        2.946
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        1.003,
+        1.482
+      ],
+      "graph": [
+        2.725,
+        3.139
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.863,
+        1.219
+      ],
+      "graph": [
+        1.902,
+        2.288
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.699,
+        2.061
+      ],
+      "graph": [
+        3.453,
+        3.921
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.524,
+        1.872
+      ],
+      "graph": [
+        2.936,
+        3.377
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.923,
+        1.268
+      ],
+      "graph": [
+        2.933,
+        3.405
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.902,
+        1.274
+      ],
+      "graph": [
+        1.872,
+        2.275
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.966,
+        2.397
+      ],
+      "graph": [
+        3.283,
+        3.739
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.687,
+        2.065
+      ],
+      "graph": [
+        3.01,
+        3.406
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.881,
+        1.221
+      ],
+      "graph": [
+        2.498,
+        2.886
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.799,
+        1.131
+      ],
+      "graph": [
+        1.823,
+        2.197
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.651,
+        2.024
+      ],
+      "graph": [
+        3.232,
+        3.667
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.475,
+        1.858
+      ],
+      "graph": [
+        2.822,
+        3.229
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.895,
+        1.214
+      ],
+      "graph": [
+        2.286,
+        2.654
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.918,
+        1.264
+      ],
+      "graph": [
+        2.486,
+        2.87
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.599,
+        1.961
+      ],
+      "graph": [
+        3.254,
+        3.668
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.6,
+        1.984
+      ],
+      "graph": [
+        2.847,
+        3.243
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.88,
+        1.223
+      ],
+      "graph": [
+        2.372,
+        2.769
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.892,
+        1.232
+      ],
+      "graph": [
+        2.544,
+        2.928
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.956,
+        1.309
+      ],
+      "graph": [
+        1.959,
+        2.347
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.573,
+        1.929
+      ],
+      "graph": [
+        2.952,
+        3.348
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        1.168,
+        1.5
+      ],
+      "graph": [
+        2.453,
+        2.849
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.973,
+        1.313
+      ],
+      "graph": [
+        2.694,
+        3.151
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.921,
+        1.274
+      ],
+      "graph": [
+        1.915,
+        2.323
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.707,
+        2.071
+      ],
+      "graph": [
+        3.195,
+        3.601
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.949,
+        1.403
+      ],
+      "graph": [
+        2.548,
+        2.959
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.97,
+        1.307
+      ],
+      "graph": [
+        2.589,
+        2.99
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.877,
+        1.202
+      ],
+      "graph": [
+        1.822,
+        2.226
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.797,
+        2.165
+      ],
+      "graph": [
+        3.797,
+        4.215
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.603,
+        1.955
+      ],
+      "graph": [
+        3.019,
+        3.456
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.951,
+        1.265
+      ],
+      "graph": [
+        2.381,
+        2.754
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.877,
+        1.21
+      ],
+      "graph": [
+        1.827,
+        2.207
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.622,
+        1.956
+      ],
+      "graph": [
+        3.099,
+        3.498
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.52,
+        1.897
+      ],
+      "graph": [
+        2.786,
+        3.186
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        1.03,
+        1.371
+      ],
+      "graph": [
+        2.531,
+        2.93
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.89,
+        1.234
+      ],
+      "graph": [
+        1.94,
+        2.315
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.661,
+        2.011
+      ],
+      "graph": [
+        3.361,
+        3.767
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.735,
+        2.142
+      ],
+      "graph": [
+        3.044,
+        3.468
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.909,
+        1.23
+      ],
+      "graph": [
+        2.33,
+        2.732
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.918,
+        1.254
+      ],
+      "graph": [
+        2.569,
+        3.002
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.771,
+        2.119
+      ],
+      "graph": [
+        3.339,
+        3.745
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.571,
+        1.898
+      ],
+      "graph": [
+        2.949,
+        3.324
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.948,
+        1.268
+      ],
+      "graph": [
+        2.353,
+        2.73
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.886,
+        1.196
+      ],
+      "graph": [
+        2.679,
+        3.072
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.891,
+        1.227
+      ],
+      "graph": [
+        1.964,
+        2.359
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.748,
+        2.13
+      ],
+      "graph": [
+        2.921,
+        3.301
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.865,
+        1.192
+      ],
+      "graph": [
+        2.546,
+        2.942
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.88,
+        1.207
+      ],
+      "graph": [
+        2.47,
+        2.849
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.783,
+        1.091
+      ],
+      "graph": [
+        1.71,
+        2.357
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.645,
+        1.973
+      ],
+      "graph": [
+        3.491,
+        3.902
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.812,
+        1.122
+      ],
+      "graph": [
+        2.191,
+        2.533
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.891,
+        1.241
+      ],
+      "graph": [
+        2.451,
+        2.818
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.822,
+        1.152
+      ],
+      "graph": [
+        3.221,
+        3.596
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        2.427,
+        2.825
+      ],
+      "graph": [
+        3.825,
+        4.251
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.703,
+        2.122
+      ],
+      "graph": [
+        3.115,
+        3.551
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        1.095,
+        1.538
+      ],
+      "graph": [
+        2.519,
+        2.905
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.841,
+        1.182
+      ],
+      "graph": [
+        2.159,
+        2.564
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.53,
+        1.909
+      ],
+      "graph": [
+        3.57,
+        3.972
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.458,
+        1.791
+      ],
+      "graph": [
+        2.739,
+        3.127
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.884,
+        1.301
+      ],
+      "graph": [
+        2.284,
+        2.662
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.762,
+        1.107
+      ],
+      "graph": [
+        1.962,
+        2.326
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.58,
+        1.94
+      ],
+      "graph": [
+        3.16,
+        3.581
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.397,
+        1.732
+      ],
+      "graph": [
+        2.796,
+        3.192
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.923,
+        1.246
+      ],
+      "graph": [
+        2.244,
+        2.606
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.856,
+        1.171
+      ],
+      "graph": [
+        2.407,
+        2.768
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.492,
+        1.851
+      ],
+      "graph": [
+        3.008,
+        3.409
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.431,
+        1.775
+      ],
+      "graph": [
+        2.834,
+        3.215
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.834,
+        1.162
+      ],
+      "graph": [
+        2.301,
+        2.674
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.861,
+        1.173
+      ],
+      "graph": [
+        2.333,
+        2.747
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.858,
+        1.197
+      ],
+      "graph": [
+        1.844,
+        2.25
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.396,
+        1.72
+      ],
+      "graph": [
+        2.706,
+        3.078
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.814,
+        1.122
+      ],
+      "graph": [
+        2.27,
+        2.633
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.853,
+        1.192
+      ],
+      "graph": [
+        2.423,
+        2.815
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.775,
+        1.083
+      ],
+      "graph": [
+        1.79,
+        2.15
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.416,
+        1.757
+      ],
+      "graph": [
+        2.965,
+        3.34
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "graph",
+      "legacy": [
+        0.805,
+        1.142
+      ],
+      "graph": [
+        2.176,
+        2.542
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "legacy",
+      "legacy": [
+        0.852,
+        1.171
+      ],
+      "graph": [
+        2.38,
+        2.736
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "legacy",
+      "legacy": [
+        0.841,
+        1.153
+      ],
+      "graph": [
+        1.755,
+        2.136
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "graph",
+      "legacy": [
+        1.59,
+        1.948
+      ],
+      "graph": [
+        3.443,
+        3.867
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "legacy",
+      "legacy": [
+        1.438,
+        1.8
+      ],
+      "graph": [
+        2.818,
+        3.22
+      ]
+    },
+    {
+      "path": "reasonRetry",
+      "first": "graph",
+      "legacy": [
+        0.956,
+        1.315
+      ],
+      "graph": [
+        2.779,
+        3.178
+      ]
+    },
+    {
+      "path": "direct",
+      "first": "graph",
+      "legacy": [
+        0.854,
+        1.175
+      ],
+      "graph": [
+        1.81,
+        2.339
+      ]
+    },
+    {
+      "path": "twoLookups",
+      "first": "legacy",
+      "legacy": [
+        1.681,
+        2.023
+      ],
+      "graph": [
+        3.051,
+        3.41
+      ]
+    },
+    {
+      "path": "mixedBatch",
+      "first": "graph",
+      "legacy": [
+        1.452,
+        1.794
+      ],
+      "graph": [
+        2.772,
+        3.157
+      ]
+    },
+    {
+      "path": "invalidSlot",
+      "first": "legacy",
+      "legacy": [
+        0.824,
+        1.142
+      ],
+      "graph": [
+        2.144,
+        2.518
+      ]
+    }
+  ]
+}

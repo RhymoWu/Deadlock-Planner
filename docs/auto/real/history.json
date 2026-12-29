@@ -1,0 +1,248 @@
+{
+  "runs": 261,
+  "groups": [
+    {
+      "model": "deepseek-v4-flash",
+      "promptVersion": 6,
+      "schemaVersion": 6,
+      "runs": 236,
+      "published": 220,
+      "publicationRate": 0.9322,
+      "outcomes": {
+        "LOOP_DETECTED": 1,
+        "STALE_STATE": 13,
+        "abstained": 2,
+        "published": 220
+      },
+      "calls": {
+        "requested": 741,
+        "completed": 730,
+        "failed": 11,
+        "confirmed": 730,
+        "unconfirmed": 11,
+        "confirmedTokens": 4964233,
+        "tokensPerConfirmedCall": {
+          "n": 730,
+          "mean": 6800.32,
+          "p50": 9872,
+          "p95": 11447,
+          "max": 12261
+        },
+        "tokensPerFullyBilledRun": {
+          "n": 225,
+          "mean": 21508.78,
+          "p50": 21543,
+          "p95": 30914,
+          "max": 45667
+        },
+        "tokensPerFullyBilledPublication": {
+          "n": 220,
+          "mean": 21241.76,
+          "p50": 21540,
+          "p95": 30473,
+          "max": 44754
+        },
+        "callsPerRun": {
+          "n": 236,
+          "mean": 3.14,
+          "p50": 3,
+          "p95": 4,
+          "max": 6
+        }
+      },
+      "latencyMs": {
+        "toEnd": {
+          "n": 236,
+          "mean": 2804.08,
+          "p50": 2754,
+          "p95": 3815,
+          "max": 4743
+        },
+        "toPublish": {
+          "n": 220,
+          "mean": 2852.55,
+          "p50": 2758,
+          "p95": 3808,
+          "max": 4741
+        },
+        "perCompletedModelCall": {
+          "n": 730,
+          "mean": 831.49,
+          "p50": 806,
+          "p95": 1210,
+          "max": 2118
+        },
+        "modelTimePerPublication": {
+          "n": 220,
+          "mean": 2640.61,
+          "p50": 2550,
+          "p95": 3598,
+          "max": 4485
+        }
+      },
+      "hud": {
+        "publicationsWithFrame": 220,
+        "missing": 0,
+        "startToFirstFrameMs": {
+          "n": 220,
+          "mean": 2870.79,
+          "p50": 2772,
+          "p95": 3828,
+          "max": 4762
+        },
+        "publishToFirstFrameMs": {
+          "n": 220,
+          "mean": 18.23,
+          "p50": 18,
+          "p95": 25,
+          "max": 64
+        },
+        "sendToFirstFrameMs": {
+          "n": 220,
+          "mean": 7.06,
+          "p50": 7,
+          "p95": 11,
+          "max": 44
+        }
+      },
+      "checks": {
+        "validated": 223,
+        "toolFailures": {
+          "ALTERNATIVE_REASON": 3,
+          "FALSE_INVESTMENT": 3,
+          "INVALID_EVIDENCE": 1,
+          "NAME_COUNTER": 2,
+          "NEED_DAMAGE_OPTION": 8,
+          "NEED_IMBUE_TARGET": 10,
+          "ONE_SENTENCE": 19,
+          "WRONG_EFFECT": 4,
+          "WRONG_SKILL_REASON": 1,
+          "WRONG_UPGRADE": 2
+        },
+        "runsWithCorrection": 47,
+        "publishedAfterCorrection": 42,
+        "runsWithNormalization": 38,
+        "publishedWithoutCorrection": 178,
+        "publishedWithLookup": 214,
+        "publishedWithLookupCitation": 208,
+        "publishedWithSkill": 216
+      }
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "promptVersion": 2,
+      "schemaVersion": 2,
+      "runs": 25,
+      "published": 14,
+      "publicationRate": 0.56,
+      "outcomes": {
+        "BUDGET_EXHAUSTED": 8,
+        "STALE_STATE": 1,
+        "TIMEOUT": 2,
+        "published": 14
+      },
+      "calls": {
+        "requested": 33,
+        "completed": 30,
+        "failed": 3,
+        "confirmed": 30,
+        "unconfirmed": 3,
+        "confirmedTokens": 91040,
+        "tokensPerConfirmedCall": {
+          "n": 30,
+          "mean": 3034.67,
+          "p50": 5155,
+          "p95": 5275,
+          "max": 5290
+        },
+        "tokensPerFullyBilledRun": {
+          "n": 14,
+          "mean": 5762.57,
+          "p50": 5761,
+          "p95": 5820,
+          "max": 5820
+        },
+        "tokensPerFullyBilledPublication": {
+          "n": 14,
+          "mean": 5762.57,
+          "p50": 5761,
+          "p95": 5820,
+          "max": 5820
+        },
+        "callsPerRun": {
+          "n": 25,
+          "mean": 1.32,
+          "p50": 2,
+          "p95": 2,
+          "max": 2
+        }
+      },
+      "latencyMs": {
+        "toEnd": {
+          "n": 25,
+          "mean": 1870.68,
+          "p50": 1577,
+          "p95": 8163,
+          "max": 12265
+        },
+        "toPublish": {
+          "n": 14,
+          "mean": 1701.86,
+          "p50": 1654,
+          "p95": 1950,
+          "max": 1950
+        },
+        "perCompletedModelCall": {
+          "n": 30,
+          "mean": 864.57,
+          "p50": 753,
+          "p95": 1062,
+          "max": 3987
+        },
+        "modelTimePerPublication": {
+          "n": 14,
+          "mean": 1525.07,
+          "p50": 1471,
+          "p95": 1760,
+          "max": 1760
+        }
+      },
+      "hud": {
+        "publicationsWithFrame": 14,
+        "missing": 0,
+        "startToFirstFrameMs": {
+          "n": 14,
+          "mean": 1829.14,
+          "p50": 1735,
+          "p95": 3142,
+          "max": 3142
+        },
+        "publishToFirstFrameMs": {
+          "n": 14,
+          "mean": 127.36,
+          "p50": 17,
+          "p95": 1569,
+          "max": 1569
+        },
+        "sendToFirstFrameMs": {
+          "n": 14,
+          "mean": 8.14,
+          "p50": 6,
+          "p95": 31,
+          "max": 31
+        }
+      },
+      "checks": {
+        "validated": 16,
+        "toolFailures": {},
+        "runsWithCorrection": 0,
+        "publishedAfterCorrection": 0,
+        "runsWithNormalization": 0,
+        "publishedWithoutCorrection": 14,
+        "publishedWithLookup": 0,
+        "publishedWithLookupCitation": 0,
+        "publishedWithSkill": 14
+      }
+    }
+  ]
+}

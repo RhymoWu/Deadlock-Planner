@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+ <filter id="stock" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".72 .85" numOctaves="3" seed="31" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer>
+   <feFuncR type="linear" slope="3" intercept="-1.05"/>
+   <feFuncG type="linear" slope="3" intercept="-1.08"/>
+   <feFuncB type="linear" slope="3" intercept="-1.13"/>
+   <feFuncA type="linear" slope="0" intercept="1"/>
+  </feComponentTransfer>
+ </filter>
+ <path fill="#fff" filter="url(#stock)" d="M0 0h240v240H0z"/>
+</svg>

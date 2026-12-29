@@ -1,0 +1,256 @@
+{
+  "scope": "Offline fixed historical choices. UTF-8 JSON bytes of {messages,tools}; no new API calls. Historical submit usage and durations are observed values, not online savings.",
+  "referenceGraphSha256": "91ed77d3da5dcc01e29fa23eb15786c40aa4adf2313beae978e32d7d79ee75be",
+  "input": {
+    "published": 220,
+    "exact": 220,
+    "unmatched": 0,
+    "excluded": {
+      "MISSING_TOOL_PAYLOAD": 1
+    },
+    "replayable": 219
+  },
+  "baseline": {
+    "published": 116,
+    "equalToHistory": 116,
+    "notPublished": {
+      "STIFF_REASON": 103
+    }
+  },
+  "retained": {
+    "published": 101,
+    "blocked": {
+      "WRONG_UPGRADE": 14,
+      "MISSING_REPAIR_FIELD": 1
+    },
+    "identical": 101,
+    "identicalFraction": 1,
+    "identicalOfBaseline": 0.8706896551724138,
+    "sameItemsAndImbues": 101,
+    "sameWeights": 101,
+    "sameSkill": 101,
+    "sameReason": 101,
+    "localSubmission": 101,
+    "projectedCorrections": {
+      "reason": 2,
+      "imbueSlot": 1
+    }
+  },
+  "otherSourceOutcomes": {
+    "STIFF_REASON": 59,
+    "published": 21,
+    "WRONG_UPGRADE": 22,
+    "WRONG_EFFECT": 1
+  },
+  "newlyPublishedMatchingHistory": 21,
+  "newlyPublishedLocalSubmission": 21,
+  "incompatibleCorrections": {
+    "MISSING_REPAIR_FIELD/NEED_IMBUE_TARGET/imbueSlot": 1
+  },
+  "allProjectedCorrections": {
+    "reason": 2,
+    "imbueSlot": 7
+  },
+  "pairedRequestBytes": {
+    "release": {
+      "tasks": 101,
+      "attempts": 309,
+      "recordedReplies": 309,
+      "noRecordedReply": 0,
+      "roundsPerTask": {
+        "n": 101,
+        "total": 309,
+        "p50": 3,
+        "p95": 4
+      },
+      "bytes": {
+        "n": 309,
+        "total": 6702847,
+        "p50": 32039,
+        "p95": 37745
+      },
+      "initial": {
+        "n": 101,
+        "total": 3118237,
+        "p50": 32446,
+        "p95": 34893
+      },
+      "afterLookup": {
+        "n": 97,
+        "total": 3372416,
+        "p50": 36285,
+        "p95": 39180
+      },
+      "afterError": {
+        "n": 10,
+        "total": 141797,
+        "p50": 1629,
+        "p95": 37948
+      },
+      "pureSubmit": {
+        "n": 101,
+        "total": 70397,
+        "p50": 697,
+        "p95": 697
+      }
+    },
+    "source": {
+      "tasks": 101,
+      "attempts": 208,
+      "recordedReplies": 208,
+      "noRecordedReply": 0,
+      "roundsPerTask": {
+        "n": 101,
+        "total": 208,
+        "p50": 2,
+        "p95": 3
+      },
+      "bytes": {
+        "n": 208,
+        "total": 5889688,
+        "p50": 30046,
+        "p95": 33962
+      },
+      "initial": {
+        "n": 101,
+        "total": 3119386,
+        "p50": 32529,
+        "p95": 34406
+      },
+      "afterLookup": {
+        "n": 97,
+        "total": 2735910,
+        "p50": 28886,
+        "p95": 30775
+      },
+      "afterError": {
+        "n": 10,
+        "total": 34392,
+        "p50": 1575,
+        "p95": 20088
+      },
+      "pureSubmit": {
+        "n": 0,
+        "total": 0
+      }
+    }
+  },
+  "newlyBlocked": {
+    "release": {
+      "tasks": 15,
+      "attempts": 47,
+      "recordedReplies": 47,
+      "noRecordedReply": 0,
+      "roundsPerTask": {
+        "n": 15,
+        "total": 47,
+        "p50": 3,
+        "p95": 5
+      },
+      "bytes": {
+        "n": 47,
+        "total": 1171360,
+        "p50": 34258,
+        "p95": 39648
+      },
+      "initial": {
+        "n": 15,
+        "total": 509327,
+        "p50": 34065,
+        "p95": 34883
+      },
+      "afterLookup": {
+        "n": 15,
+        "total": 572772,
+        "p50": 37715,
+        "p95": 40130
+      },
+      "afterError": {
+        "n": 2,
+        "total": 78806,
+        "p50": 38779,
+        "p95": 40027
+      },
+      "pureSubmit": {
+        "n": 15,
+        "total": 10455,
+        "p50": 697,
+        "p95": 697
+      }
+    },
+    "source": {
+      "tasks": 15,
+      "attempts": 45,
+      "recordedReplies": 30,
+      "noRecordedReply": 15,
+      "roundsPerTask": {
+        "n": 15,
+        "total": 45,
+        "p50": 3,
+        "p95": 3
+      },
+      "bytes": {
+        "n": 45,
+        "total": 993809,
+        "p50": 30603,
+        "p95": 34586
+      },
+      "initial": {
+        "n": 15,
+        "total": 511605,
+        "p50": 34259,
+        "p95": 34894
+      },
+      "afterLookup": {
+        "n": 15,
+        "total": 456031,
+        "p50": 30603,
+        "p95": 32189
+      },
+      "afterError": {
+        "n": 15,
+        "total": 26173,
+        "p50": 1725,
+        "p95": 2077
+      },
+      "pureSubmit": {
+        "n": 0,
+        "total": 0
+      }
+    }
+  },
+  "historicalPureSubmit": {
+    "baseline": {
+      "confirmed": 116,
+      "missing": 0,
+      "ms": {
+        "n": 116,
+        "total": 83525,
+        "p50": 675,
+        "p95": 1042
+      },
+      "tokens": {
+        "n": 116,
+        "total": 61382,
+        "p50": 530,
+        "p95": 540
+      }
+    },
+    "paired": {
+      "confirmed": 101,
+      "missing": 0,
+      "ms": {
+        "n": 101,
+        "total": 72746,
+        "p50": 679,
+        "p95": 994
+      },
+      "tokens": {
+        "n": 101,
+        "total": 53420,
+        "p50": 530,
+        "p95": 538
+      }
+    }
+  }
+}

@@ -1,0 +1,639 @@
+{
+  "mode": "offline-fixture",
+  "hashes": {
+    "legacy": "2301b0c768fc5fde5c2304d7b3cc268a847ad6b0aff2070cd3aa698007c3f7ac",
+    "graph": "91ed77d3da5dcc01e29fa23eb15786c40aa4adf2313beae978e32d7d79ee75be"
+  },
+  "model": null,
+  "limits": null,
+  "source": "standard broadcast snapshots, no personal history",
+  "timing": "controller.start to overlay double requestAnimationFrame, excludes trigger schedule",
+  "pairs": [
+    {
+      "id": "G1-360",
+      "version": 6916,
+      "sec": 357,
+      "first": "legacy",
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 105.50260000000003,
+        "modelMs": 0.5268000000003212,
+        "publishMs": 115.49610000000007,
+        "hudMs": 132.47680000000014,
+        "localMs": 131.94999999999982,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 105.50260000000003,
+            "submit": false,
+            "ms": 0.5077000000001135
+          },
+          {
+            "offsetMs": 110.2047,
+            "submit": true,
+            "ms": 0.01910000000020773
+          }
+        ],
+        "failures": []
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": false,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 17.319100000000162,
+        "modelMs": 0.30389999999988504,
+        "publishMs": 31.247900000000072,
+        "hudMs": 47.77560000000017,
+        "localMs": 47.47170000000028,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 17.319100000000162,
+            "submit": false,
+            "ms": 0.2829999999999018
+          },
+          {
+            "offsetMs": 23.92489999999998,
+            "submit": true,
+            "ms": 0.020899999999983265
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G1-900",
+      "version": 6916,
+      "sec": 885,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 3.5784000000001015,
+        "modelMs": 0.29739999999992506,
+        "publishMs": 11.411299999999983,
+        "hudMs": 13.654099999999971,
+        "localMs": 13.356700000000046,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 3.5784000000001015,
+            "submit": false,
+            "ms": 0.2744000000000142
+          },
+          {
+            "offsetMs": 7.373600000000124,
+            "submit": true,
+            "ms": 0.02299999999991087
+          }
+        ],
+        "failures": []
+      },
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 102.19159999999988,
+        "modelMs": 0.3625000000001819,
+        "publishMs": 108.55770000000007,
+        "hudMs": 110.08960000000002,
+        "localMs": 109.72709999999984,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 102.19159999999988,
+            "submit": false,
+            "ms": 0.342600000000175
+          },
+          {
+            "offsetMs": 106.36120000000005,
+            "submit": true,
+            "ms": 0.019900000000006912
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G1-1500",
+      "version": 6916,
+      "sec": 1497,
+      "first": "legacy",
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 105.12740000000008,
+        "modelMs": 0.3188999999999851,
+        "publishMs": 111.5956000000001,
+        "hudMs": 116.24720000000002,
+        "localMs": 115.92830000000004,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 105.12740000000008,
+            "submit": false,
+            "ms": 0.2882999999999356
+          },
+          {
+            "offsetMs": 109.53950000000009,
+            "submit": true,
+            "ms": 0.030600000000049477
+          }
+        ],
+        "failures": []
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 3.3759000000000015,
+        "modelMs": 0.27569999999991524,
+        "publishMs": 8.489899999999807,
+        "hudMs": 10.655199999999923,
+        "localMs": 10.379500000000007,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 3.3759000000000015,
+            "submit": false,
+            "ms": 0.2605999999998403
+          },
+          {
+            "offsetMs": 5.927999999999884,
+            "submit": true,
+            "ms": 0.015100000000074942
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G2-360",
+      "version": 6916,
+      "sec": 357,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.1572000000001026,
+        "modelMs": 0.2822000000001026,
+        "publishMs": 6.295700000000124,
+        "hudMs": 7.943899999999985,
+        "localMs": 7.6616999999998825,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.1572000000001026,
+            "submit": false,
+            "ms": 0.26749999999992724
+          },
+          {
+            "offsetMs": 4.198599999999942,
+            "submit": true,
+            "ms": 0.01470000000017535
+          }
+        ],
+        "failures": []
+      },
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 98.58400000000006,
+        "modelMs": 0.28329999999982647,
+        "publishMs": 104.24520000000007,
+        "hudMs": 106.55310000000009,
+        "localMs": 106.26980000000026,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 98.58400000000006,
+            "submit": false,
+            "ms": 0.2665999999999258
+          },
+          {
+            "offsetMs": 102.48250000000007,
+            "submit": true,
+            "ms": 0.016699999999900683
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G2-900",
+      "version": 6916,
+      "sec": 897,
+      "first": "legacy",
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 100.3902999999998,
+        "modelMs": 0.3124000000002525,
+        "publishMs": 106.30379999999991,
+        "hudMs": 112.12169999999992,
+        "localMs": 111.80929999999967,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 100.3902999999998,
+            "submit": false,
+            "ms": 0.29719999999997526
+          },
+          {
+            "offsetMs": 104.75809999999979,
+            "submit": true,
+            "ms": 0.015200000000277214
+          }
+        ],
+        "failures": []
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.284400000000005,
+        "modelMs": 0.26319999999986976,
+        "publishMs": 6.73319999999967,
+        "hudMs": 11.216799999999694,
+        "localMs": 10.953599999999824,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.284400000000005,
+            "submit": false,
+            "ms": 0.24589999999989232
+          },
+          {
+            "offsetMs": 4.948199999999815,
+            "submit": true,
+            "ms": 0.017299999999977445
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G2-1500",
+      "version": 6916,
+      "sec": 1494,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.169000000000324,
+        "modelMs": 0.25480000000015934,
+        "publishMs": 6.081100000000333,
+        "hudMs": 7.979800000000068,
+        "localMs": 7.724999999999909,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.169000000000324,
+            "submit": false,
+            "ms": 0.2402999999999338
+          },
+          {
+            "offsetMs": 4.278800000000047,
+            "submit": true,
+            "ms": 0.014500000000225555
+          }
+        ],
+        "failures": []
+      },
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 104.28650000000016,
+        "modelMs": 0.3103000000000975,
+        "publishMs": 110.2747000000004,
+        "hudMs": 114.39270000000033,
+        "localMs": 114.08240000000023,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 104.28650000000016,
+            "submit": false,
+            "ms": 0.2955000000001746
+          },
+          {
+            "offsetMs": 108.5019000000002,
+            "submit": true,
+            "ms": 0.014799999999922875
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G3-360",
+      "version": 6965,
+      "sec": 359,
+      "first": "legacy",
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 99.87869999999975,
+        "modelMs": 0.31250000000045475,
+        "publishMs": 105.3725999999997,
+        "hudMs": 109.56569999999965,
+        "localMs": 109.2531999999992,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 99.87869999999975,
+            "submit": false,
+            "ms": 0.298200000000179
+          },
+          {
+            "offsetMs": 103.80829999999969,
+            "submit": true,
+            "ms": 0.014300000000275759
+          }
+        ],
+        "failures": []
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.457600000000184,
+        "modelMs": 0.2727999999997337,
+        "publishMs": 6.265400000000227,
+        "hudMs": 10.169800000000123,
+        "localMs": 9.89700000000039,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.457600000000184,
+            "submit": false,
+            "ms": 0.2582999999999629
+          },
+          {
+            "offsetMs": 4.6351000000004206,
+            "submit": true,
+            "ms": 0.014499999999770807
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G3-900",
+      "version": 6965,
+      "sec": 899,
+      "first": "graph",
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.79970000000003,
+        "modelMs": 0.29629999999951906,
+        "publishMs": 6.901899999999841,
+        "hudMs": 7.8422999999997955,
+        "localMs": 7.5460000000002765,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.79970000000003,
+            "submit": false,
+            "ms": 0.28139999999984866
+          },
+          {
+            "offsetMs": 5.092399999999998,
+            "submit": true,
+            "ms": 0.014899999999670399
+          }
+        ],
+        "failures": []
+      },
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 99.29660000000013,
+        "modelMs": 0.32760000000007494,
+        "publishMs": 105.29269999999997,
+        "hudMs": 110.86079999999993,
+        "localMs": 110.53319999999985,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 99.29660000000013,
+            "submit": false,
+            "ms": 0.3125
+          },
+          {
+            "offsetMs": 103.42819999999983,
+            "submit": true,
+            "ms": 0.015100000000074942
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    },
+    {
+      "id": "G3-1500",
+      "version": 6965,
+      "sec": 1499,
+      "first": "legacy",
+      "legacy": {
+        "code": "published",
+        "engine": "legacy",
+        "validated": true,
+        "firstRequestMs": 101.94799999999987,
+        "modelMs": 0.3441000000002532,
+        "publishMs": 108.24409999999989,
+        "hudMs": 109.83309999999983,
+        "localMs": 109.48899999999958,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 101.94799999999987,
+            "submit": false,
+            "ms": 0.3287000000000262
+          },
+          {
+            "offsetMs": 106.42209999999977,
+            "submit": true,
+            "ms": 0.01540000000022701
+          }
+        ],
+        "failures": []
+      },
+      "graph": {
+        "code": "published",
+        "engine": "graph",
+        "reused": true,
+        "validated": true,
+        "graphRounds": 2,
+        "firstRequestMs": 2.844499999999698,
+        "modelMs": 0.34609999999975116,
+        "publishMs": 8.520700000000033,
+        "hudMs": 11.804299999999785,
+        "localMs": 11.458200000000033,
+        "calls": 2,
+        "requests": [
+          {
+            "offsetMs": 2.844499999999698,
+            "submit": false,
+            "ms": 0.32819999999992433
+          },
+          {
+            "offsetMs": 6.7391999999999825,
+            "submit": true,
+            "ms": 0.017899999999826832
+          }
+        ],
+        "failures": []
+      },
+      "sameInput": true,
+      "sameFirstRequest": true
+    }
+  ],
+  "summary": {
+    "attempted": 9,
+    "paired": 9,
+    "legacy": {
+      "attempted": 9,
+      "published": 9,
+      "firstRequestMs": {
+        "n": 9,
+        "mean": 101.91,
+        "p50": 101.95,
+        "p95": 105.5
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": 0.34,
+        "p50": 0.32,
+        "p95": 0.53
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": 108.38,
+        "p50": 108.24,
+        "p95": 115.5
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": 113.57,
+        "p50": 110.86,
+        "p95": 132.48
+      },
+      "localMs": {
+        "n": 9,
+        "mean": 113.23,
+        "p50": 110.53,
+        "p95": 131.95
+      }
+    },
+    "graph": {
+      "attempted": 9,
+      "published": 9,
+      "firstRequestMs": {
+        "n": 9,
+        "mean": 4.33,
+        "p50": 2.8,
+        "p95": 17.32
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": 0.29,
+        "p50": 0.28,
+        "p95": 0.35
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": 10.22,
+        "p50": 6.9,
+        "p95": 31.25
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": 14.34,
+        "p50": 10.66,
+        "p95": 47.78
+      },
+      "localMs": {
+        "n": 9,
+        "mean": 14.05,
+        "p50": 10.38,
+        "p95": 47.47
+      }
+    },
+    "graphMinusLegacy": {
+      "firstRequestMs": {
+        "n": 9,
+        "mean": -97.58,
+        "p50": -98.11,
+        "p95": -88.18
+      },
+      "modelMs": {
+        "n": 9,
+        "mean": -0.06,
+        "p50": -0.04,
+        "p95": 0
+      },
+      "publishMs": {
+        "n": 9,
+        "mean": -98.16,
+        "p50": -99.11,
+        "p95": -84.25
+      },
+      "hudMs": {
+        "n": 9,
+        "mean": -99.23,
+        "p50": -99.4,
+        "p95": -84.7
+      },
+      "localMs": {
+        "n": 9,
+        "mean": -99.18,
+        "p50": -99.36,
+        "p95": -84.48
+      }
+    }
+  }
+}

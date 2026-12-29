@@ -1,0 +1,2160 @@
+{
+  "model": "deepseek-v4-flash",
+  "hashes": {
+    "before": "99143b0877d40b0e8927770868dbafee0a47bf9b9b1a622ad6fbcecb9b25262d",
+    "after": "72db5d6c00bed24c92f8f6554030c6a9acf1ba700e8f7da8f040e37415aa9cfc"
+  },
+  "limits": {
+    "calls": 240,
+    "tokens": 2000000
+  },
+  "book": {
+    "calls": 154,
+    "confirmed": 154,
+    "pending": 0,
+    "tokens": 991343,
+    "reserved": 0
+  },
+  "rowsDigest": "768a80fb4d3486103f30cfc88d1b38d954dcfd1176ccc67ca90ef31a49c3ab5e",
+  "assessment": {
+    "direct": [
+      63,
+      64,
+      66,
+      67,
+      91
+    ],
+    "redirect": [
+      37,
+      41,
+      60,
+      74,
+      80,
+      86,
+      94,
+      132,
+      134,
+      135,
+      136,
+      140,
+      144,
+      145,
+      187,
+      213,
+      214,
+      215,
+      216,
+      218
+    ],
+    "unclear": [
+      179,
+      186
+    ]
+  },
+  "counts": {
+    "before": {
+      "within2s": 13,
+      "within26": 19,
+      "skillNamed": 21,
+      "skillEligible": 26
+    },
+    "after": {
+      "within2s": 17,
+      "within26": 18,
+      "skillNamed": 16,
+      "skillEligible": 26
+    }
+  },
+  "compare": {
+    "faster": 17,
+    "fewerTokens": 10,
+    "fewerCalls": 8,
+    "moreCalls": 5,
+    "sameCalls": 14,
+    "tokenDeltaWhereNewUsedOneCall": -21356
+  },
+  "splits": {
+    "reason": {
+      "n": 23,
+      "tokens": 16534,
+      "perTask": {
+        "n": 23,
+        "mean": 718.87,
+        "p50": 724,
+        "p95": 759
+      },
+      "hudMs": {
+        "n": 23,
+        "mean": 629.64,
+        "p50": 601.07,
+        "p95": 918.91
+      }
+    },
+    "plan": {
+      "n": 4,
+      "tokens": 36741,
+      "perTask": {
+        "n": 4,
+        "mean": 9185.25,
+        "p50": 9073,
+        "p95": 9309
+      },
+      "hudMs": {
+        "n": 4,
+        "mean": 855.8,
+        "p50": 854.46,
+        "p95": 873.22
+      }
+    }
+  },
+  "summary": {
+    "attempted": 81,
+    "published": 81,
+    "displayed": 81,
+    "publicationRate": 1,
+    "usage": {
+      "calls": 154,
+      "confirmed": 154,
+      "pending": 0,
+      "missing": 0,
+      "complete": true,
+      "confirmedTokens": 991343,
+      "requestMs": {
+        "n": 154,
+        "total": 119235.28,
+        "mean": 774.26,
+        "median": 784.52,
+        "p50": 783.23,
+        "p95": 1163.07
+      },
+      "perReceipt": {
+        "tokens": {
+          "n": 154,
+          "total": 991343,
+          "mean": 6437.29,
+          "median": 8735,
+          "p50": 8714,
+          "p95": 10443
+        },
+        "input": {
+          "n": 154,
+          "total": 971877,
+          "mean": 6310.89,
+          "median": 8572.5,
+          "p50": 8550,
+          "p95": 10284
+        },
+        "output": {
+          "n": 154,
+          "total": 19466,
+          "mean": 126.4,
+          "median": 158,
+          "p50": 158,
+          "p95": 169
+        },
+        "hit": {
+          "n": 154,
+          "total": 306432,
+          "mean": 1989.82,
+          "median": 2432,
+          "p50": 2432,
+          "p95": 2816
+        },
+        "miss": {
+          "n": 154,
+          "total": 665445,
+          "mean": 4321.07,
+          "median": 6049,
+          "p50": 6030,
+          "p95": 7964
+        }
+      }
+    },
+    "repair": {
+      "attempted": 27,
+      "published": 27,
+      "displayed": 27,
+      "publicationRate": 1,
+      "outcomes": {
+        "published": 27
+      },
+      "usage": {
+        "calls": 27,
+        "confirmed": 27,
+        "pending": 0,
+        "missing": 0,
+        "complete": true,
+        "confirmedTokens": 53275,
+        "requestMs": {
+          "n": 27,
+          "total": 17671.71,
+          "mean": 654.51,
+          "median": 601.37,
+          "p50": 601.37,
+          "p95": 913.25
+        },
+        "perReceipt": {
+          "tokens": {
+            "n": 27,
+            "total": 53275,
+            "mean": 1973.15,
+            "median": 732,
+            "p50": 732,
+            "p95": 9307
+          },
+          "input": {
+            "n": 27,
+            "total": 51416,
+            "mean": 1904.3,
+            "median": 681,
+            "p50": 681,
+            "p95": 9142
+          },
+          "output": {
+            "n": 27,
+            "total": 1859,
+            "mean": 68.85,
+            "median": 52,
+            "p50": 52,
+            "p95": 165
+          },
+          "hit": {
+            "n": 27,
+            "total": 18176,
+            "mean": 673.19,
+            "median": 512,
+            "p50": 512,
+            "p95": 2560
+          },
+          "miss": {
+            "n": 27,
+            "total": 33240,
+            "mean": 1231.11,
+            "median": 191,
+            "p50": 191,
+            "p95": 6583
+          }
+        }
+      },
+      "firstErrors": {},
+      "errors": {},
+      "allElapsedMs": {
+        "n": 27,
+        "total": 17799.24,
+        "mean": 659.23,
+        "median": 604.84,
+        "p50": 604.84,
+        "p95": 917.2
+      },
+      "publishedMetrics": {
+        "elapsedMs": {
+          "n": 27,
+          "total": 17799.24,
+          "mean": 659.23,
+          "median": 604.84,
+          "p50": 604.84,
+          "p95": 917.2
+        },
+        "hudMs": {
+          "n": 27,
+          "total": 17904.79,
+          "mean": 663.14,
+          "median": 608.52,
+          "p50": 608.52,
+          "p95": 918.91
+        },
+        "modelMs": {
+          "n": 27,
+          "total": 17671.71,
+          "mean": 654.51,
+          "median": 601.37,
+          "p50": 601.37,
+          "p95": 913.25
+        },
+        "calls": {
+          "n": 27,
+          "total": 27,
+          "mean": 1,
+          "median": 1,
+          "p50": 1,
+          "p95": 1
+        },
+        "tokens": {
+          "n": 27,
+          "total": 53275,
+          "mean": 1973.15,
+          "median": 732,
+          "p50": 732,
+          "p95": 9307
+        },
+        "input": {
+          "n": 27,
+          "total": 51416,
+          "mean": 1904.3,
+          "median": 681,
+          "p50": 681,
+          "p95": 9142
+        },
+        "output": {
+          "n": 27,
+          "total": 1859,
+          "mean": 68.85,
+          "median": 52,
+          "p50": 52,
+          "p95": 165
+        },
+        "hit": {
+          "n": 27,
+          "total": 18176,
+          "mean": 673.19,
+          "median": 512,
+          "p50": 512,
+          "p95": 2560
+        },
+        "miss": {
+          "n": 27,
+          "total": 33240,
+          "mean": 1231.11,
+          "median": 191,
+          "p50": 191,
+          "p95": 6583
+        }
+      },
+      "quality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 11,
+          "rate": 0.4074
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 6,
+          "rate": 0.2222
+        },
+        "mechanismCue": {
+          "n": 25,
+          "yes": 9,
+          "rate": 0.36
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        }
+      },
+      "displayQuality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 11,
+          "rate": 0.4074
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 6,
+          "rate": 0.2222
+        },
+        "mechanismCue": {
+          "n": 25,
+          "yes": 9,
+          "rate": 0.36
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        }
+      },
+      "localTip": {
+        "n": 27,
+        "yes": 0,
+        "rate": 0
+      },
+      "changes": {
+        "changedFirst": {
+          "n": 27,
+          "yes": 4,
+          "rate": 0.1481
+        },
+        "changedReason": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "changedSkill": {
+          "n": 27,
+          "yes": 0,
+          "rate": 0
+        },
+        "changedRank": {
+          "n": 27,
+          "yes": 4,
+          "rate": 0.1481
+        }
+      },
+      "commonCheck": {
+        "n": 27,
+        "missing": 0,
+        "flagged": 0,
+        "unflagged": 27,
+        "codes": {}
+      },
+      "byCode": {
+        "WRONG_EFFECT": {
+          "attempted": 5,
+          "published": 5,
+          "displayed": 5,
+          "publicationRate": 1
+        },
+        "WRONG_UPGRADE": {
+          "attempted": 19,
+          "published": 19,
+          "displayed": 19,
+          "publicationRate": 1
+        },
+        "WRONG_SKILL_REASON": {
+          "attempted": 1,
+          "published": 1,
+          "displayed": 1,
+          "publicationRate": 1
+        },
+        "UNKNOWN_DAMAGE_SOURCE": {
+          "attempted": 2,
+          "published": 2,
+          "displayed": 2,
+          "publicationRate": 1
+        }
+      },
+      "byTarget": {
+        "reason": {
+          "attempted": 23,
+          "published": 23,
+          "displayed": 23,
+          "publicationRate": 1,
+          "changes": {
+            "changedFirst": {
+              "n": 23,
+              "yes": 0,
+              "rate": 0
+            },
+            "changedReason": {
+              "n": 23,
+              "yes": 23,
+              "rate": 1
+            },
+            "changedSkill": {
+              "n": 23,
+              "yes": 0,
+              "rate": 0
+            },
+            "changedRank": {
+              "n": 23,
+              "yes": 0,
+              "rate": 0
+            }
+          }
+        },
+        "plan": {
+          "attempted": 4,
+          "published": 4,
+          "displayed": 4,
+          "publicationRate": 1,
+          "changes": {
+            "changedFirst": {
+              "n": 4,
+              "yes": 4,
+              "rate": 1
+            },
+            "changedReason": {
+              "n": 4,
+              "yes": 4,
+              "rate": 1
+            },
+            "changedSkill": {
+              "n": 4,
+              "yes": 0,
+              "rate": 0
+            },
+            "changedRank": {
+              "n": 4,
+              "yes": 4,
+              "rate": 1
+            }
+          }
+        },
+        "none": {
+          "attempted": 0,
+          "published": 0,
+          "displayed": 0,
+          "publicationRate": null,
+          "changes": {
+            "changedFirst": {
+              "n": 0,
+              "yes": 0,
+              "rate": null
+            },
+            "changedReason": {
+              "n": 0,
+              "yes": 0,
+              "rate": null
+            },
+            "changedSkill": {
+              "n": 0,
+              "yes": 0,
+              "rate": null
+            },
+            "changedRank": {
+              "n": 0,
+              "yes": 0,
+              "rate": null
+            }
+          }
+        }
+      },
+      "known": {
+        "attempted": 9,
+        "published": 9,
+        "displayed": 9,
+        "publicationRate": 1,
+        "outcomes": {
+          "published": 9
+        },
+        "usage": {
+          "calls": 9,
+          "confirmed": 9,
+          "pending": 0,
+          "missing": 0,
+          "complete": true,
+          "confirmedTokens": 23400,
+          "requestMs": {
+            "n": 9,
+            "total": 5824.52,
+            "mean": 647.17,
+            "median": 602.46,
+            "p50": 602.46,
+            "p95": 847.15
+          },
+          "perReceipt": {
+            "tokens": {
+              "n": 9,
+              "total": 23400,
+              "mean": 2600,
+              "median": 732,
+              "p50": 732,
+              "p95": 9309
+            },
+            "input": {
+              "n": 9,
+              "total": 22705,
+              "mean": 2522.78,
+              "median": 681,
+              "p50": 681,
+              "p95": 9142
+            },
+            "output": {
+              "n": 9,
+              "total": 695,
+              "mean": 77.22,
+              "median": 52,
+              "p50": 52,
+              "p95": 167
+            },
+            "hit": {
+              "n": 9,
+              "total": 5504,
+              "mean": 611.56,
+              "median": 512,
+              "p50": 512,
+              "p95": 2560
+            },
+            "miss": {
+              "n": 9,
+              "total": 17201,
+              "mean": 1911.22,
+              "median": 191,
+              "p50": 191,
+              "p95": 8887
+            }
+          }
+        },
+        "firstErrors": {},
+        "errors": {},
+        "allElapsedMs": {
+          "n": 9,
+          "total": 5873.12,
+          "mean": 652.57,
+          "median": 607.51,
+          "p50": 607.51,
+          "p95": 851.77
+        },
+        "publishedMetrics": {
+          "elapsedMs": {
+            "n": 9,
+            "total": 5873.12,
+            "mean": 652.57,
+            "median": 607.51,
+            "p50": 607.51,
+            "p95": 851.77
+          },
+          "hudMs": {
+            "n": 9,
+            "total": 5916.43,
+            "mean": 657.38,
+            "median": 609.78,
+            "p50": 609.78,
+            "p95": 857.84
+          },
+          "modelMs": {
+            "n": 9,
+            "total": 5824.52,
+            "mean": 647.17,
+            "median": 602.46,
+            "p50": 602.46,
+            "p95": 847.15
+          },
+          "calls": {
+            "n": 9,
+            "total": 9,
+            "mean": 1,
+            "median": 1,
+            "p50": 1,
+            "p95": 1
+          },
+          "tokens": {
+            "n": 9,
+            "total": 23400,
+            "mean": 2600,
+            "median": 732,
+            "p50": 732,
+            "p95": 9309
+          },
+          "input": {
+            "n": 9,
+            "total": 22705,
+            "mean": 2522.78,
+            "median": 681,
+            "p50": 681,
+            "p95": 9142
+          },
+          "output": {
+            "n": 9,
+            "total": 695,
+            "mean": 77.22,
+            "median": 52,
+            "p50": 52,
+            "p95": 167
+          },
+          "hit": {
+            "n": 9,
+            "total": 5504,
+            "mean": 611.56,
+            "median": 512,
+            "p50": 512,
+            "p95": 2560
+          },
+          "miss": {
+            "n": 9,
+            "total": 17201,
+            "mean": 1911.22,
+            "median": 191,
+            "p50": 191,
+            "p95": 8887
+          }
+        },
+        "quality": {
+          "legal": {
+            "n": 9,
+            "yes": 9,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          },
+          "contextCue": {
+            "n": 9,
+            "yes": 3,
+            "rate": 0.3333
+          },
+          "mechanismCue": {
+            "n": 7,
+            "yes": 3,
+            "rate": 0.4286
+          },
+          "focusNamed": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          }
+        },
+        "displayQuality": {
+          "legal": {
+            "n": 9,
+            "yes": 9,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          },
+          "contextCue": {
+            "n": 9,
+            "yes": 3,
+            "rate": 0.3333
+          },
+          "mechanismCue": {
+            "n": 7,
+            "yes": 3,
+            "rate": 0.4286
+          },
+          "focusNamed": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          }
+        },
+        "localTip": {
+          "n": 9,
+          "yes": 0,
+          "rate": 0
+        },
+        "changes": {
+          "changedFirst": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          },
+          "changedReason": {
+            "n": 9,
+            "yes": 9,
+            "rate": 1
+          },
+          "changedSkill": {
+            "n": 9,
+            "yes": 0,
+            "rate": 0
+          },
+          "changedRank": {
+            "n": 9,
+            "yes": 2,
+            "rate": 0.2222
+          }
+        },
+        "commonCheck": {
+          "n": 9,
+          "missing": 0,
+          "flagged": 0,
+          "unflagged": 9,
+          "codes": {}
+        },
+        "byCode": {
+          "WRONG_EFFECT": {
+            "attempted": 4,
+            "published": 4,
+            "displayed": 4,
+            "publicationRate": 1
+          },
+          "WRONG_UPGRADE": {
+            "attempted": 5,
+            "published": 5,
+            "displayed": 5,
+            "publicationRate": 1
+          }
+        },
+        "byTarget": {
+          "reason": {
+            "attempted": 7,
+            "published": 7,
+            "displayed": 7,
+            "publicationRate": 1,
+            "changes": {
+              "changedFirst": {
+                "n": 7,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedReason": {
+                "n": 7,
+                "yes": 7,
+                "rate": 1
+              },
+              "changedSkill": {
+                "n": 7,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedRank": {
+                "n": 7,
+                "yes": 0,
+                "rate": 0
+              }
+            }
+          },
+          "plan": {
+            "attempted": 2,
+            "published": 2,
+            "displayed": 2,
+            "publicationRate": 1,
+            "changes": {
+              "changedFirst": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              },
+              "changedReason": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              },
+              "changedSkill": {
+                "n": 2,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedRank": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              }
+            }
+          },
+          "none": {
+            "attempted": 0,
+            "published": 0,
+            "displayed": 0,
+            "publicationRate": null,
+            "changes": {
+              "changedFirst": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedReason": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedSkill": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedRank": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              }
+            }
+          }
+        }
+      },
+      "other": {
+        "attempted": 18,
+        "published": 18,
+        "displayed": 18,
+        "publicationRate": 1,
+        "outcomes": {
+          "published": 18
+        },
+        "usage": {
+          "calls": 18,
+          "confirmed": 18,
+          "pending": 0,
+          "missing": 0,
+          "complete": true,
+          "confirmedTokens": 29875,
+          "requestMs": {
+            "n": 18,
+            "total": 11847.19,
+            "mean": 658.18,
+            "median": 597.52,
+            "p50": 593.67,
+            "p95": 1081.74
+          },
+          "perReceipt": {
+            "tokens": {
+              "n": 18,
+              "total": 29875,
+              "mean": 1659.72,
+              "median": 730,
+              "p50": 724,
+              "p95": 9307
+            },
+            "input": {
+              "n": 18,
+              "total": 28711,
+              "mean": 1595.06,
+              "median": 680,
+              "p50": 674,
+              "p95": 9143
+            },
+            "output": {
+              "n": 18,
+              "total": 1164,
+              "mean": 64.67,
+              "median": 52.5,
+              "p50": 52,
+              "p95": 164
+            },
+            "hit": {
+              "n": 18,
+              "total": 12672,
+              "mean": 704,
+              "median": 512,
+              "p50": 512,
+              "p95": 2560
+            },
+            "miss": {
+              "n": 18,
+              "total": 16039,
+              "mean": 891.06,
+              "median": 187,
+              "p50": 183,
+              "p95": 6583
+            }
+          }
+        },
+        "firstErrors": {},
+        "errors": {},
+        "allElapsedMs": {
+          "n": 18,
+          "total": 11926.13,
+          "mean": 662.56,
+          "median": 601.33,
+          "p50": 597.82,
+          "p95": 1086.47
+        },
+        "publishedMetrics": {
+          "elapsedMs": {
+            "n": 18,
+            "total": 11926.13,
+            "mean": 662.56,
+            "median": 601.33,
+            "p50": 597.82,
+            "p95": 1086.47
+          },
+          "hudMs": {
+            "n": 18,
+            "total": 11988.36,
+            "mean": 666.02,
+            "median": 604.79,
+            "p50": 601.07,
+            "p95": 1091.89
+          },
+          "modelMs": {
+            "n": 18,
+            "total": 11847.19,
+            "mean": 658.18,
+            "median": 597.52,
+            "p50": 593.67,
+            "p95": 1081.74
+          },
+          "calls": {
+            "n": 18,
+            "total": 18,
+            "mean": 1,
+            "median": 1,
+            "p50": 1,
+            "p95": 1
+          },
+          "tokens": {
+            "n": 18,
+            "total": 29875,
+            "mean": 1659.72,
+            "median": 730,
+            "p50": 724,
+            "p95": 9307
+          },
+          "input": {
+            "n": 18,
+            "total": 28711,
+            "mean": 1595.06,
+            "median": 680,
+            "p50": 674,
+            "p95": 9143
+          },
+          "output": {
+            "n": 18,
+            "total": 1164,
+            "mean": 64.67,
+            "median": 52.5,
+            "p50": 52,
+            "p95": 164
+          },
+          "hit": {
+            "n": 18,
+            "total": 12672,
+            "mean": 704,
+            "median": 512,
+            "p50": 512,
+            "p95": 2560
+          },
+          "miss": {
+            "n": 18,
+            "total": 16039,
+            "mean": 891.06,
+            "median": 187,
+            "p50": 183,
+            "p95": 6583
+          }
+        },
+        "quality": {
+          "legal": {
+            "n": 18,
+            "yes": 18,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 18,
+            "yes": 9,
+            "rate": 0.5
+          },
+          "contextCue": {
+            "n": 18,
+            "yes": 3,
+            "rate": 0.1667
+          },
+          "mechanismCue": {
+            "n": 18,
+            "yes": 6,
+            "rate": 0.3333
+          },
+          "focusNamed": {
+            "n": 18,
+            "yes": 3,
+            "rate": 0.1667
+          }
+        },
+        "displayQuality": {
+          "legal": {
+            "n": 18,
+            "yes": 18,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 18,
+            "yes": 9,
+            "rate": 0.5
+          },
+          "contextCue": {
+            "n": 18,
+            "yes": 3,
+            "rate": 0.1667
+          },
+          "mechanismCue": {
+            "n": 18,
+            "yes": 6,
+            "rate": 0.3333
+          },
+          "focusNamed": {
+            "n": 18,
+            "yes": 3,
+            "rate": 0.1667
+          }
+        },
+        "localTip": {
+          "n": 18,
+          "yes": 0,
+          "rate": 0
+        },
+        "changes": {
+          "changedFirst": {
+            "n": 18,
+            "yes": 2,
+            "rate": 0.1111
+          },
+          "changedReason": {
+            "n": 18,
+            "yes": 18,
+            "rate": 1
+          },
+          "changedSkill": {
+            "n": 18,
+            "yes": 0,
+            "rate": 0
+          },
+          "changedRank": {
+            "n": 18,
+            "yes": 2,
+            "rate": 0.1111
+          }
+        },
+        "commonCheck": {
+          "n": 18,
+          "missing": 0,
+          "flagged": 0,
+          "unflagged": 18,
+          "codes": {}
+        },
+        "byCode": {
+          "WRONG_SKILL_REASON": {
+            "attempted": 1,
+            "published": 1,
+            "displayed": 1,
+            "publicationRate": 1
+          },
+          "WRONG_UPGRADE": {
+            "attempted": 14,
+            "published": 14,
+            "displayed": 14,
+            "publicationRate": 1
+          },
+          "UNKNOWN_DAMAGE_SOURCE": {
+            "attempted": 2,
+            "published": 2,
+            "displayed": 2,
+            "publicationRate": 1
+          },
+          "WRONG_EFFECT": {
+            "attempted": 1,
+            "published": 1,
+            "displayed": 1,
+            "publicationRate": 1
+          }
+        },
+        "byTarget": {
+          "reason": {
+            "attempted": 16,
+            "published": 16,
+            "displayed": 16,
+            "publicationRate": 1,
+            "changes": {
+              "changedFirst": {
+                "n": 16,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedReason": {
+                "n": 16,
+                "yes": 16,
+                "rate": 1
+              },
+              "changedSkill": {
+                "n": 16,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedRank": {
+                "n": 16,
+                "yes": 0,
+                "rate": 0
+              }
+            }
+          },
+          "plan": {
+            "attempted": 2,
+            "published": 2,
+            "displayed": 2,
+            "publicationRate": 1,
+            "changes": {
+              "changedFirst": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              },
+              "changedReason": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              },
+              "changedSkill": {
+                "n": 2,
+                "yes": 0,
+                "rate": 0
+              },
+              "changedRank": {
+                "n": 2,
+                "yes": 2,
+                "rate": 1
+              }
+            }
+          },
+          "none": {
+            "attempted": 0,
+            "published": 0,
+            "displayed": 0,
+            "publicationRate": null,
+            "changes": {
+              "changedFirst": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedReason": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedSkill": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              },
+              "changedRank": {
+                "n": 0,
+                "yes": 0,
+                "rate": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "before": {
+      "attempted": 27,
+      "published": 27,
+      "displayed": 27,
+      "publicationRate": 1,
+      "outcomes": {
+        "published": 27
+      },
+      "usage": {
+        "calls": 65,
+        "confirmed": 65,
+        "pending": 0,
+        "missing": 0,
+        "complete": true,
+        "confirmedTokens": 478243,
+        "requestMs": {
+          "n": 65,
+          "total": 52485.79,
+          "mean": 807.47,
+          "median": 812.33,
+          "p50": 812.33,
+          "p95": 1181.54
+        },
+        "perReceipt": {
+          "tokens": {
+            "n": 65,
+            "total": 478243,
+            "mean": 7357.58,
+            "median": 8873,
+            "p50": 8873,
+            "p95": 10429
+          },
+          "input": {
+            "n": 65,
+            "total": 469142,
+            "mean": 7217.57,
+            "median": 8704,
+            "p50": 8704,
+            "p95": 10270
+          },
+          "output": {
+            "n": 65,
+            "total": 9101,
+            "mean": 140.02,
+            "median": 159,
+            "p50": 159,
+            "p95": 169
+          },
+          "hit": {
+            "n": 65,
+            "total": 134272,
+            "mean": 2065.72,
+            "median": 2432,
+            "p50": 2432,
+            "p95": 2816
+          },
+          "miss": {
+            "n": 65,
+            "total": 334870,
+            "mean": 5151.85,
+            "median": 6315,
+            "p50": 6315,
+            "p95": 7964
+          }
+        }
+      },
+      "firstErrors": {
+        "ONE_SENTENCE": 2,
+        "WRONG_SKILL_REASON": 7,
+        "NEED_IMBUE_TARGET": 2,
+        "ALTERNATIVE_REASON": 1
+      },
+      "errors": {
+        "ONE_SENTENCE": 2,
+        "WRONG_SKILL_REASON": 7,
+        "NEED_IMBUE_TARGET": 2,
+        "ALTERNATIVE_REASON": 1
+      },
+      "allElapsedMs": {
+        "n": 27,
+        "total": 52905.89,
+        "mean": 1959.48,
+        "median": 2042,
+        "p50": 2042,
+        "p95": 2519.97
+      },
+      "publishedMetrics": {
+        "elapsedMs": {
+          "n": 27,
+          "total": 52905.89,
+          "mean": 1959.48,
+          "median": 2042,
+          "p50": 2042,
+          "p95": 2519.97
+        },
+        "hudMs": {
+          "n": 27,
+          "total": 53016.07,
+          "mean": 1963.56,
+          "median": 2046.03,
+          "p50": 2046.03,
+          "p95": 2525.72
+        },
+        "modelMs": {
+          "n": 27,
+          "total": 52485.79,
+          "mean": 1943.92,
+          "median": 2029.78,
+          "p50": 2029.78,
+          "p95": 2503.89
+        },
+        "calls": {
+          "n": 27,
+          "total": 65,
+          "mean": 2.41,
+          "median": 2,
+          "p50": 2,
+          "p95": 3
+        },
+        "tokens": {
+          "n": 27,
+          "total": 478243,
+          "mean": 17712.7,
+          "median": 19411,
+          "p50": 19411,
+          "p95": 20069
+        },
+        "input": {
+          "n": 27,
+          "total": 469142,
+          "mean": 17375.63,
+          "median": 19041,
+          "p50": 19041,
+          "p95": 19717
+        },
+        "output": {
+          "n": 27,
+          "total": 9101,
+          "mean": 337.07,
+          "median": 331,
+          "p50": 331,
+          "p95": 383
+        },
+        "hit": {
+          "n": 27,
+          "total": 134272,
+          "mean": 4973.04,
+          "median": 5120,
+          "p50": 5120,
+          "p95": 5504
+        },
+        "miss": {
+          "n": 27,
+          "total": 334870,
+          "mean": 12402.59,
+          "median": 13874,
+          "p50": 13874,
+          "p95": 15237
+        }
+      },
+      "quality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 1,
+          "rate": 0.037
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 24,
+          "rate": 0.8889
+        },
+        "mechanismCue": {
+          "n": 27,
+          "yes": 10,
+          "rate": 0.3704
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        }
+      },
+      "displayQuality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 1,
+          "rate": 0.037
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 24,
+          "rate": 0.8889
+        },
+        "mechanismCue": {
+          "n": 27,
+          "yes": 10,
+          "rate": 0.3704
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        }
+      },
+      "localTip": {
+        "n": 27,
+        "yes": 0,
+        "rate": 0
+      },
+      "changes": {
+        "changedFirst": {
+          "n": 27,
+          "yes": 8,
+          "rate": 0.2963
+        },
+        "changedReason": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "changedSkill": {
+          "n": 27,
+          "yes": 2,
+          "rate": 0.0741
+        },
+        "changedRank": {
+          "n": 27,
+          "yes": 13,
+          "rate": 0.4815
+        }
+      },
+      "commonCheck": {
+        "n": 27,
+        "missing": 0,
+        "flagged": 0,
+        "unflagged": 27,
+        "codes": {}
+      }
+    },
+    "after": {
+      "attempted": 27,
+      "published": 27,
+      "displayed": 27,
+      "publicationRate": 1,
+      "outcomes": {
+        "published": 27
+      },
+      "usage": {
+        "calls": 62,
+        "confirmed": 62,
+        "pending": 0,
+        "missing": 0,
+        "complete": true,
+        "confirmedTokens": 459825,
+        "requestMs": {
+          "n": 62,
+          "total": 49077.78,
+          "mean": 791.58,
+          "median": 781.03,
+          "p50": 776.26,
+          "p95": 1163.07
+        },
+        "perReceipt": {
+          "tokens": {
+            "n": 62,
+            "total": 459825,
+            "mean": 7416.53,
+            "median": 9013.5,
+            "p50": 8999,
+            "p95": 10492
+          },
+          "input": {
+            "n": 62,
+            "total": 451319,
+            "mean": 7279.34,
+            "median": 8862.5,
+            "p50": 8862,
+            "p95": 10334
+          },
+          "output": {
+            "n": 62,
+            "total": 8506,
+            "mean": 137.19,
+            "median": 158,
+            "p50": 158,
+            "p95": 169
+          },
+          "hit": {
+            "n": 62,
+            "total": 153984,
+            "mean": 2483.61,
+            "median": 2432,
+            "p50": 2432,
+            "p95": 7552
+          },
+          "miss": {
+            "n": 62,
+            "total": 297335,
+            "mean": 4795.73,
+            "median": 6214.5,
+            "p50": 6183,
+            "p95": 7879
+          }
+        }
+      },
+      "firstErrors": {
+        "WRONG_SKILL_REASON": 5,
+        "ALTERNATIVE_REASON": 4,
+        "NEED_IMBUE_TARGET": 1,
+        "FALSE_INVESTMENT": 1
+      },
+      "errors": {
+        "WRONG_SKILL_REASON": 6,
+        "ALTERNATIVE_REASON": 4,
+        "NEED_IMBUE_TARGET": 1,
+        "FALSE_INVESTMENT": 1
+      },
+      "allElapsedMs": {
+        "n": 27,
+        "total": 49420.93,
+        "mean": 1830.4,
+        "median": 1707.74,
+        "p50": 1707.74,
+        "p95": 2468.64
+      },
+      "publishedMetrics": {
+        "elapsedMs": {
+          "n": 27,
+          "total": 49420.93,
+          "mean": 1830.4,
+          "median": 1707.74,
+          "p50": 1707.74,
+          "p95": 2468.64
+        },
+        "hudMs": {
+          "n": 27,
+          "total": 49515.3,
+          "mean": 1833.9,
+          "median": 1710.09,
+          "p50": 1710.09,
+          "p95": 2469.92
+        },
+        "modelMs": {
+          "n": 27,
+          "total": 49077.78,
+          "mean": 1817.7,
+          "median": 1694.96,
+          "p50": 1694.96,
+          "p95": 2448.8
+        },
+        "calls": {
+          "n": 27,
+          "total": 62,
+          "mean": 2.3,
+          "median": 2,
+          "p50": 2,
+          "p95": 3
+        },
+        "tokens": {
+          "n": 27,
+          "total": 459825,
+          "mean": 17030.56,
+          "median": 19215,
+          "p50": 19215,
+          "p95": 20388
+        },
+        "input": {
+          "n": 27,
+          "total": 451319,
+          "mean": 16715.52,
+          "median": 18881,
+          "p50": 18881,
+          "p95": 20015
+        },
+        "output": {
+          "n": 27,
+          "total": 8506,
+          "mean": 315.04,
+          "median": 326,
+          "p50": 326,
+          "p95": 383
+        },
+        "hit": {
+          "n": 27,
+          "total": 153984,
+          "mean": 5703.11,
+          "median": 5248,
+          "p50": 5248,
+          "p95": 10624
+        },
+        "miss": {
+          "n": 27,
+          "total": 297335,
+          "mean": 11012.41,
+          "median": 13244,
+          "p50": 13244,
+          "p95": 14712
+        }
+      },
+      "quality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 6,
+          "rate": 0.2222
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 22,
+          "rate": 0.8148
+        },
+        "mechanismCue": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 9,
+          "rate": 0.3333
+        }
+      },
+      "displayQuality": {
+        "legal": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "actionable": {
+          "n": 27,
+          "yes": 8,
+          "rate": 0.2963
+        },
+        "contextCue": {
+          "n": 27,
+          "yes": 19,
+          "rate": 0.7037
+        },
+        "mechanismCue": {
+          "n": 27,
+          "yes": 5,
+          "rate": 0.1852
+        },
+        "focusNamed": {
+          "n": 27,
+          "yes": 9,
+          "rate": 0.3333
+        }
+      },
+      "localTip": {
+        "n": 27,
+        "yes": 3,
+        "rate": 0.1111
+      },
+      "changes": {
+        "changedFirst": {
+          "n": 27,
+          "yes": 10,
+          "rate": 0.3704
+        },
+        "changedReason": {
+          "n": 27,
+          "yes": 27,
+          "rate": 1
+        },
+        "changedSkill": {
+          "n": 27,
+          "yes": 1,
+          "rate": 0.037
+        },
+        "changedRank": {
+          "n": 27,
+          "yes": 14,
+          "rate": 0.5185
+        }
+      },
+      "commonCheck": {
+        "n": 27,
+        "missing": 0,
+        "flagged": 0,
+        "unflagged": 27,
+        "codes": {}
+      }
+    },
+    "paired": {
+      "indices": 27,
+      "invalidIndexRows": 0,
+      "duplicates": 0,
+      "missingSide": 0,
+      "bothPublished": 27,
+      "missingHud": 0,
+      "strict": 27,
+      "sameFirst": {
+        "n": 27,
+        "yes": 17,
+        "rate": 0.6296
+      },
+      "sameRank": {
+        "n": 27,
+        "yes": 10,
+        "rate": 0.3704
+      },
+      "sameSkill": {
+        "n": 26,
+        "yes": 23,
+        "rate": 0.8846
+      },
+      "before": {
+        "commonCheck": {
+          "n": 27,
+          "missing": 0,
+          "flagged": 0,
+          "unflagged": 27,
+          "codes": {}
+        },
+        "elapsedMs": {
+          "n": 27,
+          "total": 52905.89,
+          "mean": 1959.48,
+          "median": 2042,
+          "p50": 2042,
+          "p95": 2519.97
+        },
+        "hudMs": {
+          "n": 27,
+          "total": 53016.07,
+          "mean": 1963.56,
+          "median": 2046.03,
+          "p50": 2046.03,
+          "p95": 2525.72
+        },
+        "modelMs": {
+          "n": 27,
+          "total": 52485.79,
+          "mean": 1943.92,
+          "median": 2029.78,
+          "p50": 2029.78,
+          "p95": 2503.89
+        },
+        "calls": {
+          "n": 27,
+          "total": 65,
+          "mean": 2.41,
+          "median": 2,
+          "p50": 2,
+          "p95": 3
+        },
+        "tokens": {
+          "n": 27,
+          "total": 478243,
+          "mean": 17712.7,
+          "median": 19411,
+          "p50": 19411,
+          "p95": 20069
+        },
+        "input": {
+          "n": 27,
+          "total": 469142,
+          "mean": 17375.63,
+          "median": 19041,
+          "p50": 19041,
+          "p95": 19717
+        },
+        "output": {
+          "n": 27,
+          "total": 9101,
+          "mean": 337.07,
+          "median": 331,
+          "p50": 331,
+          "p95": 383
+        },
+        "hit": {
+          "n": 27,
+          "total": 134272,
+          "mean": 4973.04,
+          "median": 5120,
+          "p50": 5120,
+          "p95": 5504
+        },
+        "miss": {
+          "n": 27,
+          "total": 334870,
+          "mean": 12402.59,
+          "median": 13874,
+          "p50": 13874,
+          "p95": 15237
+        },
+        "quality": {
+          "legal": {
+            "n": 27,
+            "yes": 27,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 27,
+            "yes": 1,
+            "rate": 0.037
+          },
+          "contextCue": {
+            "n": 27,
+            "yes": 24,
+            "rate": 0.8889
+          },
+          "mechanismCue": {
+            "n": 27,
+            "yes": 10,
+            "rate": 0.3704
+          },
+          "focusNamed": {
+            "n": 27,
+            "yes": 5,
+            "rate": 0.1852
+          }
+        },
+        "displayQuality": {
+          "legal": {
+            "n": 27,
+            "yes": 27,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 27,
+            "yes": 1,
+            "rate": 0.037
+          },
+          "contextCue": {
+            "n": 27,
+            "yes": 24,
+            "rate": 0.8889
+          },
+          "mechanismCue": {
+            "n": 27,
+            "yes": 10,
+            "rate": 0.3704
+          },
+          "focusNamed": {
+            "n": 27,
+            "yes": 5,
+            "rate": 0.1852
+          }
+        }
+      },
+      "after": {
+        "commonCheck": {
+          "n": 27,
+          "missing": 0,
+          "flagged": 0,
+          "unflagged": 27,
+          "codes": {}
+        },
+        "elapsedMs": {
+          "n": 27,
+          "total": 49420.93,
+          "mean": 1830.4,
+          "median": 1707.74,
+          "p50": 1707.74,
+          "p95": 2468.64
+        },
+        "hudMs": {
+          "n": 27,
+          "total": 49515.3,
+          "mean": 1833.9,
+          "median": 1710.09,
+          "p50": 1710.09,
+          "p95": 2469.92
+        },
+        "modelMs": {
+          "n": 27,
+          "total": 49077.78,
+          "mean": 1817.7,
+          "median": 1694.96,
+          "p50": 1694.96,
+          "p95": 2448.8
+        },
+        "calls": {
+          "n": 27,
+          "total": 62,
+          "mean": 2.3,
+          "median": 2,
+          "p50": 2,
+          "p95": 3
+        },
+        "tokens": {
+          "n": 27,
+          "total": 459825,
+          "mean": 17030.56,
+          "median": 19215,
+          "p50": 19215,
+          "p95": 20388
+        },
+        "input": {
+          "n": 27,
+          "total": 451319,
+          "mean": 16715.52,
+          "median": 18881,
+          "p50": 18881,
+          "p95": 20015
+        },
+        "output": {
+          "n": 27,
+          "total": 8506,
+          "mean": 315.04,
+          "median": 326,
+          "p50": 326,
+          "p95": 383
+        },
+        "hit": {
+          "n": 27,
+          "total": 153984,
+          "mean": 5703.11,
+          "median": 5248,
+          "p50": 5248,
+          "p95": 10624
+        },
+        "miss": {
+          "n": 27,
+          "total": 297335,
+          "mean": 11012.41,
+          "median": 13244,
+          "p50": 13244,
+          "p95": 14712
+        },
+        "quality": {
+          "legal": {
+            "n": 27,
+            "yes": 27,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 27,
+            "yes": 6,
+            "rate": 0.2222
+          },
+          "contextCue": {
+            "n": 27,
+            "yes": 22,
+            "rate": 0.8148
+          },
+          "mechanismCue": {
+            "n": 27,
+            "yes": 5,
+            "rate": 0.1852
+          },
+          "focusNamed": {
+            "n": 27,
+            "yes": 9,
+            "rate": 0.3333
+          }
+        },
+        "displayQuality": {
+          "legal": {
+            "n": 27,
+            "yes": 27,
+            "rate": 1
+          },
+          "actionable": {
+            "n": 27,
+            "yes": 8,
+            "rate": 0.2963
+          },
+          "contextCue": {
+            "n": 27,
+            "yes": 19,
+            "rate": 0.7037
+          },
+          "mechanismCue": {
+            "n": 27,
+            "yes": 5,
+            "rate": 0.1852
+          },
+          "focusNamed": {
+            "n": 27,
+            "yes": 9,
+            "rate": 0.3333
+          }
+        }
+      },
+      "afterMinusBefore": {
+        "commonCheck": {
+          "n": 27,
+          "missing": 0,
+          "cleared": 0,
+          "newFlags": 0
+        },
+        "elapsedMs": {
+          "n": 27,
+          "total": -3484.96,
+          "mean": -129.07,
+          "median": -137.91,
+          "p50": -137.91,
+          "p95": 703.57
+        },
+        "hudMs": {
+          "n": 27,
+          "total": -3500.77,
+          "mean": -129.66,
+          "median": -137.65,
+          "p50": -137.65,
+          "p95": 701.99
+        },
+        "modelMs": {
+          "n": 27,
+          "total": -3408.01,
+          "mean": -126.22,
+          "median": -138.51,
+          "p50": -138.51,
+          "p95": 704.62
+        },
+        "calls": {
+          "n": 27,
+          "total": -3,
+          "mean": -0.11,
+          "median": 0,
+          "p50": 0,
+          "p95": 1
+        },
+        "tokens": {
+          "n": 27,
+          "total": -18418,
+          "mean": -682.15,
+          "median": 67,
+          "p50": 67,
+          "p95": 755
+        },
+        "input": {
+          "n": 27,
+          "total": -17823,
+          "mean": -660.11,
+          "median": 59,
+          "p50": 59,
+          "p95": 694
+        },
+        "output": {
+          "n": 27,
+          "total": -595,
+          "mean": -22.04,
+          "median": 0,
+          "p50": 0,
+          "p95": 56
+        },
+        "hit": {
+          "n": 27,
+          "total": 19712,
+          "mean": 730.07,
+          "median": 256,
+          "p50": 256,
+          "p95": 5888
+        },
+        "miss": {
+          "n": 27,
+          "total": -37535,
+          "mean": -1390.19,
+          "median": -178,
+          "p50": -178,
+          "p95": 310
+        },
+        "quality": {
+          "legal": {
+            "n": 27,
+            "gained": 0,
+            "lost": 0,
+            "rateDelta": 0
+          },
+          "actionable": {
+            "n": 27,
+            "gained": 6,
+            "lost": 1,
+            "rateDelta": 0.1852
+          },
+          "contextCue": {
+            "n": 27,
+            "gained": 3,
+            "lost": 5,
+            "rateDelta": -0.0741
+          },
+          "mechanismCue": {
+            "n": 27,
+            "gained": 1,
+            "lost": 6,
+            "rateDelta": -0.1852
+          },
+          "focusNamed": {
+            "n": 27,
+            "gained": 6,
+            "lost": 2,
+            "rateDelta": 0.1481
+          }
+        },
+        "displayQuality": {
+          "legal": {
+            "n": 27,
+            "gained": 0,
+            "lost": 0,
+            "rateDelta": 0
+          },
+          "actionable": {
+            "n": 27,
+            "gained": 8,
+            "lost": 1,
+            "rateDelta": 0.2593
+          },
+          "contextCue": {
+            "n": 27,
+            "gained": 3,
+            "lost": 8,
+            "rateDelta": -0.1852
+          },
+          "mechanismCue": {
+            "n": 27,
+            "gained": 1,
+            "lost": 6,
+            "rateDelta": -0.1852
+          },
+          "focusNamed": {
+            "n": 27,
+            "gained": 6,
+            "lost": 2,
+            "rateDelta": 0.1481
+          }
+        }
+      }
+    },
+    "notes": [
+      "账单包含失败和未配对的实际请求。仅统计明确结算的正整数 Token，未结算或缺失的支出未知。缓存细分可单独缺失。",
+      "纠错的 known 为事先标注错误的样本，other 为其他拦截样本。只计新增请求，不计重放历史前缀。",
+      "严格配对要求相同索引各有一次前后尝试、均发布且有屏幕回执。每项差值用两侧都有观测的同一批样本逐对相减。",
+      "sameFirst 比首选，sameRank 比全部候选及顺序，均不比较权重。sameSkill 只比较双方都有下一阶时的技能槽。三项均要求双方合法。",
+      "changes 根据调用方与历史决策的比较统计。commonCheck 以同一套理由和反制规则复查两版，未检出冲突仍需人工核对。",
+      "modelMs 为任务内请求时间之和。median 取中间值或中间两值的均值，p50 和 p95 用最近秩。比率为 0 到 1 的比例。",
+      "quality 统计发布的模型建议，displayQuality 统计有屏幕回执的展示文本。合法性与关键词线索独立计数，无法判定的项不计入分母。线索不能证明机制正确、实战效果或胜率。"
+    ]
+  }
+}

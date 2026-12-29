@@ -1,0 +1,59 @@
+﻿#requires -Version 5.1
+param([switch]$StartClient)
+$ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$base=Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\WOW6432Node\Overwolf','HKLM:\SOFTWARE\Overwolf','HKCU:\SOFTWARE\Overwolf' -ErrorAction SilentlyContinue |
+    Where-Object InstallFolder | Select-Object -First 1 -ExpandProperty InstallFolder
+$running=Get-Process -Name Overwolf -ErrorAction SilentlyContinue | Select-Object -First 1
+if(!$running -and $StartClient -and $base){
+    $exe=Join-Path $base 'OverwolfLauncher.exe'
+    if(Test-Path -LiteralPath $exe){
+        $sig=Get-AuthenticodeSignature -LiteralPath $exe
+        if($sig.Status -eq 'Valid' -and $sig.SignerCertificate.Subject -match 'CN=Overwolf Ltd'){
+            Start-Process -FilePath $exe -WindowStyle Hidden
+            for($i=0; $i -lt 12 -and !$running; $i++){
+                Start-Sleep -Seconds 1
+                $running=Get-Process -Name Overwolf -ErrorAction SilentlyContinue | Select-Object -First 1
+            }
+        }else{Write-Output '未能验证 Overwolf 启动器签名，请检查安装。'}
+    }
+}
+if($running){Write-Output 'Overwolf 客户端运行中。'}else{Write-Output '未检测到运行中的 Overwolf，请从开始菜单打开客户端。'}
+$versions=foreach($f in (Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Overwolf\Extensions\*\*\manifest.json') -File -ErrorAction SilentlyContinue)){
+    try{
+        $manifest=Get-Content -LiteralPath $f.FullName -Encoding UTF8 -Raw | ConvertFrom-Json
+        if($manifest.meta.name -eq 'Overwolf General GameEvents Provider' -and $manifest.data.supported_games -contains 24482){
+            [version]$manifest.meta.version
+        }
+    }catch{continue}
+}
+if($versions){
+    Write-Output ('本机包含 Deadlock 的 GEP 组件版本：'+(($versions|Sort-Object -Descending -Unique) -join ', '))
+}else{Write-Output '尚未发现支持 Deadlock 的 GEP 组件。'}
+# Inspect only the client's own detection and listener diagnostics, never raw event payloads.
+$trace=Get-ChildItem -LiteralPath (Join-Path $env:LOCALAPPDATA 'Overwolf\Log') -Filter 'Trace*.log' -File -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if($trace){
+    $found=$null
+    $off=$null
+    $on=$null
+    $listener=$null
+    $optimizer=$null
+    foreach($line in (Get-Content -LiteralPath $trace.FullName -Tail 12000 -Encoding UTF8 -ErrorAction SilentlyContinue)){
+        if($line -notmatch '^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)'){continue}
+        $time=$Matches[1]
+        if($line -match 'Potential game found: 24482\d?\b.+Decision: Supported'){$found=$time}
+        if($line -match 'Not injecting into: 24482\d?\b.+Overlay is disabled'){$off=$time}
+        if($line -match 'enabling overlay for 24482\b'){$on=$time}
+        if($line -match "Game event listener added '(onNewEvents|onInfoUpdates2)' \[Deadlock Planner,"){$listener=$time}
+        if($line -match "Game event listener added '(onNewEvents|onInfoUpdates2)' \[Deadlock Optimizer,"){$optimizer=$time}
+    }
+    Write-Output '最近一份 Overwolf 客户端日志（历史记录）'
+    if($found){Write-Output "$found  已识别 Deadlock，游戏类别 24482。"}
+    if($off){Write-Output "$off  游戏启动时覆盖功能关闭。"}
+    if($on){Write-Output "$on  客户端记录了启用覆盖功能。"}
+    if($optimizer){Write-Output "$optimizer  Deadlock Optimizer 注册了自己的监听，与本面板独立。"}
+    if($listener){Write-Output "$listener  Deadlock Planner 注册了监听。"}
+    else{Write-Output '本段日志未发现 Deadlock Planner 的监听记录。'}
+}
+Write-Output '首次使用需在获批账号的 Packages 中选择 Load unpacked extension，加载 m0\overwolf 并启动面板。'

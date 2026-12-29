@@ -1,0 +1,225 @@
+{
+  "runs": 236,
+  "published": 220,
+  "excludedIncomplete": 0,
+  "complete": {
+    "n": 220,
+    "meanCalls": 3.18,
+    "meanPublishMs": 2852.55,
+    "p95PublishMs": 3808,
+    "meanTokens": 21241.76
+  },
+  "pureSubmit": {
+    "calls": 220,
+    "ms": {
+      "total": 155360,
+      "mean": 706.18,
+      "p50": 671,
+      "p95": 987
+    },
+    "tokens": {
+      "total": 116426,
+      "mean": 529.21,
+      "p50": 530,
+      "p95": 540
+    },
+    "modelMsPct": 26.74,
+    "publishMsPct": 24.76,
+    "tokensPct": 2.49
+  },
+  "perRunSubmitPct": {
+    "publishMs": {
+      "n": 220,
+      "mean": 25.11,
+      "p50": 24.29,
+      "p95": 34.91
+    },
+    "tokens": {
+      "n": 220,
+      "mean": 2.64,
+      "p50": 2.45,
+      "p95": 4.32
+    }
+  },
+  "lookupRounds": {
+    "calls": 214,
+    "ms": {
+      "total": 204374,
+      "mean": 955.02,
+      "p50": 925,
+      "p95": 1331
+    },
+    "tokens": {
+      "total": 2052307,
+      "mean": 9590.22,
+      "p50": 9955,
+      "p95": 10360
+    },
+    "modelMsPct": 35.18,
+    "publishMsPct": 32.57,
+    "tokensPct": 43.92
+  },
+  "correctionTriggered": {
+    "calls": 46,
+    "ms": {
+      "total": 40655,
+      "mean": 883.8,
+      "p50": 821,
+      "p95": 1320
+    },
+    "tokens": {
+      "total": 478177,
+      "mean": 10395.15,
+      "p50": 10843,
+      "p95": 11547
+    },
+    "modelMsPct": 7,
+    "publishMsPct": 6.48,
+    "tokensPct": 10.23
+  },
+  "immediatelyAfterCorrection": {
+    "calls": 46,
+    "ms": {
+      "total": 30930,
+      "mean": 672.39,
+      "p50": 662,
+      "p95": 949
+    },
+    "tokens": {
+      "total": 182839,
+      "mean": 3974.76,
+      "p50": 669,
+      "p95": 11754
+    },
+    "modelMsPct": 5.32,
+    "publishMsPct": 4.93,
+    "tokensPct": 3.91
+  },
+  "immediatelyAfterReasonRewrite": {
+    "calls": 30,
+    "ms": {
+      "total": 18027,
+      "mean": 600.9,
+      "p50": 603,
+      "p95": 830
+    },
+    "tokens": {
+      "total": 19940,
+      "mean": 664.67,
+      "p50": 666,
+      "p95": 742
+    },
+    "modelMsPct": 3.1,
+    "publishMsPct": 2.87,
+    "tokensPct": 0.43
+  },
+  "immediatelyAfterOtherCorrection": {
+    "calls": 16,
+    "ms": {
+      "total": 12903,
+      "mean": 806.44,
+      "p50": 770,
+      "p95": 962
+    },
+    "tokens": {
+      "total": 162899,
+      "mean": 10181.19,
+      "p50": 11176,
+      "p95": 11805
+    },
+    "modelMsPct": 2.22,
+    "publishMsPct": 2.06,
+    "tokensPct": 3.49
+  },
+  "failedTools": {
+    "ALTERNATIVE_REASON": 3,
+    "FALSE_INVESTMENT": 3,
+    "INVALID_EVIDENCE": 1,
+    "NAME_COUNTER": 2,
+    "NEED_DAMAGE_OPTION": 2,
+    "NEED_IMBUE_TARGET": 9,
+    "ONE_SENTENCE": 18,
+    "WRONG_EFFECT": 4,
+    "WRONG_SKILL_REASON": 1,
+    "WRONG_UPGRADE": 2
+  },
+  "byLookupAndCorrection": [
+    {
+      "hasLookup": false,
+      "corrected": false,
+      "n": 5,
+      "meanCalls": 2,
+      "meanPublishMs": 1798.4,
+      "p95PublishMs": 2130,
+      "meanTokens": 8402.2
+    },
+    {
+      "hasLookup": false,
+      "corrected": true,
+      "n": 1,
+      "meanCalls": 3,
+      "meanPublishMs": 2459,
+      "p95PublishMs": 2459,
+      "meanTokens": 11281
+    },
+    {
+      "hasLookup": true,
+      "corrected": false,
+      "n": 173,
+      "meanCalls": 3,
+      "meanPublishMs": 2726.13,
+      "p95PublishMs": 3317,
+      "meanTokens": 20722.55
+    },
+    {
+      "hasLookup": true,
+      "corrected": true,
+      "n": 41,
+      "meanCalls": 4.1,
+      "meanPublishMs": 3524.15,
+      "p95PublishMs": 4372,
+      "meanTokens": 25241.29
+    }
+  ],
+  "byFailedTools": [
+    {
+      "failures": "0",
+      "n": 178,
+      "meanCalls": 2.97,
+      "meanPublishMs": 2700.07,
+      "p95PublishMs": 3317,
+      "meanTokens": 20376.48
+    },
+    {
+      "failures": "1",
+      "n": 39,
+      "meanCalls": 3.97,
+      "meanPublishMs": 3413.69,
+      "p95PublishMs": 4069,
+      "meanTokens": 23686.64
+    },
+    {
+      "failures": "2+",
+      "n": 3,
+      "meanCalls": 5.33,
+      "meanPublishMs": 4605,
+      "p95PublishMs": 4741,
+      "meanTokens": 40798.33
+    }
+  ],
+  "withReasonRewrite": {
+    "n": 30,
+    "meanCalls": 4.07,
+    "meanPublishMs": 3426.77,
+    "p95PublishMs": 4069,
+    "meanTokens": 21961.43
+  },
+  "withFormatRetry": {
+    "n": 1,
+    "meanCalls": 6,
+    "meanPublishMs": 4741,
+    "p95PublishMs": 4741,
+    "meanTokens": 35358
+  },
+  "interpretation": "只含提示词及工具协议均为第 6 版的 DeepSeek 自动推荐。发布后按完整计费与计时筛选。提交占比仅用有独立提交轮的样本，其余占比用全部完整发布。查询、触发纠错及纠错后首轮可能重叠。耗时与用量为历史观察，不能推断优化收益。"
+}
