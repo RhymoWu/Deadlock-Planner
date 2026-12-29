@@ -140,3 +140,29 @@ export function coachDisplay(lib,ctx,d,last,accept){
   }
   return keep()
 }
+
+// A last presentation check against the bound catalog. Never feed a rewritten
+// sentence into a later model turn, a signed plan, or a cost reservation.
+export function hudReason(lib,decision,me){
+  const text=decision.hudTip??decision.reason;
+  if(decision.hudTip||decision.kind!=='build'||!text)return text;
+  const first=lib.items[decision.routes[0]?.steps[0]];
+  if(!first)return text;
+  const skills=lib.heroes[me?.hero]?.skills??[];
+  const learned=skills.find((s,i)=>Number.isInteger(me?.levels?.[i])&&me.levels[i]>=0&&
+    s?.name&&text.includes(s.name+'解锁后'));
+  const guard=['武器防护','元灵防护'].includes(first.name)&&useHints(first).length>0;
+  if(guard){
+    const kind=first.name.slice(0,2);
+    const action=text.replaceAll(first.name,'');
+    const grounded=kind==='元灵'?/元灵(?:伤害|爆发)|法伤/:/武器(?:伤害|爆发)|枪伤|子弹伤害/;
+    const cast=/(?:先|再|手动|主动|就|提前|直接|马上|立刻)?开(?:启|出)?(?:护盾|屏障|盾|元灵防护|武器防护)/;
+    if(!grounded.test(action)||cast.test(text)||learned||/经济领先|经济最高|人头最多/.test(action)&&!/出武器装|枪伤|平射/.test(action))
+      return '用法 · '+first.name+'，短时间内受到英雄高额'+kind+'伤害才会自动出盾。'
+  }
+  if(learned&&text.includes(learned.name+'解锁后用')){
+    const clean=text.replaceAll(learned.name+'解锁后',learned.name);
+    if(clean.length<=31)return '用法 · '+clean
+  }
+  return text
+}

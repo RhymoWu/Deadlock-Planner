@@ -45,7 +45,7 @@ export class Audit {
 export function gateway({audit,budgetId,settings,key,ctx,signal,request=fetch,emit}){
   const cap=limits(ctx.task,ctx.coach),provider=providers[settings.provider];
   let spent=0,requests=0;
-  return async({messages,tools,round,localSubmit=false})=>{
+  return async({messages,tools,round,localSubmit=false,policy})=>{
     if(!settings.agentConsent||!key||!provider)fail('DISABLED');
     if(signal.aborted)fail('CANCELLED');
     const timeout=Math.min(8000,ctx.expiresAt-Date.now());
@@ -55,7 +55,9 @@ export function gateway({audit,budgetId,settings,key,ctx,signal,request=fetch,em
     const local=localSubmit===true&&ctx.source==='auto';
     const required=ctx.coach&&!local&&tools.some(t=>t.function.name==='validate_plan')?2:1;
     if(ctx.coach&&book.calls+required+1>settings.calls)tools=tools.filter(t=>!['search_item_knowledge','get_item_statistics'].includes(t.function.name));
-    const body=JSON.stringify({model:provider.model,max_tokens:cap.output,...(ctx.coach?{temperature:0}:{}),...(settings.provider==='deepseek'?{thinking:{type:'disabled'}}:{}),tools,messages});
+    const expected={model:provider.model,max_tokens:cap.output,...(ctx.coach?{temperature:0}:{}),...(settings.provider==='deepseek'?{thinking:{type:'disabled'}}:{})};
+    if(policy&&JSON.stringify(policy)!==JSON.stringify(expected))fail('INVALID_PROVIDER');
+    const body=JSON.stringify({...(policy??expected),tools,messages});
     const reserve=Buffer.byteLength(body)+cap.output+128;
     if(++requests>cap.rounds||spent+reserve>cap.tokens||book.calls+required>settings.calls||book.tokens+reserve>settings.tokens)fail('BUDGET_EXHAUSTED');
     const started=performance.now();
@@ -90,7 +92,7 @@ export function gateway({audit,budgetId,settings,key,ctx,signal,request=fetch,em
       if(spent>cap.tokens||audit.book(budgetId).tokens>settings.tokens)fail('BUDGET_EXHAUSTED');
       const msg=data.choices?.[0]?.message;
       if(!msg)fail('INVALID_RESPONSE');
-      return {content:msg.content,tool_calls:msg.tool_calls}
+      return {content:msg.content,tool_calls:msg.tool_calls,...(policy?{billedTokens:used}:{})}
     }catch(e){
       const code=signal.aborted?'CANCELLED':e.name==='TimeoutError'?'TIMEOUT':/^(HTTP_\d+|STORAGE|BUDGET_EXHAUSTED|INVALID_RESPONSE)$/.test(e.message)?e.message:'NETWORK';
       if(!settled)emit('model.failed',{round,code,pending:true});

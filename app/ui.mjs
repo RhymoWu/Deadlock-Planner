@@ -330,8 +330,8 @@ function settings(){
  ${check('agentConsent','同意以上数据外发与费用，启用 AI 建议')}
  ${check('auto','自动推荐出装、加点和乱斗选牌',!ready&&!s.auto)}
  <small>${ready?'装备或技能变化时重算，建议满 90 秒后刷新。':'配置密钥并授权后，可开启自动建议。'}</small>
- ${setting('autoEngine','局内自动推荐',[['graph','LangGraph · 实时'],['legacy','原有流程']])}
- ${setting('engine','手动出装',[['graph','LangGraph · 可续答'],['legacy','原有流程']])}
+ ${setting('autoEngine','局内自动推荐',[['graph','LangGraph · 实时'],['v2','2.0 · JavaScript'],['legacy','原有流程']])}
+ ${setting('engine','手动出装',[['graph','LangGraph · 可续答'],['v2','2.0 · JavaScript'],['legacy','原有流程']])}
  <small>自动推荐无需回答。网络异常时最多重试一次，计入用量。切换会结束当前任务。</small></section>
  <section class="limits">${heading('meter','用量与上限',btn('执行记录 ↗','tab',4,'plain'))}
  <div id="usage">${budgets()}</div>

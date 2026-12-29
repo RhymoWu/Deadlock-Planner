@@ -1,4 +1,16 @@
-# Deadlock Planner 2.0 的本地 MCP 复盘服务
+# 3.0 本地 MCP 回放服务
+
+安装源码依赖后，在仓库根目录执行下面的命令之一。客户端应直接启动 Python 解释器，工作目录为 backend，通信方式为 stdio。
+
+```powershell
+Set-Location backend
+.venv/Scripts/python.exe -m planner.mcp_server
+.venv/Scripts/python.exe -m planner.mcp_server --replay "D:\replays\deadlock-replay.json"
+```
+
+默认载入内置 580 帧样例。自选文件必须是由桌面端导出的单场 JSON，使用绝对路径。仅保留最近 16 个成功读取的快照。进程退出时清除全部句柄。外部客户端可能把结果转交模型，使用前请核对授权。
+
+## 2.0 JavaScript 兼容服务
 
 服务通过 stdio 启动，每个进程只读一场回放，使用 2.0 自带的装备资料和统计快照。默认打开内置青藤样例，桌面端和游戏都可关闭。服务不调用模型，不读取个人配置或采集目录，也不能操作游戏或发布 HUD。
 

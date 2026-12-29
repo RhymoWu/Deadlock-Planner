@@ -9,7 +9,7 @@ import {paths,simulate} from '../rules/paths.mjs';
 import {citedEvidenceDigest,validatePlan} from './policy.mjs';
 import {valid} from './contracts.mjs';
 const fail=code=>{throw Error(code)};
-export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetriever(pack.lib,pack.index)){
+export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetriever(pack.lib,pack.index),native=null){
   const {lib}=pack,{me}=ctx;
   const evidence=live?.evidence??new Map(saved.evidence),plans=new Map(saved.plans),routes=new Map(saved.routes);
   let {selfRef,patches=[],lookupId=0,pathSerial=0}=saved;
@@ -42,6 +42,7 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
     if(a.buildRef&&a.buildRef!==selfRef)fail('INVALID_BUILD_REF');
     switch(name){
       case 'get_match_state':{
+        if(native)return native(name,a);
         const has=x=>!a.include?.length||a.include.includes(x);
         return {stateRef:'r'+ctx.stateRevision,mode:ctx.mode,phase:ctx.phase,gameSec:ctx.gameSec,tick:ctx.tick,
           receivedAgeMs:ctx.receivedAt?Date.now()-ctx.receivedAt:null,draft:ctx.draft,
@@ -49,6 +50,7 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
           missing:['cash',...ctx.ap==null?['skillPoints']:[]]}
       }
       case 'get_player_build':{
+        if(native){const b=await native(name,a);if(b.buildRef)selfRef=b.buildRef;return b}
         const p=a.slot==='self'?me:ctx.players.find(p=>String(p.slot)===a.slot);
         if(!p)fail('UNKNOWN_SLOT');
         if(p.slot===me.slot)selfRef??='b'+ctx.stateRevision;
@@ -58,6 +60,10 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
           categoryTotals:known?investment(lib,p.items):null,activeSlots:known?p.items.filter(id=>lib.items[id].active).length:null,cashVerified:false}
       }
       case 'analyze_threats':{
+        if(native){
+          const data=await native(name,a);
+          return {...data,hits:[fact('state:threat','已确认交火 '+data.cases.filter(c=>c.confirmed).map(c=>c.title).join('、')+'。击杀数不能证实伤害来源。')]}
+        }
         const enemies=ctx.players.filter(p=>p.team&&me.team&&p.team!==me.team&&(!a.enemySlots.length||a.enemySlots.includes(p.slot)));
         if(a.enemySlots.some(k=>!enemies.some(e=>e.slot===k)))fail('UNKNOWN_SLOT');
         return {enemies:enemies.map(({slot,hero,kills,items,damage})=>({slot,hero,kills,items,damage})),
@@ -80,7 +86,7 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
         if(a.view){
           if(ctx.mode==='draft'||a.phase!=null||a.round!=null)fail('INVALID_ARGS');
           const enemy=a.view==='against',data=pack.market;
-          const rows=itemRows(data,lib,a.heroId,enemy).filter(r=>a.itemIds?a.itemIds.includes(r.id):r.n>=200);
+          const rows=native?await native('market',a):itemRows(data,lib,a.heroId,enemy).filter(r=>a.itemIds?a.itemIds.includes(r.id):r.n>=200);
           if(!rows.length)fail('NO_STATISTICS');
           rows.sort((a,b)=>enemy?(b.delta??-101)-(a.delta??-101):b.n-a.n);
           return {window:[data.start,data.end],warning:'标准模式历史购买者胜率。胜率差为相对同件装备的百分点差，不能证明因果。',
@@ -100,14 +106,16 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
               {source:'analytics',clientVersion:lib.version,samples,pick,rate,denominator,lowSample:samples<100})
           })}
       }
-      case 'simulate_purchase':return path(simulate(lib,ctx,a.itemIds,a.imbueTarget));
+      case 'simulate_purchase':return path(native?await native('simulate',a):simulate(lib,ctx,a.itemIds,a.imbueTarget));
       case 'search_build_paths':{
-        const result=paths(lib,ctx,a);return {...result,rows:result.rows.map(path)}
+        const result=native?await native('paths',a):paths(lib,ctx,a);return {...result,rows:result.rows.map(path)}
       }
       case 'compare_builds':return {rows:a.pathRefs.map(k=>routes.get(k)??fail('INVALID_PATH_REF')),unknown:['DPS','实际支付','胜率收益']};
-      case 'retrieve_player_memory':return ctx.memory?Object.fromEntries(a.keys.map(k=>[k,k==='votes'?ctx.memory.votes.slice(-a.limit):ctx.memory[k]])):{disabled:true};
+      case 'retrieve_player_memory':return native?native('memory',a):ctx.memory?Object.fromEntries(a.keys.map(k=>[k,k==='votes'?ctx.memory.votes.slice(-a.limit):ctx.memory[k]])):{disabled:true};
       case 'validate_plan':{
-        const draft=live?liveDecision(lib,ctx,live,a):a.draftDecision,violation=validatePlan(lib,ctx,draft,evidence);
+        const checked=native?await native('validate',{args:a,evidence:Object.fromEntries(evidence),count:live?.input.count,slots:live?.input.skillSlots}):null;
+        const draft=checked?.draft??(live?liveDecision(lib,ctx,live,a):a.draftDecision);
+        const violation=checked?.issue??validatePlan(lib,ctx,draft,evidence);
         if(violation)return {valid:false,violations:[violation]};
         const validationRef=randomUUID(),hash=digest([ctx.runId,ctx.inputDigest,ctx.stateRevision,ctx.knowledgeId,draft]);
         plans.set(validationRef,{hash,round,draft:structuredClone(draft)});
@@ -135,7 +143,7 @@ export function toolbox(pack,ctx,updates,emit,live,saved={},retrieve=createRetri
       if(!spec)fail('NOT_ALLOWED');
       args=JSON.parse(call.function.arguments);
       if(spec.name==='validate_plan'&&ctx.task==='recommend'&&!spec.locked){
-        const converted=expandComparisons(args);
+        const converted=native&&(args?.draftDecision??args)?.comparisons!==undefined?await native("normalize",{data:args}):expandComparisons(args);
         if(converted!==args){
           comparisons=(args.draftDecision??args).comparisons;
           args=converted

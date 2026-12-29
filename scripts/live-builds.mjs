@@ -14,23 +14,24 @@ export const hashes = {
 const base = fileURLToPath(new URL('../', import.meta.url));
 
 
-async function load(label, work, original = false) {
+async function load(label, work, original = false, migration = false) {
   const engine = label === 'legacy' ? 'legacy' : 'graph';
   // Historical comparisons use the exact archived ZIP and its original folder name.
-  const legacyName = label !== 'optimized' || original;
+  const legacyName = !migration && (label !== 'optimized' || original);
+  const version = migration && label==='optimized' ? '3.0-alpha.0' : '2.0-alpha.0';
   const brand = legacyName ? 'Banner' : 'Planner';
-  const resources = 'Deadlock '+brand+' 2.0-alpha.0/resources/app';
-  const archive = 'Deadlock-'+brand+'-2.0-alpha.0-win-x64.zip';
+  const resources = 'Deadlock '+brand+' '+version+'/resources/app';
+  const archive = 'Deadlock-'+brand+'-'+version+'-win-x64.zip';
   const backup = join(base, 'release', 'before-coach-optimizations', archive);
-  const path = label === 'beforeQuality' ? join(base,'release','before-advice-quality',archive) :
+  const path = migration ? join(base,label==='optimized'?'.':'../v2','release',archive) : label === 'beforeQuality' ? join(base,'release','before-advice-quality',archive) :
     label === 'graph' && existsSync(backup) ? backup :
     join(base, 'release', label === 'legacy' ? 'before-auto-graph' : '', archive);
   const sha256 = createHash('sha256').update(readFileSync(path)).digest('hex');
-  if (label === 'optimized') {
+  if (migration || label === 'optimized') {
     // Only a distinct release with a matching build manifest may join the pair.
     const manifest = readFileSync(path + '.sha256', 'utf8').trim().split(/\s+/);
     if (manifest.length !== 2 || manifest[0] !== sha256 || manifest[1] !== archive ||
-        Object.values(hashes).includes(sha256)) throw Error('BUILD_HASH_MISMATCH');
+        (migration && label==='beforeQuality' && sha256!=='80f6e64fea71ba8c452f28d45adf53b86d2ec8d370729eb2c3931570d1a757eb') || Object.values(hashes).includes(sha256)) throw Error('BUILD_HASH_MISMATCH');
   } else if (sha256 !== hashes[label]) throw Error('BUILD_HASH_MISMATCH');
   const target = join(work, label);
   mkdirSync(target);
@@ -52,15 +53,15 @@ async function load(label, work, original = false) {
   return { label, engine, sha256, dir, pack, Session, defaults, context, commitValidated, execute, Controller, Audit, providers, panel };
 }
 
-export async function loadBuilds({ optimized = false, quality = false } = {}) {
+export async function loadBuilds({ optimized = false, quality = false, migration = false } = {}) {
   mkdirSync(join(base, '.work'), { recursive: true });
   const work = mkdtempSync(join(base, '.work', 'paired-'));
   process.once('exit', () => {
     try { rmSync(work, { recursive: true, force: true, maxRetries: 2 }); } catch { /* locked worker files */ }
   });
   const [before, after] = quality ? ['beforeQuality','optimized'] : optimized ? ['graph','optimized'] : ['legacy','graph'];
-  const a = await load(before, work);
-  const b = await load(after, work, quality);
+  const a = await load(before, work, false, migration);
+  const b = await load(after, work, quality, migration);
   if (a.pack.lib.knowledgeId !== b.pack.lib.knowledgeId ||
       JSON.stringify(a.pack.market) !== JSON.stringify(b.pack.market)) throw Error('CATALOG_MISMATCH');
   return { [before]: a, [after]: b };

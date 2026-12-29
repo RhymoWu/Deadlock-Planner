@@ -5,7 +5,7 @@ import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import {exportMatch,write} from './timeline.mjs';
 import {catalogFiles,readCatalog,validVersion} from './catalog.mjs';
-import {Broadcast} from './broadcast.mjs';
+import {Broadcast,pythonStream} from './broadcast.mjs';
 import {report as broadcastReport} from './broadcast-report.mjs';
 
 const base='https://api.deadlock-api.com/v1/';
@@ -233,7 +233,7 @@ export async function main(args){
     if(!await collector.pull(id,version,true))throw Error('Not finalized. Partial snapshot only.');
     return;
   }
-  const broadcast=collector.broadcast=new Broadcast(out,(type,data)=>collector.note(type,data));
+  const broadcast=collector.broadcast=new Broadcast(out,(type,data)=>collector.note(type,data),pythonStream);
   process.on('exit',()=>broadcast.stop());
   process.on('SIGINT',()=>process.exit(0));
   process.parentPort?.on('message',e=>{if(e.data==='stop')process.exit(0)});

@@ -1,8 +1,16 @@
-# 2.0 出装评测与 LangSmith 导出
+# 3.0 Python 评测与 LangSmith
+
+在仓库根目录执行 `npm run eval:python`，对固定检索集分别运行词法、向量与混合检索，报告 Recall@5、MRR、无匹配拒答与版本错误。开发机已完成真实对照时可以加 `-- --include-comparison`，此时要求完整配对、账单和运行时标记。
+
+默认只生成 `.work/python-preview.json` 和 SHA-256。预览使用固定字段，排除对局 ID、提示词、装备明细、自由文本、工具参数、原始响应与凭据。若确需发送，先审核文件，再单独设置 LANGSMITH_API_KEY 并在相同命令后加 `--upload-sha256 <摘要>`。程序只向 LangSmith 项目 deadlock-planner-evals 创建一条汇总记录。桌面进程不会开启云端追踪。
+
+[对照方法与结果](v3-comparison.md) · [推荐链路验收](migration.md)
+
+## 保留的 JavaScript 出装评测与 LangSmith 导出
 
 本页的配对任务评测手动出装。局内推荐的对照数据请看[自动推荐性能和故障测试](auto-performance.md)。
 
-在 `v2` 目录使用 Node.js 24。运行评测和导出是两个独立操作。离线测试不需要密钥，评测进程不会接入桌面账户、游戏、个人数据库或 HUD。
+在源码根目录使用 Node.js 24。运行评测和导出是两个独立操作。离线测试不需要密钥，评测进程不会接入桌面账户、游戏、个人数据库或 HUD。
 
 ## 1. 复现基线
 

@@ -1,9 +1,9 @@
 {
-  "name": "deadlock-planner-v2",
+  "name": "deadlock-planner-v3",
   "private": true,
-  "version": "2.0.0-alpha.0",
-  "displayVersion": "2.0-alpha.0",
-  "description": "Deadlock Planner 2.0 桌面教练",
+  "version": "3.0.0-alpha.0",
+  "displayVersion": "3.0-alpha.0",
+  "description": "Deadlock Planner 3.0 桌面教练",
   "type": "module",
   "main": "app/main.mjs",
   "scripts": {
@@ -15,6 +15,10 @@
     "test:agent": "node evaluate.mjs --offline",
     "eval": "node evaluate.mjs",
     "export:langsmith": "node export-langsmith.mjs",
+    "test:python": "backend/.venv/Scripts/python.exe -m pytest backend",
+    "test:history": "node scripts/verify-python-history.mjs",
+    "mcp": "cd backend && .venv/Scripts/python.exe -m planner.mcp_server",
+    "eval:python": "cd backend && .venv/Scripts/python.exe -m planner.evaluate",
     "pack": "node scripts/pack.mjs"
   },
   "devDependencies": {

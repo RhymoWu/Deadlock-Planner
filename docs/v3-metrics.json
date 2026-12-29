@@ -1,0 +1,86 @@
+{
+  "inputs": {
+    "suite": "fixed-fixtures"
+  },
+  "name": "planner-offline-evaluation",
+  "outputs": {
+    "comparison": {
+      "after": {
+        "calls": 58,
+        "firstPass": 17,
+        "hudMs": {
+          "mean": 1973.85,
+          "n": 27,
+          "p50": 1978.42,
+          "p95": 2898.87
+        },
+        "published": 27,
+        "ruleViolations": 0,
+        "tasks": 27,
+        "tokens": 439740
+      },
+      "before": {
+        "calls": 65,
+        "firstPass": 16,
+        "hudMs": {
+          "mean": 2196.4,
+          "n": 27,
+          "p50": 2144.3,
+          "p95": 3014.14
+        },
+        "published": 27,
+        "ruleViolations": 0,
+        "tasks": 27,
+        "tokens": 476400
+      },
+      "repair": {
+        "calls": 27,
+        "firstPass": 27,
+        "hudMs": {
+          "mean": 716.15,
+          "n": 27,
+          "p50": 640.02,
+          "p95": 1135.53
+        },
+        "published": 27,
+        "ruleViolations": 0,
+        "tasks": 27,
+        "tokens": 53287
+      }
+    },
+    "retrieval": [
+      {
+        "hit": 30,
+        "mode": "lexical_only",
+        "mrr": 0.9416666666666667,
+        "n": 30,
+        "negative": 3,
+        "recall5": 1.0,
+        "rejected": 3,
+        "versionErrors": 0
+      },
+      {
+        "hit": 28,
+        "mode": "vector",
+        "mrr": 0.9166666666666666,
+        "n": 30,
+        "negative": 3,
+        "recall5": 0.9333333333333333,
+        "rejected": 3,
+        "versionErrors": 0
+      },
+      {
+        "hit": 30,
+        "mode": "hybrid",
+        "mrr": 0.9566666666666667,
+        "n": 30,
+        "negative": 3,
+        "recall5": 1.0,
+        "rejected": 3,
+        "versionErrors": 0
+      }
+    ],
+    "version": "3.0-alpha.0"
+  },
+  "run_type": "chain"
+}

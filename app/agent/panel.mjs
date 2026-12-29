@@ -1,3 +1,4 @@
+import {hudReason} from './coach-guidance.mjs';
 export function panel(lib,decisions,current,me){
   const live=d=>d?.source==='agent'&&d.expiresAt>Date.now()&&d.knowledgeId===lib.knowledgeId?d:null;
   const draft=current.mode==='draft',main=live(draft?decisions.draft:decisions.build),skill=live(decisions.skill);
@@ -7,7 +8,7 @@ export function panel(lib,decisions,current,me){
   const cards=ids.map((id,i)=>({id,name:lib.items[id].name,label:draft?'选中':(main.weights?.[i]??100)+'%',slot:draft?['左','中','右'][d.cardIndex]:null}));
   const full=me?.levels?.length===4&&me.levels.every(n=>n===3);
   const empty=full?'已全部点满':!me?.levels?.some(Number.isInteger)?'等待技能等级':'—';
-  return {runId:d.runId,draft,cards,reason:d.hudTip??d.reason,referenceVersion:d.referenceVersion,gameSec:d.gameSec,
+  return {runId:d.runId,draft,cards,reason:hudReason(lib,d,me),referenceVersion:d.referenceVersion,gameSec:d.gameSec,
     skill:skill?(skill.slot+1)+' · '+(lib.heroes[me?.hero]?.skills[skill.slot]?.name??'')+(skill.action==='upgrade'?' ↑':''):empty}
 }
 

@@ -15,7 +15,8 @@ import {quality} from './live-quality.mjs';
 import {selectQualityCases} from './quality-cases.mjs';
 import {summarizeLive} from './quality-live-metrics.mjs';
 
-const {live,cap}=mode(process.argv.slice(2));
+const migration=process.argv.includes('--migration');
+const {live,cap}=mode(process.argv.slice(2).filter(x=>x!=='--migration'));
 const work=fileURLToPath(new URL('../.work/',import.meta.url));
 fs.mkdirSync(work,{recursive:true});
 const profile=fs.mkdtempSync(join(work,'quality-electron-'));
@@ -32,11 +33,11 @@ const now=()=>performance.now();
 const safe=e=>/^[A-Z][A-Z0-9_]{1,50}$/.test(e?.message)?e.message:'CHECK_FAILED';
 const check=(ok,code)=>{if(!ok)fail(code)};
 const clean=(value,key)=>value?.replaceAll(key,'[已隐藏]').replace(/(?:sk-|Bearer\s+)\S+|\b\d{7,}\b|https?:\/\/\S+/gi,'[已隐藏]');
-const path=join(work,live?'quality-paid':'quality-preflight');
+const path=join(work,migration?(live?'migration-paid':'migration-preflight'):live?'quality-paid':'quality-preflight');
 const journal=path+'.jsonl',output=path+'.json';
 const report={model,mode:live?'deepseek-live':'offline-preflight',limits:live?cap:null,
   timing:'repair starts at first new request, fresh trials at Controller.start, HUD ends at Chromium second animation frame',
-  source:'pre-verified 1.x inputs, old and new recommendation builds. No history responses in fresh pairs.',
+  source:'Pre-verified historical inputs, old and new recommendation builds. No history responses in fresh pairs.',
   rows:[]};
 const meter=new Meter(book=>fs.appendFileSync(journal,JSON.stringify(book)+'\n',{flush:true}),cap);
 let ownsJournal=false,stop,checkAdvice,checkCounter;
@@ -52,7 +53,7 @@ function retainResult(l,ctx,sample,d,panel,row){
   const evaluate=decision=>quality({lib,ctx,decision});
   row.quality=evaluate(d);
   row.displayQuality=evaluate({...d,reason:panel.reason});
-  row.localTip=!!d.hudTip;
+  row.localTip=!!d.hudTip||panel.reason!==d.reason;
   const route=x=>x.routes.map(r=>[r.steps[0],r.imbueTarget]);
   const target=x=>x.skill?[x.skill.slot,x.skill.targetLevel]:null;
   row.changedFirst=route(orig)[0][0]!==route(d)[0][0];
@@ -154,6 +155,10 @@ async function attempt(l,sample,name,scenarios){
   row.hudMs=ack?ack-started:null;
   if(live)report.rows.push(row);
   if(stop)fail(stop);
+  if(migration){
+    row.python=trace.some(e=>e.event==='backend.started'&&e.runtime==='python');
+    check(row.python===(name!=='before')&&(!d||!row.python||graph?.backend==='python'),'RUNTIME_MISMATCH');
+  }
   check(scenario&&engine==='graph'&&!entry?.fallback&&entry?.inputDigest===ctx.inputDigest,'CONTEXT_MISMATCH');
   check(simulated===prefix,'HISTORY_INCOMPLETE');
   if(name==='repair')check(row.repairTarget,'NO_REPAIR');
@@ -178,8 +183,8 @@ async function attempt(l,sample,name,scenarios){
 async function main(){
   if(live&&[journal,output].some(p=>fs.existsSync(p)))fail('PAID_RUN_EXISTS');
   const key=await getCredential(live,profile);
-  const builds=await loadBuilds({quality:true});
-  const samples=await selectQualityCases(builds);
+  const builds=await loadBuilds({quality:true,migration});
+  const samples=await selectQualityCases(builds,migration);
   const load=f=>import(pathToFileURL(join(builds.optimized.dir,'agent',f+'.mjs')).href);
   ({checkAdvice}=await load('tactics'));
   ({checkCounter}=await load('roles'));
@@ -192,7 +197,7 @@ async function main(){
       fs.writeFileSync(journal,JSON.stringify({model,cap,hashes:report.hashes})+'\n',{flag:'wx',flush:true});
       ownsJournal=true
     }
-    for(const [name,sample] of trials(samples,live)){
+    for(const [name,sample] of (migration&&!live?samples.map(s=>['repair',s]):trials(samples,live))){
       if(live&&meter.book.calls>=cap.calls)fail('GLOBAL_BUDGET');
       await attempt(name==='before'?lanes.before:lanes.after,sample,name,scenarios);
       if(live)save()

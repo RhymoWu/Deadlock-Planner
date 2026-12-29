@@ -1,0 +1,17 @@
+[project]
+name = "deadlock-planner"
+version = "3.0.0a0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "langgraph>=1.0,<2", "pydantic>=2.10,<3", "httpx>=0.28,<1",
+  "langsmith>=0.4,<1", "mcp>=1.20,<2", "orjson>=3.10,<4"
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "pyinstaller>=6.13,<7","ruff>=0.12"]
+[tool.pytest.ini_options]
+pythonpath=["."]
+[tool.ruff]
+line-length=110
+[tool.ruff.lint]
+select=["E4","E7","F","I"]

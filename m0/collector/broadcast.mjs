@@ -1,3 +1,5 @@
+import {launch} from '../../app/agent/launch.mjs';
+import {createInterface} from 'node:readline';
 import fs from 'node:fs';
 import path from 'node:path';
 import {report} from './broadcast-report.mjs';
@@ -58,6 +60,36 @@ export function clockAt(ref,tick,liveStandard=false){
      ||ref.ref<=0||ref.ref>ref.tick+1||tick<ref.ref||tick-ref.tick>64*limit||ref.tick-tick>64*20)return null;
   return ref.clock+(ref.paused?0:(tick-ref.ref)/64);
 }
+
+const queryFor=(kind,basic)=>basic==='roster'?minimalRoster:basic==='inventory'?minimalPlayers:basic?(kind==='clock'?baseClock:basicQuery):queries[kind];
+
+// A missing interpreter can fall back only before opening a subscription.
+export async function pythonStream(id,kind,signal,emit,basic=false){
+  if(signal.aborted)return;
+  const child=launch(['--collect']);
+  let ready=false,done=false,error;
+  child.on('error',()=>{});
+  child.stdin.on('error',()=>{});
+  const cancel=()=>child.kill();
+  const timer=setTimeout(cancel,5000);
+  signal.addEventListener('abort',cancel,{once:true});
+  try{
+    child.stdin.write(JSON.stringify({id:String(id),kind,query:queryFor(kind,basic)})+'\n');
+    for await(const line of createInterface({input:child.stdout,crlfDelay:Infinity})){
+      if(signal.aborted)return;
+      const msg=JSON.parse(line);
+      if(msg.ready){clearTimeout(timer);ready=true}
+      if(msg.row)emit(msg.row);
+      if(msg.done||msg.error){done=true;error=msg.error;break}
+    }
+  }finally{
+    signal.removeEventListener('abort',cancel);
+    clearTimeout(timer);cancel()
+  }
+  if(signal.aborted)return;
+  if(!ready)return stream(id,kind,signal,emit,basic);
+  if(error||!done)throw Object.assign(Error('relay_error'),error)
+}
 export async function stream(id,kind,signal,emit,basic=false){
   const timeout=new AbortController();
   let timer,reader;
@@ -67,7 +99,7 @@ export async function stream(id,kind,signal,emit,basic=false){
   const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>timeout.abort(),60000)};
   reset();
   try{
-    const url='https://api.deadlock-api.com/v1/matches/demo/live/query?'+new URLSearchParams({query:basic==='roster'?minimalRoster:basic==='inventory'?minimalPlayers:basic?(kind==='clock'?baseClock:basicQuery):queries[kind],match_id:id});
+    const url='https://api.deadlock-api.com/v1/matches/demo/live/query?'+new URLSearchParams({query:queryFor(kind,basic),match_id:id});
     const r=await fetch(url,{signal:combined,redirect:'error'});
     reader=r.body?.getReader();
     if(!r.ok)throw Object.assign(Error(),{status:r.status,retry:Number(r.headers.get('retry-after'))||0});
@@ -207,7 +239,7 @@ export class Broadcast{
     };
     const receive=row=>{
       if(ctrl.signal.aborted)return;
-      const p=player(row);
+      const p=this.open===pythonStream&&row.player?row.player:player(row);
       if(!p||row.tick<lastTick)return;
       if(matchIdentity(row.local_identity,this.owner))state.selfSlot=p.slot;
       else if(p.slot===state.selfSlot&&row.local_identity!=null)delete state.selfSlot;

@@ -1,6 +1,8 @@
 import {run} from './runtime.mjs';
 import {readSeed} from '../knowledge/store.mjs';
 
+import {Backend} from './python.mjs';
+let backend;
 const port=process.parentPort;
 let reply,waiting,started=false,runId,automatic,catalog,market;
 const send=(type,data)=>port.postMessage({type,data,runId});
@@ -16,10 +18,16 @@ port.on('message',async({data:m})=>{
   if(m.type==='warm'&&!started&&!automatic){
     started=true;
     try{
-      const module=await import('./auto-graph.mjs');
-      if(typeof module.runAutoGraph!=='function')throw Error();
-      automatic=module.runAutoGraph;
-      catalog=readSeed();
+      if(m.jsOnly){
+        automatic=(await import('./auto-graph.mjs')).runAutoGraph;
+        catalog=readSeed()
+      }else{
+        backend=new Backend();
+        catalog=readSeed();
+        backend.seedId=catalog.lib.knowledgeId;
+        if(!await backend.ready)throw Error('BACKEND_EXIT');
+        automatic=opts=>backend.run(opts)
+      }
       started=false;
       send('ready')
     }catch{send('unavailable')}
@@ -48,8 +56,17 @@ port.on('message',async({data:m})=>{
       if(!m.sameMarket)market=m.market
     }
     const pack=automatic?{...catalog,market}:{...(m.pack??readSeed()),market:m.market};
-    const execute=automatic??(m.engine==='graph'?(await import('./graph.mjs')).runGraph:run);
-    const result=await execute({ctx:m.ctx,pack,clarify,gateway:data=>rpc('model',data),updates:action=>rpc('update',action),
+    const usePython=!m.jsOnly&&(m.engine==='graph'||['qa','update','skill','draft'].includes(m.ctx.task)&&!automatic&&m.ctx.source!=='auto');
+    if(usePython&&!backend){
+      backend=new Backend();backend.seedId=readSeed().lib.knowledgeId;
+      if(!await backend.ready){
+        // Manual compatibility fallback happens before the first model request.
+        send('event',{event:'backend.unavailable',detail:{runtime:'python'}});
+        backend=null
+      }
+    }
+    const execute=usePython&&backend?opts=>backend.run(opts):automatic??(m.engine==='graph'?(await import('./graph.mjs')).runGraph:run);
+    const result=await execute({provider:m.provider,ctx:m.ctx,pack,clarify,gateway:data=>rpc('model',data),updates:action=>rpc('update',action),
       emit:(event,detail)=>send('event',{event,detail})});
     send('done',result)
   }catch(e){send('error',e.message)}

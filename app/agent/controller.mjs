@@ -13,7 +13,7 @@ const label=code=>statuses[code]??'AI 暂不可用 · '+(/^[A-Z_0-9]+$/.test(cod
 export class Controller {
   constructor(options){
     Object.assign(this,options);this.state={};
-    this.autoWorker=new AutoWorker(()=>this.spawnWorker())
+    this.autoWorker=new AutoWorker(()=>this.spawnWorker(),12000)
   }
   spawnWorker(){
     return this.fork(fileURLToPath(new URL('./worker.mjs',import.meta.url)),[],{
@@ -23,7 +23,7 @@ export class Controller {
   warmAuto(){
     const s=this.session,settings=s.store.settings;
     if(s.source==='live'&&settings.auto&&settings.agentConsent&&settings.autoEngine!=='legacy'&&this.key())
-      return this.autoWorker.warm()
+      return this.autoWorker.warm(settings.autoEngine==='v2')
   }
   budgetId(task){
     return this.session.me&&!['qa','update'].includes(task)?digest(['match',this.session.id]):'qa-'+new Date().toISOString().slice(0,10)
@@ -170,14 +170,18 @@ export class Controller {
         worker.on('exit',onExit);worker.on('message',onMessage);
         const pack=this.pack(),market=['qa','recommend'].includes(ctx.task)?s.trends?.data:undefined;
         const sameMarket=!!slot&&market===slot.market;
-        worker.postMessage({ctx,engine,pack:pack===this.seed||pack===slot?.pack?undefined:pack,
+        worker.postMessage({ctx,engine,provider:settings.provider,jsOnly:(source==='auto'?settings.autoEngine:settings.engine)==='v2',pack:pack===this.seed||pack===slot?.pack?undefined:pack,
           sameMarket,market:sameMarket?undefined:market});
         if(slot){slot.uses++;slot.pack=pack;slot.market=market}
         return true
       }catch(e){finish(e.message);return false}
     };
     if(!autoGraph)return dispatch(null);
-    this.autoWorker.warm().then(dispatch);
+    // Preserve the original deadline even when the Python process is still starting.
+    const warm=this.autoWorker.warm(settings.autoEngine==='v2');
+    let dispatched=false;
+    const timeout=setTimeout(()=>{dispatched=true;dispatch(null)},950);
+    warm.then(ready=>{clearTimeout(timeout);if(!dispatched)dispatch(ready)});
     return true
   }
 }

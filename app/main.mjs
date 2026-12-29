@@ -29,7 +29,8 @@ import {write} from '../m0/collector/timeline.mjs';
 // explicit test profiles, and never adopt a 1.x or unrelated directory.
 const previousProfile=existingProfile(app.getPath('appData'));
 const currentProfile=app.getPath('userData');
-if(!app.commandLine.hasSwitch('user-data-dir')&&path.basename(currentProfile)==='deadlock-planner-v2'&&
+if(!app.commandLine.hasSwitch('user-data-dir')&&path.basename(currentProfile)==='deadlock-planner-v3'&&
+   fs.existsSync(path.join(previousProfile,'settings.json'))&&
    previousProfile!==currentProfile){
   app.setPath('userData',previousProfile);
   app.setPath('sessionData',previousProfile);
@@ -179,7 +180,7 @@ function startFocus(){
 }
 function openTools(){
   if(win&&!win.isDestroyed()){win.show();win.focus();return}
-  win=windowFor('index.html',{title:'Deadlock Planner 2.0-alpha.0',width:1370,height:890,minWidth:1030,minHeight:730,backgroundColor:'#181b1b'});
+  win=windowFor('index.html',{title:'Deadlock Planner 3.0-alpha.0',width:1370,height:890,minWidth:1030,minHeight:730,backgroundColor:'#181b1b'});
   win.once('ready-to-show',()=>{win?.show();push()});
   win.on('closed',()=>{win=null;if(studio)app.quit()})
 }
@@ -275,7 +276,7 @@ function configure(x){
   }
   for(const [k,allowed] of Object.entries({strategy:['balanced','style','learn','stats'],execution:['normal','hard','easy'],
     style:['none','melee','weapon','spirit','vitality'],refresh:[10,30,60],calls:[1,5,10,24,48,96,240,480],tokens:[4000,12000,24000,48000,96000,192000,384000,960000,1920000],
-    engine:['graph','legacy'],autoEngine:['graph','legacy'],position:['top','bottom','right'],passive:[true,false],memory:[true,false],publicSync:[true,false],agentConsent:[true,false],auto:[true,false]})){
+    engine:['graph','v2','legacy'],autoEngine:['graph','v2','legacy'],position:['top','bottom','right'],passive:[true,false],memory:[true,false],publicSync:[true,false],agentConsent:[true,false],auto:[true,false]})){
     if(allowed.includes(x[k]))s[k]=x[k]
   }
   if(!s.agentConsent||(!secret&&x.auto===true))s.auto=false;
@@ -554,8 +555,8 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
     store.settings={...defaults(),provider:store.settings.provider,profile:store.settings.profile??1};
     store.schema=1;persist()
   }
-  if(!['graph','legacy'].includes(store.settings.engine))store.settings.engine='graph';
-  if(!['graph','legacy'].includes(store.settings.autoEngine))store.settings.autoEngine='graph';
+  if(!['graph','v2','legacy'].includes(store.settings.engine))store.settings.engine='graph';
+  if(!['graph','v2','legacy'].includes(store.settings.autoEngine))store.settings.autoEngine='graph';
   if(migrateBudget(store))persist();
   audit=new Audit(local('agent.sqlite'));
   knowledge=new Service(local('knowledge'),()=>store.settings.publicSync,push);

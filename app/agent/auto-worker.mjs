@@ -2,14 +2,15 @@
 // Only code and read-only catalogs survive a successful run. Abort kills the worker.
 export class AutoWorker {
   constructor(spawn,timeout=950){this.spawn=spawn;this.timeout=timeout;this.retryAt=0}
-  warm(){
+  warm(jsOnly=false){
+    if(this.slot&&this.slot.jsOnly!==jsOnly)this.stop();
     if(this.slot)return this.slot.ready;
     if(Date.now()<this.retryAt)return Promise.resolve(null);
     let child;
     try{child=this.spawn()}catch{this.retryAt=Date.now()+30000;return Promise.resolve(null)}
     let resolve;
     const ready=new Promise(r=>{resolve=r});
-    const slot=this.slot={child,ready,resolve,uses:0};
+    const slot=this.slot={jsOnly,child,ready,resolve,uses:0};
     const failed=()=>{
       if(this.slot!==slot)return;
       this.retryAt=Date.now()+30000;
@@ -28,7 +29,7 @@ export class AutoWorker {
     });
     slot.timer=setTimeout(failed,this.timeout);
     child.on('message',slot.onBoot);
-    try{child.postMessage({type:'warm'})}catch{failed()}
+    try{child.postMessage({type:'warm',...(jsOnly?{jsOnly}: {})})}catch{failed()}
     return ready
   }
   stop(){

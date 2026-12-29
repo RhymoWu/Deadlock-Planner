@@ -1,4 +1,4 @@
-# Deadlock Planner 2.0-alpha.0 系统提示词
+# Deadlock Planner 3.0-alpha.0 系统提示词
 
 ## 标准模式直播自动建议，选择阶段
 

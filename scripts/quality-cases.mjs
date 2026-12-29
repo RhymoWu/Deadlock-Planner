@@ -37,10 +37,10 @@ export function qualitySchedule(){
 // runOne projects any earlier correction to the field the current tool accepts.
 // Its failure result intentionally has no transcript. Capture the answers the
 // graph actually received, stopping before the unanswered repair request.
-export async function verifiedPrefix({beforeQuality,optimized},sample){
+export async function verifiedPrefix({beforeQuality,optimized},sample,migration=false){
   const {index,code,record,replies}=sample;
   const old=await runOne(beforeQuality,sample);
-  requireThat(old.status==='published'&&old.submissions===1&&
+  requireThat(migration ? old.status===code&&old.lastError===code&&old.submissions===0 : old.status==='published'&&old.submissions===1&&
     ['kind','routes','weights','skill','reason'].every(k=>same(old.decision[k],record.decision[k])),
     'QUALITY_BASELINE_CHANGED');
   const prefix=[],errors=[];
@@ -78,8 +78,8 @@ export async function verifiedPrefix({beforeQuality,optimized},sample){
   return prefix
 }
 
-export async function selectQualityCases(builds){
-  requireThat(builds.beforeQuality.sha256===report.before&&builds.optimized.sha256===report.release,
+export async function selectQualityCases(builds,migration=false){
+  if(!migration)requireThat(builds.beforeQuality.sha256===report.before&&builds.optimized.sha256===report.release,
     'QUALITY_RELEASE_CHANGED');
   const history=rebuildHistory().reverse();
   const counts=Object.fromEntries([...Map.groupBy(history,e=>e.matchNumber)].map(([k,v])=>[k,v.length]));
@@ -88,7 +88,7 @@ export async function selectQualityCases(builds){
   for(const position of qualitySchedule()){
     const entry=history[position.index];
     const sample={...entry,...position,replies:prepareRecord(entry.record)};
-    cases.push({...sample,prefix:await verifiedPrefix(builds,sample)})
+    cases.push({...sample,prefix:await verifiedPrefix(builds,sample,migration)})
   }
   return cases
 }
