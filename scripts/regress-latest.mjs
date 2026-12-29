@@ -2,14 +2,14 @@ import {existingProfile} from '../app/agent/profile-path.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {dir,version} from './release-path.mjs';
 
 const packed=process.argv.includes('--pack');
-const base=packed?'./'+dir+'/resources/app/':'./';
-const load=name=>import(new URL('../'+base+name,import.meta.url));
-const root=path.join(existingProfile(process.env.APPDATA),'matches');
-process.env.PLANNER_MATCH_DIR=root;
+const base=packed?path.resolve(dir,'resources/app'):'.';
+const load=name=>import(pathToFileURL(path.resolve(base,name)));
+const root=process.env.PLANNER_MATCH_DIR||=path.join(existingProfile(process.env.APPDATA),'matches');
 const {checkCapture}=await load('app/health.mjs');
 const {frame,replay}=await load('app/frames.mjs');
 const {readSeed}=await load('app/knowledge/store.mjs');
@@ -17,7 +17,8 @@ const {Session,defaults}=await load('app/session.mjs');
 const {context}=await load('app/agent/policy.mjs');
 const {gameRoot}=await load('app/game-assets.mjs');
 const {lib}=readSeed();
-const log=fs.readFileSync(path.join(gameRoot,'console.log'),'utf8');
+let log='';
+try{if(gameRoot)log=fs.readFileSync(path.join(gameRoot,'console.log'),'utf8')}catch{/* Archive replay works without a local game log. */}
 const ticket=[...log.matchAll(/^\d\d\/\d\d \d\d:\d\d:\d\d \[SteamNet(?:working)?Sockets\]\s+Received\s+Steam\s+datagram\s+ticket .*?\bmatch_?id\s*[:=]\s*([1-9]\d{6,10})\b/gm)].at(-1);
 const archived=fs.readdirSync(root).filter(id=>/^[1-9]\d{6,10}$/.test(id)&&['broadcast-latest.json','broadcast.jsonl','match.json'].every(f=>fs.existsSync(path.join(root,id,f))));
 const id=archived.sort((a,b)=>fs.statSync(path.join(root,b,'broadcast-latest.json')).mtimeMs-fs.statSync(path.join(root,a,'broadcast-latest.json')).mtimeMs)[0];

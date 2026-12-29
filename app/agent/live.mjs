@@ -1,4 +1,4 @@
-import {development,forbidden,utility} from './roles.mjs';
+import {development,forbidden,utility,offensive} from './roles.mjs';
 import {colors as color,totals,focusFacts} from './tactics.mjs';
 import {simulate} from '../rules/paths.mjs';
 import {investment} from '../rules/purchase.mjs';
@@ -50,12 +50,36 @@ export function liveFacts(lib,ctx){
     items.push(row);
     cite(key,'item:'+i.id,JSON.stringify(row),{field:'item',itemId:i.id,name:i.name,cost:i.cost,active:i.active})
   }
+  const keys=new Map(items.map(([k])=>[evidence.get(k).itemId,k]));
+  const keep=(ctx.feedback?.keep??[]).filter(id=>keys.has(id));
+  if(ctx.feedback&&keep.length===2&&['carry','secondary'].includes(profile.role)){
+    // Only one slot is free. Remove replacements that would necessarily
+    // violate the team utility cap or the damage requirement.
+    const held=keep.map(id=>lib.items[id]);
+    const needDamage=!held.some(offensive)&&[...keys.keys()].some(id=>offensive(lib.items[id]));
+    const full=held.filter(utility).length>=profile.limit;
+    for(let n=items.length-1;n>=0;n--){
+      const key=items[n][0],id=evidence.get(key).itemId,i=lib.items[id];
+      if(!keep.includes(id)&&(needDamage&&!offensive(i)||full&&utility(i))){
+        items.splice(n,1);keys.delete(id);evidence.delete(key)
+      }
+    }
+  }
   const count=Math.min(items.length,3);
+  const preferences=ctx.memory&&{...ctx.memory};
+  if(preferences?.learned){
+    const learned=preferences.learned;
+    preferences.learned={matches:learned.matches,
+      items:learned.items.filter(i=>keys.has(i.id)).map(i=>[keys.get(i.id),i.score,i.confidence]),
+      skills:learned.skills.filter(s=>skillSlots.includes(s.slot)).map(s=>[s.slot,s.score,s.confidence])}
+  }
+  const damageKeys=[...keys].filter(([id])=>offensive(lib.items[id])).map(([,key])=>key);
   const battle=battleView(lib,ctx),stats=phaseStats(lib,ctx,evidence);
-  return {context:ctx,evidence,input:{hero:[hero.name,hero.role,hero.gun,hero.style],bag:bag.map(id=>lib.items[id].name),
+  return {context:ctx,evidence,damageKeys,input:{hero:[hero.name,hero.role,hero.gun,hero.style],bag:bag.map(id=>lib.items[id].name),
     held,gap4800:Object.fromEntries(Object.entries(held).map(([k,v])=>[k,Math.max(0,4800-v)])),
     position:profile.position,coreReady:profile.core,utilityLimit:profile.limit,utilityHeld:profile.held,
-    skills,skillSlots,items,count,confirmed,battle,focus:focusFacts(lib,ctx),stats,statsWindow:lib.window??null,preferences:ctx.memory,referenceOnly:lib.version!==ctx.clientVersion}}
+    ...(ctx.feedback?{replacement:{keep:keep.map(id=>keys.get(id)),add:count-keep.length}}:{}),
+    skills,skillSlots,items,count,confirmed,battle,focus:focusFacts(lib,ctx),stats,statsWindow:lib.window??null,preferences,referenceOnly:lib.version!==ctx.clientVersion}}
 }
 
 export const oneSentence=text=>text.length<=36&&/^[^。！？!?；;\r\n]+[。！!]?$/.test(text);

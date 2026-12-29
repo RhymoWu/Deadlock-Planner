@@ -32,9 +32,16 @@ export function decodeMode(raw){
   const n=typeof raw==='string'&&/^[0-9a-f]{2}(?:00){0,7}$/i.test(raw)?parseInt(raw.slice(0,2),16):raw;
   return n===4?'draft':n===1?'standard':null
 }
+// The Windows registry exposes ActiveUser (REG_DWORD) as a signed Int32.
+// The API and SteamID64 use the unsigned account number. Never persist it.
+export function steamAccount(raw){
+  if(typeof raw==='string'&&/^-?\d{1,10}$/.test(raw))raw=Number(raw);
+  return Number.isInteger(raw)&&raw!==0&&raw>=-2147483648&&raw<=4294967295?raw>>>0:null
+}
 export function matchIdentity(identity,owner){
-  if(!owner||!/^\d{17}$/.test(String(identity)))return false;
-  return BigInt(identity)===76561197960265728n+BigInt(owner)
+  const account=steamAccount(owner);
+  if(!account||typeof identity!=='string'||!/^\d{17}$/.test(identity))return false;
+  return BigInt(identity)===76561197960265728n+BigInt(account)
 }
 export function decodeDraft(row){
   if(!Number.isInteger(row.hero)||!Array.isArray(row.cards)||row.cards.length!==3)return null;
@@ -133,7 +140,7 @@ export class Broadcast{
   }
   signal(s){
     if(s.type==='local'){
-      const next=Number(s.value)||null;
+      const next=steamAccount(s.value);
       if(next!==this.owner){this.owner=next;this.clearIdentity?.()}
     }
     if(s.type==='game'){

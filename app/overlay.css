@@ -20,6 +20,18 @@ output{font:700 20rem/23rem var(--number);font-variant-numeric:tabular-nums;colo
 progress{position:absolute;width:74rem;height:3rem;bottom:2rem;appearance:none;border:0}
 progress::-webkit-progress-bar{background:#ffffff12}
 progress::-webkit-progress-value{background:var(--accent)}
+.withFeedback #cards{height:144rem}
+.withFeedback progress{bottom:32rem}
+.feedback{position:absolute;bottom:4rem;display:flex;gap:4rem}
+.feedback button{display:grid;place-items:center;width:40rem;height:24rem;padding:0;border:1rem solid #55946c70;border-radius:3rem;background:#294436;color:#a0ecaf;cursor:pointer;outline:none}
+.feedback [data-vote="-1"]{background:#522e2d;color:#ffa69a;border-color:#ce766070}
+.feedback svg{width:16rem;height:16rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.feedback [data-vote="-1"] svg{transform:rotate(180deg)}
+.feedback button:hover:enabled{border-color:currentColor;filter:brightness(1.25)}
+.feedback button:active:enabled,.feedback [aria-pressed=true]{color:#17321e;background:#8bd69b}
+.feedback [data-vote="-1"]:active:enabled{color:#411c18;background:#ff998b}
+.feedback button:active svg,.feedback [aria-pressed=true] svg{fill:currentColor}
+.feedback button:disabled{opacity:.55;cursor:default}
 footer{height:30rem;display:flex;justify-content:center;align-items:center;gap:12rem;background:#ffffff08}
 footer span{color:#ccc6b6;font-size:12rem;letter-spacing:1rem}
 strong{color:#bce2c3;font-size:14rem;white-space:nowrap}

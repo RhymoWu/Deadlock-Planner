@@ -233,9 +233,10 @@ function timeline(){
  const map=new Map();
  for(const e of events){if(!map.has(e.runId))map.set(e.runId,[]);map.get(e.runId).unshift(e)}
  return [...map].filter(([id,rows])=>JSON.stringify(rows).toLowerCase().includes(filter.toLowerCase())).map(([id,rows],k)=>{
-   const first=rows[0],end=rows.find(x=>x.event==='run.ended');
+   const first=rows[0],end=rows.find(x=>x.event==='run.ended'),adapt=rows.find(x=>x.event==='plan.adapted');
    return `<section><div class="row"><h2>${esc(first.task)}　·　${esc(end?.code||'进行中')}</h2><small>${stamp(first.at)}　${esc(id)}</small></div>
    <p>${esc(first.question)}　·　${esc(first.knowledgeId)}　·　${esc(first.model)}　${first.engine==='graph'?'LangGraph　':first.fallback?'启动超时或失败，已回退　':''}${end?.elapsedMs??'—'} ms</p>
+   ${adapt?'<p>本轮参考 '+adapt.itemHints+' 条装备偏好、'+adapt.skillHints+' 条技能偏好'+(adapt.retained||adapt.additions?' · 保留 '+adapt.retained+' 件，补选 '+adapt.additions+' 件':'')+'</p>':''}
    ${knowledgeSummary(rows)}${comparisonSummary(rows)}
    ${rows.map(r=>'<details><summary>+'+(r.elapsedMs??'—')+' ms　'+esc(r.event)+'　'+esc(r.tool??r.code)+'</summary><pre>'+esc(JSON.stringify(r,null,2))+'</pre></details>').join('')}</section>`
  }).join('')||'<section><h2>暂无匹配记录</h2><p>自动建议和手动查询的装备依据、用量与耗时会记录在这里。</p></section>'
@@ -340,6 +341,9 @@ function settings(){
  <small>对局按场计，非对局任务按日计。一次建议最多 8 轮付费请求，问答 4 轮，更新 3 轮。提高上限可能增加费用。</small></section>
  <section class="displayPrefs">${heading('hud','游戏内显示',btn(v.overlay?'关闭悬浮窗':'开启悬浮窗','overlay'))}
  <p>右上角显示三件候选、加点和理由。左侧推荐度最高，百分比来自交火、发育和配合三项对比，不能当作胜率。转播有延迟，建议使用无边框窗口。</p>
+ <div class="row keyline">游戏前台置顶自检<kbd>Alt + Shift + P</kbd></div>
+ <small id="windowStatus">${esc(v.windowStatus)} · ${esc(v.liveStatus)}</small>
+ <small>自检可见但没有比赛号时，可用托盘的「通过 Steam 启动游戏」开启日志，或在 Steam 启动选项添加 -condebug。</small>
  <div class="row keyline">切换悬浮窗<kbd>Alt + Shift + B</kbd></div>
  <div class="row keyline">英雄、模式与乱斗牌面<kbd>Alt + Shift + H</kbd></div>
  ${check('publicSync','允许同步公开资料')}
@@ -348,9 +352,13 @@ function settings(){
  ${setting('profile','本地档案',[[1,'档案 A'],[2,'档案 B'],[3,'档案 C']])}
  ${setting('style','偏好玩法',[['none','跟随英雄'],['melee','近战冲锋'],['weapon','武器射击'],['spirit','元灵输出'],['vitality','生存防护']])}
  ${setting('execution','主动装熟练度',[['normal','一般'],['easy','熟练'],['hard','容易错过时机']])}
- ${check('passive','尽量少用主动装备')}${check('memory','记住同英雄、同模式的反馈 90 天')}
- <div class="wrap">${v.votes.map(e=>`<span class="chip">${esc(byHero[e.hero]?.name)} · ${esc(items[e.id]?.name)} ${e.vote>0?'＋':'－'}</span>`).join('')||'<small>启用后，可在推荐装备下标记「偏好」或「少推」。</small>'}</div>
- <div class="row">${btn('撤销上次','undo')}${btn('重置当前档案','erase','','plain')}</div></section></div>`
+ ${check('passive','尽量少用主动装备')}
+ ${check('localLearning','在本机学习我的出装、加点和赞踩')}
+ <small>${v.learning.failed?'本地记忆库不可用，本次推荐仍可正常使用。':'已结算 '+v.learning.matches+' 局 · '+v.learning.votes+' 条赞踩'+(v.learning.pending?' · 有对局待结算':'')}<br>标准局确认本人后学习。按 Esc 显示光标，点踩会补选并重算，可能消耗模型额度。</small>
+ ${check('memory','允许模型参考偏好摘要和已有反馈')}
+ <small>开启后同时启用本地学习。自动推荐仅参考当前英雄和阶段的偏好，不发送记忆库文件。</small>
+ <div class="wrap">${v.votes.map(e=>`<span class="chip">${esc(byHero[e.hero]?.name)} · ${esc(items[e.id]?.name)} ${e.vote>0?'＋':'－'}</span>`).join('')}</div>
+ <div class="row">${btn('撤销上次反馈','undo')}${btn('重置当前档案','erase','','plain')}</div></section></div>`
 }
 const remaining=q=>'剩余 '+Math.max(0,Math.ceil((q.expiresAt-Date.now())/1000))+' 秒';
 setInterval(()=>{
@@ -428,7 +436,7 @@ async function act(a,x){
    $('#detail').close()
  }
  if(a==='key'){x={key:$('#key').value.trim(),remember:$('#remember').checked};$('#key').value=''}
- if(a==='erase'&&!window.confirm('清除本档案的所有偏好和反馈？此操作无法撤销。'))return;
+ if(a==='erase'&&!window.confirm('清除本档案的所有偏好、长期记忆和反馈？此操作无法撤销。'))return;
  if(a==='like'||a==='dislike'){x={id:+x,vote:a==='like'?1:-1};a='vote'}
  if(a==='seek'||a==='select')x=+x;
  if(a==='auto'||a==='launch'||a==='connect'){
@@ -479,6 +487,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.trendItem){e.preventDefault();act('item',e.target.dataset.trendItem);return}if(e.key==='Enter'&&!e.isComposing&&e.target.id==='question'&&!v.agent.busy)act('ask')});
 listen(async next=>{
  const prev=v;v=next;
+ if(tab===5&&$('#windowStatus'))$('#windowStatus').textContent=[v.windowStatus,v.liveStatus].filter(Boolean).join(' · ');
  if(prev.source!==v.source||prev.label!==v.label||prev.settings.profile!==v.settings.profile)question='';
  if(tab===5&&$('#usage')&&JSON.stringify([prev.ledger,prev.daily])!==JSON.stringify([v.ledger,v.daily]))$('#usage').innerHTML=budgets();
  if(tab===6){
@@ -498,7 +507,7 @@ listen(async next=>{
    render();$('#question').focus({preventScroll:true});$('#question').setSelectionRange(start,end);return
  }
  if([1,2,3,5].includes(tab)&&v.monitoring===prev.monitoring&&v.overlay===prev.overlay&&v.hasKey===prev.hasKey&&v.remember===prev.remember&&
-   JSON.stringify([prev.settings,prev.votes,prev.liveStatus,prev.archives])===JSON.stringify([v.settings,v.votes,v.liveStatus,v.archives]))return;
+   JSON.stringify([prev.settings,prev.votes,prev.learning,prev.liveStatus,prev.archives])===JSON.stringify([v.settings,v.votes,v.learning,v.liveStatus,v.archives]))return;
  if(document.activeElement?.id==='seek'&&document.activeElement.matches(':active'))return;
  render()
 });

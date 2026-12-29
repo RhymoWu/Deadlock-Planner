@@ -14,7 +14,9 @@ export function definitions(specs){
 export function prepareMessages(ctx,pack,cap,specs,live,localSubmit=false){
   const {question,task,noActive,clientVersion,knowledgeId,mode,gameSec}=ctx;
   const standard=['recommend','skill'].includes(task);
-  const prompt=systemPrompt(task,!!live,localSubmit);
+  const prompt=systemPrompt(task,!!live,localSubmit)+
+    (live?.input.replacement?' 玩家已点踩，旧装备已排除。必须保留 replacement.keep 中的全部键，从剩余装备补入 add 件。对完整候选重新排序、逐对填写 comparisons 并说明新首选。':'')+
+    (live?.input.preferences?.learned?' preferences.learned 中每行是装备键或技能槽、偏好分和置信度。分数为正表示偏好，为负表示少推。仅在战术收益相近时参考，不作事实或胜率证据。':'');
   const input={question,task,noActive,clientVersion,knowledgeId,mode,gameSec,...live?.input,
     ...(standard?{strategy:ctx.strategy,trends:ctx.trends,battle:live?.input.battle??battleView(pack.lib,ctx)}:{}),
     heroId:ctx.me?.hero,slot:ctx.me?.slot,confirmedThreat:ctx.cases.some(c=>c.confirmed),budget:cap};
@@ -211,7 +213,7 @@ export function prepareRun({ctx,pack,gateway,updates,emit=()=>{},signal,localSub
       // Discard stale failed attempts, keeping the latest proposal, all legal
       // choices and the complete paired tool messages for any lookup citations.
       const base=lookupMessages??compactLookup(input,initial,live);
-      messages=retryPlan(base,spec,call,code,result);
+      messages=retryPlan(base,spec,call,code,result,live);
       if(spec.locked)emit('plan.reopened',{round,code});
       return
     }

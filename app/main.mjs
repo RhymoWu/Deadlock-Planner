@@ -2,7 +2,10 @@ import {existingProfile} from './agent/profile-path.mjs';
 import {roleLabels,defaultRole} from './agent/roles.mjs';
 import {Trends,itemRows} from './knowledge/trends.mjs';
 import {GameAssets} from './game-assets.mjs';
-import {position,fullscreenArgs} from './window.mjs';
+import {installation,watcherPath} from '../m0/collector/install.mjs';
+import {position,fullscreenArgs,OverlayInput,sameLocalPage} from './window.mjs';
+import {runtimeEnv} from './agent/launch.mjs';
+import {Personalization} from './agent/personalization.mjs';
 import {readStrategy,saveStrategy,ruleLimits} from './agent/strategy.mjs';
 import {principles,investmentRule} from './agent/prompts.mjs';
 import {panel,LastAdvice} from './agent/panel.mjs';
@@ -11,7 +14,7 @@ import {app,BrowserWindow,Tray,nativeImage,ipcMain,Menu,dialog,safeStorage,scree
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
-import {fileURLToPath,pathToFileURL} from 'node:url';
+import {fileURLToPath} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {createInterface} from 'node:readline';
 import {Session,defaults,profileFor,migrateBudget} from './session.mjs';
@@ -43,6 +46,8 @@ const local=name=>path.join(app.getPath('userData'),name);
 const read=(p,fallback)=>{try{return JSON.parse(fs.readFileSync(p,'utf8'))}catch{return fallback}};
 const valid=id=>/^[1-9]\d{6,10}$/.test(String(id));
 const adviceHistory=new LastAdvice();
+const input=new OverlayInput();
+let personal;
 let win,hud,worker,currentId,session,store,secret,remember,root,attempted,liveStatus='',overlay=false,lastTickAt=0,liveTick;
 const schedule=new AutoSchedule(poll);
 const persist=()=>write(local('settings.json'),store);
@@ -59,9 +64,10 @@ function bind(version,source,id){
   return lib
 }
 function state(){
-  return {...session.view(),trends:trends.status(),ledger:audit.book(agent.budgetId('recommend')),daily:audit.book(agent.budgetId('qa')),
+  const view=session.view(),learning=personal.view(store.settings.profile);
+  return {...view,learning,votes:[...learning.recent,...view.votes].sort((a,b)=>b.at-a.at).slice(0,10),trends:trends.status(),ledger:audit.book(agent.budgetId('recommend')),daily:audit.book(agent.budgetId('qa')),
     agent:agent.state,health:captureHealth({session,relay,monitoring:!!worker,currentId,lastTickAt,chosenHero}),knowledge:{...knowledge.status(),job:knowledge.store.get('job')},
-    hasKey:!!secret,remember,overlay,monitoring:!!worker,liveStatus,
+    hasKey:!!secret,remember,overlay,monitoring:!!worker,liveStatus,windowStatus,
     archives:fs.readdirSync(root).filter(x=>valid(x)&&fs.existsSync(path.join(root,x,'broadcast-latest.json'))).sort().reverse()}
 }
 const thumbs=new Map();
@@ -82,6 +88,7 @@ let tray,viewport,focusWorker,quick,ready=false,latest='',modeOverride='auto',ch
 let physicalViewport,focusRetry,probeTimer,quitting=false,hudNotice='';
 let renderSerial=0,pendingRender,matchOpen=false;
 let announceGame=false,gameTimer;
+let windowStatus=studio?'演练模式不监听游戏':'正在启动窗口检测';
 function announceDetection(){
   if(!announceGame||!viewport||!overlay||session.source!=='live')return;
   announceGame=false;
@@ -120,7 +127,11 @@ function push(){
   const display=adviceHistory.show(fresh,source==='live'?waiting:'',store.settings.auto?scope:null,me,decisions.build?.expiresAt);
   let data=probeTimer&&viewport&&!quick?{probe:true,cards:[]}:detected?{probe:true,detected:true,cards:[]}:
     inMatch?(display||status(waiting)):show&&fresh;
-  if(!data){pendingRender=null;hud.hide();latest='';return}
+  if(!data){input.display(null);pendingRender=null;hud.hide();latest='';return}
+  if(scope&&data.runId&&session.canReact(data.runId)&&!hudNotice){
+    data.interactive=!agent.active&&!agent.pending;
+    for(const c of data.cards)if(session.likes.has(c.id))c.vote=1
+  }
   const key=JSON.stringify(data);
   if(key!==latest){
     latest=key;
@@ -138,12 +149,29 @@ function push(){
       data.net=session.me?.net;
       data.teamDiff=session.intel?.diff
     }
+    input.display(data);
     hud.webContents.send('overlay',data)
   }
   if(!hud.isVisible()){
     hud.setAlwaysOnTop(true,'screen-saver');
     hud.showInactive()
   }
+}
+function react(payload){
+  if(!matchOpen||!currentId||currentId!==session.id||!viewport||!overlay||quick||
+     agent.active||agent.pending||!session.react(payload))return;
+  personal.vote(session,payload);
+  if(payload.vote===-1){
+    // The original reason and percentages apply only to the complete set.
+    const saved=adviceHistory.saved;
+    if(saved){
+      saved.panel.cards=saved.panel.cards.filter(c=>c.id!==payload.id).map(c=>({...c,label:'待重算'}));
+      saved.panel.reason='已略过该装备，正在重新比较候选';
+      if(!saved.panel.cards.length)adviceHistory.clear()
+    }
+    auto()
+  }
+  push()
 }
 function resetPick(){
   if(session)session.focusEnemy=null;
@@ -153,6 +181,7 @@ function resetPick(){
   quick?.close()
 }
 function updateViewport(){
+  input.reset();
   viewport=physicalViewport?screen.screenToDipRect(null,physicalViewport):null;
   announceDetection();
   place();push()
@@ -161,17 +190,35 @@ function startFocus(){
   if(quitting||hud.isDestroyed())return;
   const handle=hud.getNativeWindowHandle();
   const id=handle.length===8?handle.readBigUInt64LE().toString():String(handle.readUInt32LE());
-  const watcher=focusWorker=spawn('powershell.exe',['-NoProfile','-NonInteractive','-File',path.join(here,'focus.ps1'),String(process.pid),id],
-    {windowsHide:true,stdio:['ignore','pipe','ignore']});
+  let watcher;
+  try{
+    watcher=focusWorker=spawn(watcherPath(),['focus',String(process.pid),id],
+      {windowsHide:true,env:runtimeEnv(),stdio:['ignore','pipe','ignore']});
+  }catch{
+    windowStatus='无法启动窗口检测，请检查程序文件';push();return
+  }
   createInterface({input:watcher.stdout}).on('line',line=>{
     if(quitting||focusWorker!==watcher)return;
     let rect;try{rect=JSON.parse(line)}catch{return}
+    if(rect?.type==='cursor'){input.cursor(rect);return}
+    if(rect?.type==='client'){
+      const game=rect.game;
+      windowStatus=game.pid?'已识别 Deadlock，切回游戏后可自检':'等待 Deadlock 进程';
+      if(game.pid&&assets.useGame(game.root)){
+        thumbs.clear();knowledge.check();
+        if(ready)hud.webContents.send('overlay',{fonts:assets.fonts()})
+      }
+      // The game can be in the foreground even if the collector is stopped.
+      announceGame=!!game.pid;
+      push();return
+    }
     physicalViewport=Array.isArray(rect)&&rect.length===4&&rect.every(Number.isFinite)?
       {x:rect[0],y:rect[1],width:rect[2],height:rect[3]}:null;
     updateViewport()
   });
   const lost=()=>{
     if(quitting||focusWorker!==watcher)return;
+    windowStatus='窗口检测已退出，请检查 PlannerWatch.exe，正在重试';
     focusWorker=null;physicalViewport=null;updateViewport();
     focusRetry=setTimeout(startFocus,5000)
   };
@@ -180,7 +227,7 @@ function startFocus(){
 }
 function openTools(){
   if(win&&!win.isDestroyed()){win.show();win.focus();return}
-  win=windowFor('index.html',{title:'Deadlock Planner 3.0-alpha.0',width:1370,height:890,minWidth:1030,minHeight:730,backgroundColor:'#181b1b'});
+  win=windowFor('index.html',{title:'Deadlock Planner 3.0-alpha.1',width:1370,height:890,minWidth:1030,minHeight:730,backgroundColor:'#181b1b'});
   win.once('ready-to-show',()=>{win?.show();push()});
   win.on('closed',()=>{win=null;if(studio)app.quit()})
 }
@@ -227,8 +274,11 @@ function trayIcon(){
 function launchGame(compatible=false){
   if(!worker)monitor('auto');
   const args=compatible?fullscreenArgs(screen.getPrimaryDisplay()):['-applaunch','1422450','-condebug'];
-  const p=spawn('R:/Steam/steam.exe',args,{stdio:'ignore',detached:true});
-  p.on('error',()=>dialog.showErrorBox('Deadlock Planner','无法启动 R:/Steam/steam.exe，请检查 Steam 路径。'));
+  const steam=installation().steam;
+  const warn=()=>dialog.showErrorBox('Deadlock Planner','未能启动 Steam，请在 Steam 中为 Deadlock 添加启动选项 -condebug 并启动游戏。');
+  if(!steam)return warn();
+  const p=spawn(path.join(steam,'steam.exe'),args,{stdio:'ignore',detached:true});
+  p.on('error',warn);
   p.unref()
 }
 function createTray(){
@@ -269,21 +319,23 @@ function configure(x){
   if([1,2,3].includes(x.profile)&&x.profile!==s.profile){
     session.overrides={};session.epoch++;session.goal='';session.noActive=false;
     s.profile=x.profile;
-    for(const k of ['style','passive','execution','memory'])s[k]=profileFor(store).prefs[k]??defaults()[k];
+    for(const k of ['style','passive','execution','memory','localLearning'])s[k]=profileFor(store).prefs[k]??(k==='localLearning'?profileFor(store).prefs.memory:undefined)??defaults()[k];
   }
   if(x.provider&&Object.hasOwn(providers,x.provider)&&x.provider!==s.provider){
     clearKey();s.provider=x.provider
   }
   for(const [k,allowed] of Object.entries({strategy:['balanced','style','learn','stats'],execution:['normal','hard','easy'],
     style:['none','melee','weapon','spirit','vitality'],refresh:[10,30,60],calls:[1,5,10,24,48,96,240,480],tokens:[4000,12000,24000,48000,96000,192000,384000,960000,1920000],
-    engine:['graph','v2','legacy'],autoEngine:['graph','v2','legacy'],position:['top','bottom','right'],passive:[true,false],memory:[true,false],publicSync:[true,false],agentConsent:[true,false],auto:[true,false]})){
+    engine:['graph','v2','legacy'],autoEngine:['graph','v2','legacy'],position:['top','bottom','right'],passive:[true,false],localLearning:[true,false],memory:[true,false],publicSync:[true,false],agentConsent:[true,false],auto:[true,false]})){
     if(allowed.includes(x[k]))s[k]=x[k]
   }
   if(!s.agentConsent||(!secret&&x.auto===true))s.auto=false;
-  if(!s.agentConsent||x.memory===false)agent.reset();
+  if(x.memory===true)s.localLearning=true;
+  if(!s.localLearning)s.memory=false;
+  if(!s.agentConsent||x.memory===false||x.localLearning===false)agent.reset();
   if(!s.publicSync){knowledge.stop();trends.stop()}
   else if(x.publicSync){knowledge.check(true);trends.update()}
-  for(const k of ['style','passive','execution','memory'])profileFor(store).prefs[k]=s[k];
+  for(const k of ['style','passive','execution','memory','localLearning'])profileFor(store).prefs[k]=s[k];
   persist();session.refresh();place();
   if(!s.auto||s.autoEngine==='legacy')agent.autoWorker.stop();
   if(!s.auto)adviceHistory.clear();
@@ -302,8 +354,9 @@ function monitor(mode,id){
   relay={};resetPick();session.change('live');currentId=null;matchOpen=false;attempted=Date.now();lastTickAt=0;
   liveStatus='连接采集器…';
   const args=mode==='id'?['--live-id',String(id)]:mode==='launch'?['--launch-game']:[];
+  let fault;
   const w=worker=utilityProcess.fork(path.join(here,'worker.mjs'),[],{
-    stdio:'pipe',env:{...process.env,PLANNER_ARGS:JSON.stringify(args),PLANNER_MATCH_DIR:root}
+    stdio:'pipe',env:{...runtimeEnv(),PLANNER_ARGS:JSON.stringify(args),PLANNER_MATCH_DIR:root}
   });
   w.stderr.resume();
   createInterface({input:w.stdout}).on('line',line=>{
@@ -312,6 +365,13 @@ function monitor(mode,id){
     if(!m)return;
     let obj;try{obj=JSON.parse(m[2])}catch{return}
     switch(m[1]){
+      case 'warning':
+        if(obj.code==='already_running')fault='已有采集实例，请从托盘退出旧版再开启监听';
+        if(obj.code==='watcher_failed')fault='无法启动采集，请检查 PlannerWatch.exe';
+        if(obj.code==='steam_missing')liveStatus='未找到 Steam，请从 Steam 启动游戏';
+        else if(fault)liveStatus=fault;
+        else return;
+        break;
       case 'game':
         relay={version:obj.version};
         if(obj.running&&obj.version!==knowledge.target.version)knowledge.check();
@@ -326,7 +386,7 @@ function monitor(mode,id){
         if(!valid(obj.id))return;
         relay={source:obj.source,version:obj.version??relay.version};
         matchOpen=true;hudNotice='';
-        currentId=String(obj.id);session.change('live',[],currentId);attempted=Date.now()-1500;
+        currentId=String(obj.id);personal.resume(currentId);session.change('live',[],currentId);attempted=Date.now()-1500;
         streamSession=obj.session;connection=obj.connection;liveTick=undefined;lastTickAt=0;
         liveStatus='已订阅 · 等待转播';agent.warmAuto();break;
       case 'broadcast_self_update':
@@ -345,16 +405,19 @@ function monitor(mode,id){
         liveStatus=obj.status===429?'转播限流 · 等待重试':'转播未就绪 / 断流 · '+(Number(obj.status)||'等待服务');break;
       case 'session_ended':
       case 'broadcast_no_id':
-      case 'broadcast_drain':matchOpen=false;currentId=null;resetPick();session.invalidate('对局结束');liveStatus='正在收尾 · 等待赛后数据';break;
+      case 'broadcast_drain':
+        if(obj.id!=null&&String(obj.id)!==currentId)return;
+        if(currentId)personal.drain(session,push);
+        matchOpen=false;currentId=null;resetPick();session.invalidate('对局结束');liveStatus='正在收尾 · 等待赛后数据';break;
       case 'broadcast_stopped':if(String(obj.id)===currentId){matchOpen=false;currentId=null;resetPick();session.invalidate('转播结束')}break;
-      case 'saved':liveStatus='已保存赛后报告';break;
+      case 'saved':personal.saved(obj.matchId,session);liveStatus='已保存赛后报告';break;
       default:return
     }
     push()
   });
   w.on('exit',code=>{
     if(w!==worker)return;
-    worker=null;currentId=null;matchOpen=false;liveStatus=code?'采集退出，请检查编号、网络或其他采集实例':'采集已完成';
+    worker=null;currentId=null;matchOpen=false;liveStatus=fault||(code?'采集退出，请检查编号、网络或其他采集实例':'采集已完成');
     resetPick();session.invalidate(liveStatus);push()
   })
 }
@@ -423,6 +486,7 @@ function poll(){
   else if(mode==='standard'&&session.me&&(!Array.isArray(session.me.items)||session.me.items.some(id=>!lib.items[id]))&&!session.decisions.skill)
     hudNotice='背包资料待同步 · 采集中';
   if(!liveStatus.includes('收尾')&&!liveStatus.includes('报告'))liveStatus='接收中 · 转播有延迟';
+  if(updated&&!hudNotice&&s.tick===session.current?.tick)personal.observe(session);
   auto();push()
 }
 function place(){
@@ -497,14 +561,28 @@ async function command(cmd,x){
       players:[{slot:1,hero:x.hero,items:Array.isArray(x.bag)?x.bag.filter(i=>lib.items[i]).slice(0,15):[],levels:[null,null,null,null]}]}])
   }else if(cmd==='settings')configure(x);
   else if(cmd==='overlay')toggle();
-  else if(cmd==='vote'&&session.me&&store.settings.memory&&lib.items[x.id]&&[1,-1].includes(x.vote)){
+  else if(cmd==='vote'&&session.me&&store.settings.localLearning&&lib.items[x.id]&&[1,-1].includes(x.vote)){
+    if(session.source==='live'&&session.snapshot?.mode==='standard'){
+      const d=session.decisions.build;
+      if(!d?.routes.some(r=>r.steps[0]===x.id)||!personal.vote(session,{...x,runId:d.runId}))return false;
+      push();return true
+    }
+    if(!store.settings.memory)return false;
     const p=profileFor(store);
     p.events.push({hero:session.me.hero,mode:session.current.mode??'standard',id:x.id,vote:x.vote,at:Date.now()});
     p.events=p.events.filter(e=>Date.now()-e.at<90*86400000).slice(-300);persist();session.refresh()
-  }else if(cmd==='undo'){profileFor(store).events.pop();persist();session.refresh()}
+  }else if(cmd==='undo'){
+    const events=profileFor(store).events,profile=store.settings.profile;
+    const last=personal.call('recent',profile)?.[0];
+    if(last&&last.at>=(events.at(-1)?.at??0)){
+      if(!personal.call('undo',profile))return false
+    }else events.pop();
+    persist();session.refresh()
+  }
   else if(cmd==='erase'){
+    if(personal.clear(store.settings.profile)===null||personal.failed)return false;
     delete store.profiles[store.settings.profile];
-    for(const k of ['style','passive','execution','memory'])store.settings[k]=defaults()[k];
+    for(const k of ['style','passive','execution','memory','localLearning'])store.settings[k]=defaults()[k];
     persist();session.refresh()
   }else if(cmd==='key'){
     if(typeof x?.key!=='string'||!/^[!-~]{8,512}$/.test(x.key))throw Error();
@@ -558,6 +636,8 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
   if(!['graph','v2','legacy'].includes(store.settings.engine))store.settings.engine='graph';
   if(!['graph','v2','legacy'].includes(store.settings.autoEngine))store.settings.autoEngine='graph';
   if(migrateBudget(store))persist();
+  store.settings.localLearning??=!!store.settings.memory;
+  personal=new Personalization(local('preferences.sqlite'));
   audit=new Audit(local('agent.sqlite'));
   knowledge=new Service(local('knowledge'),()=>store.settings.publicSync,push);
   lib=knowledge.store.seed.lib;
@@ -567,6 +647,7 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
   },studio?'sample':'live',bind);
   trends=new Trends(local('item-stats.gz'),()=>store.settings.publicSync,push);
   session.trends=trends;
+  session.personal=personal;
   strategy=readStrategy(strategyFile());session.strategy=strategy.rules;
   agent=new Controller({session,audit,key:()=>secret,push,fork:(...args)=>utilityProcess.fork(...args),
     onAutoEnd:(code,info)=>schedule.ended(code,info),
@@ -578,7 +659,10 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
   knowledge.check();trends.update();
   setInterval(()=>trends.update(),3600000).unref();
   hud=windowFor('overlay.html',{frame:false,transparent:true,alwaysOnTop:true,focusable:false,skipTaskbar:true,resizable:false,hasShadow:false});
-  hud.setIgnoreMouseEvents(true);hud.setAlwaysOnTop(true,'screen-saver');place();
+  hud.setIgnoreMouseEvents(true);input.attach(hud,react,()=>screen.getCursorScreenPoint());hud.setAlwaysOnTop(true,'screen-saver');place();
+  const fromHud=e=>!hud.isDestroyed()&&e.sender===hud.webContents&&e.senderFrame===hud.webContents.mainFrame;
+  ipcMain.on('overlay-buttons',(e,data)=>{if(fromHud(e))input.layout(data)});
+  ipcMain.on('overlay-vote',(e,data)=>{if(fromHud(e)&&input.accept(data))react(data)});
   hud.webContents.once('did-finish-load',()=>{hud.webContents.send('overlay',{fonts:assets.fonts()});ready=true;push()});
   ipcMain.on('pick',pick);
   ipcMain.on('overlay-frame',(e,id)=>{
@@ -589,7 +673,7 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
   });
   ipcMain.handle('planner',async(e,cmd,x)=>{
     if(!win||win.isDestroyed()||e.sender!==win.webContents||e.senderFrame!==win.webContents.mainFrame||
-        e.senderFrame.url!==pathToFileURL(path.join(here,'index.html')).href)return false;
+        !sameLocalPage(e.senderFrame.url,path.join(here,'index.html')))return false;
     try{return await command(cmd,x)}catch{return false}
   });
   globalShortcut.register('Alt+Shift+B',toggle);
@@ -602,6 +686,6 @@ if(!app.requestSingleInstanceLock()){app.quit()}else{
   }
   setInterval(poll,650)
  });
- app.on('before-quit',()=>{quitting=true;trends?.stop();knowledge?.stop();clearTimeout(focusRetry);stop();focusWorker?.kill();tray?.destroy()});
+ app.on('before-quit',()=>{quitting=true;trends?.stop();knowledge?.stop();clearTimeout(focusRetry);stop();focusWorker?.kill();tray?.destroy();personal?.close()});
  app.on('will-quit',()=>globalShortcut.unregisterAll())
 }

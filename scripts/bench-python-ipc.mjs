@@ -1,12 +1,11 @@
-import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
 import {dir} from './release-path.mjs';
-import {join,resolve} from 'node:path';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {once} from 'node:events';
-const base=resolve(dir,'resources/app/backend');
+const {launch}=await import(pathToFileURL(resolve(dir,'resources/app/app/agent/launch.mjs')));
 const t=performance.now();
-const child=spawn(join(base,'planner.exe'),[],{cwd:base,windowsHide:true,
-  env:{SystemRoot:process.env.SystemRoot,TEMP:process.env.TEMP},stdio:['pipe','pipe','ignore']});
+const child=launch();
 const lines=createInterface({input:child.stdout});
 const timeout=setTimeout(()=>child.kill(),15000);
 async function receive(){return JSON.parse((await once(lines,'line'))[0])}

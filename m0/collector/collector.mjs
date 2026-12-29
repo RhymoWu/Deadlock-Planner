@@ -3,9 +3,12 @@ import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
 import {createInterface} from 'node:readline';
+import {GameLog} from './game-log.mjs';
+import {installation,installedVersion,watcherPath} from './install.mjs';
+import {runtimeEnv} from '../../app/agent/launch.mjs';
 import {exportMatch,write} from './timeline.mjs';
 import {catalogFiles,readCatalog,validVersion} from './catalog.mjs';
-import {Broadcast,pythonStream} from './broadcast.mjs';
+import {Broadcast,pythonStream,steamAccount} from './broadcast.mjs';
 import {report as broadcastReport} from './broadcast-report.mjs';
 
 const base='https://api.deadlock-api.com/v1/';
@@ -13,12 +16,6 @@ const here=path.dirname(fileURLToPath(import.meta.url));
 const root=path.dirname(here);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
 const valid=id=>/^[1-9]\d{6,10}$/.test(String(id));
-function installedVersion(game='R:/Steam/steamapps/common/Deadlock'){
-  try{
-    const info=fs.readFileSync(path.join(game,'game/citadel/steam.inf'),'utf8');
-    return Number(info.match(/ClientVersion=(\d+)/)?.[1])||null
-  }catch{return null}
-}
 const emptyCatalog=()=>({version:null,heroes:[],items:[]});
 const seconds=()=>Math.floor(Date.now()/1000);
 const allowed=['match_id','start_time','duration_s','match_mode','game_mode','game_mode_version','winning_team','objectives','mid_boss','match_pauses','bot_difficulty','damage_matrix','team_score'];
@@ -49,7 +46,19 @@ export class Collector{
     this.out=out;this.request=request;this.now=now;this.quiet=quiet;
     fs.mkdirSync(out,{recursive:true});
     this.queue=path.join(out,'pending.json');
-    try{this.jobs=fs.existsSync(this.queue)?read(this.queue):{}}catch{this.jobs={};this.note('queue_unreadable')}
+    this.jobs={};
+    try{
+      const saved=fs.existsSync(this.queue)?read(this.queue):{};
+      for(const [key,job] of Object.entries(saved)){
+        if(!Number.isFinite(job?.due)||!Number.isFinite(job.until))continue;
+        if(job.id!=null){
+          if(!valid(job.id)||key!=='m'+job.id)continue;
+          job.id=String(job.id);
+          if(!Number.isSafeInteger(job.tries)||job.tries<0)job.tries=0
+        }else if(!Number.isSafeInteger(job.start)||key!=='w'+job.start)continue;
+        this.jobs[key]=job
+      }
+    }catch{this.note('queue_unreadable')}
     this.catalogJobs=new Map();this.retryCatalog=new Map();
     this.owner=null;this.running=false;this.version=0;this.nextLive=0;
   }
@@ -61,7 +70,7 @@ export class Collector{
   }
   signal(s){
     if(s.type==='local'){
-      this.owner=Number(s.value)||null;
+      this.owner=steamAccount(s.value);this.nextLive=0;
       this.note('local_filter',{available:!!this.owner});
       return
     }
@@ -149,11 +158,14 @@ export class Collector{
     }
   }
   async discoverWindow(job){
+    const owner=this.owner;
+    if(!owner)return;
     const params=new URLSearchParams({min_unix_timestamp:job.start-210,max_unix_timestamp:job.start+210,
       match_mode:'coop_bot,private_lobby,ranked,unranked',game_mode:'normal,street_brawl',
       include_info:'true',include_player_info:'true',limit:'1000'});
     const rows=await this.request('matches/metadata?'+params);
-    const mine=rows.filter(x=>x.players?.some(p=>Number(p.account_id)===this.owner));
+    if(owner!==this.owner)return;
+    const mine=rows.filter(x=>x.players?.some(p=>Number(p.account_id)===owner));
     this.note('index',{rows:rows.length,matched:mine.length,atLimit:rows.length>=1000});
     for(const m of mine)this.add(m.match_id,'index',job.version);
     if(mine.length===1&&this.running&&this.broadcast?.start===job.start&&!this.broadcast.ctrl&&
@@ -228,7 +240,7 @@ export async function main(args){
   const id=opt('--match'),manual=opt('--live-id'),v=Number(opt('--version'))||null;
   if(['--match','--live-id'].some(k=>args.includes(k)&&!valid(opt(k))) || (id&&manual))throw Error('请输入一个有效的比赛号');
   if(id){
-    const version=v||installedVersion(opt('--game'));
+    const version=v||installedVersion(opt('--game')||installation().game);
     if(!v)console.warn('历史版本未指定，按本机资料尝试解析。可用 --version 指定历史版本。');
     if(!await collector.pull(id,version,true))throw Error('Not finalized. Partial snapshot only.');
     return;
@@ -241,7 +253,7 @@ export async function main(args){
   if(opt('--seconds'))setTimeout(()=>process.exit(0),Number(opt('--seconds'))*1000).unref();
   if(manual){
     if(fs.existsSync(path.join(out,manual,'done.json')))throw Error('本场已有赛后报告');
-    const version=v||installedVersion(opt('--game'));
+    const version=v||installedVersion(opt('--game')||installation().game);
     collector.startManual(manual,version);
     // No local game signals. Stop after metadata becomes available and the relay drains.
     let busy=false;
@@ -257,17 +269,17 @@ export async function main(args){
     },300000);
     return;
   }
-  const flags=['-NoProfile','-NonInteractive','-File',path.join(here,'signals.ps1')];
-  if(opt('--game'))flags.push('-GamePath',opt('--game'));
-  const worker=spawn('powershell.exe',flags,{windowsHide:true,stdio:['ignore','pipe','inherit'],
-    env:{...process.env,PLANNER_WATCH_PID:String(process.pid)}});
+  const flags=['signals',String(process.pid)];
+  if(opt('--game'))flags.push(path.resolve(opt('--game')));
+  const worker=spawn(watcherPath(),flags,{env:runtimeEnv(),windowsHide:true,stdio:['ignore','pipe','inherit']});
+  let log;
+  worker.on('error',()=>{collector.note('warning',{code:'watcher_failed'});process.exitCode=1;clearInterval(timer)});
   console.log('Deadlock API 直播与赛后采集。赛后保留至少 3 分钟并等待已保存，按 Ctrl+C 停止。',out);
   const input=createInterface({input:worker.stdout});
   let launch=args.includes('--launch-game') && !!collector?.broadcast;
-  input.on('line',line=>{
-    let s;
-    try{s=JSON.parse(line)}catch{console.error('观察信号异常');return}
+  function handle(s){
     if(s.type==='warning'&&s.code==='already_running'){
+      collector.note('warning',{code:s.code});
       console.error('局内采集已经运行。切换模式请先关闭原采集窗口。');
       return;
     }
@@ -276,13 +288,28 @@ export async function main(args){
       launch=false;
       if(s.running) console.warn('游戏已运行，若没有新日志请退出游戏后重新用此脚本启动。');
       else {
-        const steam=spawn(path.join(opt('--steam')||'R:\\Steam','steam.exe'),['-applaunch','1422450','-condebug'],{stdio:'ignore',detached:true});
-        steam.on('error',()=>console.error('Steam 启动失败，请检查 Steam 路径。'));
-        steam.unref();
+        const steamPath=opt('--steam')||installation().steam;
+        if(!steamPath)collector.note('warning',{code:'steam_missing'});
+        else{
+          const steam=spawn(path.join(steamPath,'steam.exe'),['-applaunch','1422450','-condebug'],{stdio:'ignore',detached:true});
+          steam.on('error',()=>collector.note('warning',{code:'steam_missing'}));
+          steam.unref();
+        }
       }
     }
     try{collector?.broadcast?.signal(s)}catch(e){console.error('直播记录失败',e.code??e.name)}
     try{collector.signal(s)}catch(e){console.error('接口监听异常',e.code??e.name)}
+  }
+  input.on('line',line=>{
+    let s;
+    try{s=JSON.parse(line)}catch{return}
+    if(s.type==='client'){
+      if(log?.start)handle({type:'end',start:log.start});
+      log=new GameLog(s.game);
+      handle({type:'game',running:!!s.game.pid,version:log.version})
+    }else if(s.type==='tick'){
+      for(const event of log?.tick()??[])handle(event)
+    }else if(s.type==='local'||s.type==='warning')handle(s)
   });
   let busy=false;
   const timer=collector&&setInterval(async()=>{

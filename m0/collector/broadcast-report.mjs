@@ -66,7 +66,7 @@ export function report(dir){
   return data;
 }
 export function showStatus(requested){
-  const out=path.join(root,'matches');
+  const out=process.env.PLANNER_MATCH_DIR||path.join(root,'matches');
   const events=!fs.existsSync(path.join(out,'probe.jsonl'))?[]:fs.readFileSync(path.join(out,'probe.jsonl'),'utf8').trim().split('\n').filter(l=>l.includes('"type":"broadcast_')).map(JSON.parse);
   const last=events.at(-1);
   const id=requested||last?.id;

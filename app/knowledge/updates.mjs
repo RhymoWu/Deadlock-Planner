@@ -9,7 +9,7 @@ import {gameRoot} from '../game-assets.mjs';
 export function client(){
   try{
     const text=fs.readFileSync(path.join(gameRoot,'steam.inf'),'utf8');
-    return {version:Number(text.match(/ClientVersion=(\d+)/)?.[1])||null,revision:text.match(/SourceRevision=(\d+)/)?.[1]??null}
+    return {version:Number(text.match(/ClientVersion\s*=\s*(\d+)/i)?.[1])||null,revision:text.match(/SourceRevision\s*=\s*(\d+)/i)?.[1]??null}
   }catch{return {version:null}}
 }
 async function get(url,json=true){

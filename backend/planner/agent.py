@@ -130,6 +130,34 @@ class Task:
             return dict(draft=draft, issue=self.shop.validate(self.ctx, draft, ev))
         raise ValueError("INVALID_TOOL")
 
+    def adapt(self, s):
+        """Bind soft priors and the player's fixed choices to this turn's legal keys."""
+        data = orjson.loads(self.messages[1]["content"])
+        items = data["items"]
+        learned = (data.get("preferences") or {}).get("learned") or {}
+        prior = {key: score * confidence for key, score, confidence in learned.get("items", [])}
+        replacement = data.get("replacement") or {}
+        keep = replacement.get("keep", [])
+        if self.ctx.get("feedback"):
+            check(
+                len(keep) == len(set(keep))
+                and set(keep) <= {row[0] for row in items}
+                and replacement.get("add") == data["count"] - len(keep),
+                "STALE_STATE",
+            )
+        # Stable ordering keeps equal alternatives in catalog order. Never
+        # renumber evidence, drop candidates, or turn a prior into a weight.
+        items.sort(key=lambda row: (row[0] not in keep, -prior.get(row[0], 0)))
+        self.messages[1] = dict(role="user", content=json(data))
+        self.emit(
+            "plan.adapted",
+            retained=len(keep),
+            additions=replacement.get("add", 0),
+            itemHints=len(prior),
+            skillHints=len(learned.get("skills", [])),
+        )
+        return dict(step="model")
+
     def model(self, s):
         self.fresh()
         n = s["number"] + 1
@@ -313,14 +341,15 @@ class Task:
         self.nodes.append(name)
         if not self.local:
             self.emit("graph.node", node=name, round=s["number"] + (name == "model"))
-        return getattr(self, name)(s) if name in ("model", "repair", "resume") else self.perform(s)
+        return getattr(self, name)(s) if name in ("adapt", "model", "repair", "resume") else self.perform(s)
 
     def run(self, graph):
         config = {
             "configurable": {"thread_id": self.req.runId, "task": self},
             "recursion_limit": self.req.cap["rounds"] * 4 + 3 * self.req.cap["tools"] + 3,
         }
-        state = graph.invoke(dict(step="model", number=0), config)
+        personalize = self.live and (self.ctx.get("feedback") or (self.ctx.get("memory") or {}).get("learned"))
+        state = graph.invoke(dict(step="adapt" if personalize else "model", number=0), config)
         while state.get("__interrupt__"):
             self.fresh()
             check(not self.local, "INVALID_TASK")
@@ -351,8 +380,8 @@ def build(manual=False):
 
         return dispatch
 
-    g.add_edge(START, "model")
-    nodes = ["model", "tools", "validate", "repair", "submit"]
+    g.add_conditional_edges(START, lambda s: s["step"])
+    nodes = ["adapt", "model", "tools", "validate", "repair", "submit"]
     if manual:
         nodes += ["prepareQuestion", "resume"]
         g.add_node("wait", lambda state: dict(answer=interrupt(state["pending"])))

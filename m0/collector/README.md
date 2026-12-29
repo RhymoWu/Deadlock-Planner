@@ -22,7 +22,7 @@ node m0/collector/collector.mjs
 
 |阶段|数据来源及处理|
 |---|---|
-|定位|自动模式从新增的 console.log 票据提取比赛号，读取 reconnect.dat 的修改时间标记起止、steam.inf 确定版本。本机 Steam 账号仅在内存中比对归属。不上传账号、票据、日志或截图。游戏写出的日志可能含私人信息，不要直接分享。默认路径 R:\Steam 和 R:\Steam\steamapps\common\Deadlock，可用 --steam、--game 覆盖。|
+|定位|自动模式从新增的 console.log 票据提取比赛号，读取 reconnect.dat 的修改时间标记起止、steam.inf 确定版本。本机 Steam 账号仅在内存中比对归属。不上传账号、票据、日志或截图。游戏写出的日志可能含私人信息，不要直接分享。自动模式按运行中的游戏进程定位日志，启动及手动模式通过注册表和 Steam 游戏库发现安装目录。可用 --steam 指定 Steam 目录，--game 限定 Deadlock 根目录。|
 |找不到比赛号|连接期间查询 matches/active，在本地匹配账号和开始时间。公开列表覆盖有限。未找到则记录 broadcast_no_id，尝试按赛后时间窗补全。不能把任意一场公开赛当作本局。|
 |直播|GET /v1/matches/demo/live/query，分别订阅 CCitadelPlayerController 和 CCitadelGameRulesProxy。玩家数据按 tick 处理，变化时写入，约每 2～3 秒更新汇总。仅解码槽位 1～12。已验证标准模式。|
 |时钟|以广播时钟锚点、暂停标志和每秒 64 tick 估算广播游戏时间。锚点缺失或超过 20 秒时留空。纯 API 模式没有本地独立时钟，localSec 和 delaySec 为空。历史报告中的 37 秒是旧局实测，不能当作当前延迟。|

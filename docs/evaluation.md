@@ -6,6 +6,22 @@
 
 [对照方法与结果](v3-comparison.md) · [推荐链路验收](migration.md)
 
+## 3.0-alpha.1 反馈与个人记忆回归
+
+使用内置样例、临时本地档案和模拟模型，不发送对局。下列命令在 Windows x64 源码目录执行，发行包测试需先执行 `npm run pack`。
+
+```powershell
+node --test tests/long-memory.test.mjs tests/personal-feedback.test.mjs tests/overlay-input.test.mjs tests/local-page.test.mjs
+node scripts/agent-ui-test.mjs --pack
+node node_modules/electron/cli.js scripts/sim-game.mjs --pack --quiet-windows --prewarm --feedback
+node node_modules/electron/cli.js scripts/sim-game.mjs --pack --quiet-windows --prewarm
+node node_modules/electron/cli.js scripts/sim-game.mjs --pack --quiet-windows --bench-auto --check-fallback
+```
+
+反馈测试先检查系统光标隐藏时无法投票，然后验证点赞不额外请求模型，踩第三件时前两件保留，末位替换，三件的推荐度从 62%、22%、16% 更新为 37%、32%、31%。测试另行模拟模型漏掉保留装备。Python 和 JavaScript 执行路径均拒绝首次提交，校验第二份方案后才发布。
+
+记忆测试覆盖同局重连、防重复结算、档案隔离、时间衰减、按英雄与阶段召回，以及关闭摘要外发。历史建议离线复核中，220 条记录有 219 条可比较，两个执行器的结果一致，另 1 条缺少完整回放。固定检索集包含 30 个正例、3 个拒答例，混合检索 Recall@5 为 30/30，MRR 为 0.957，3 个拒答例都正确拒答。这些指标衡量检索和执行一致性，不能推断实战胜率或付费模型延迟。
+
 ## 保留的 JavaScript 出装评测与 LangSmith 导出
 
 本页的配对任务评测手动出装。局内推荐的对照数据请看[自动推荐性能和故障测试](auto-performance.md)。

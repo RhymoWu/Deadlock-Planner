@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import {runtimeEnv} from './launch.mjs';
 import {context,forbidsActive,redact} from './policy.mjs';
 import {currentTask,commitValidated} from './commit.mjs';
 import {applyClarification} from './clarification.mjs';
@@ -17,7 +18,7 @@ export class Controller {
   }
   spawnWorker(){
     return this.fork(fileURLToPath(new URL('./worker.mjs',import.meta.url)),[],{
-      env:{SystemRoot:process.env.SystemRoot??'C:\\Windows',TEMP:process.env.TEMP??''}
+      env:runtimeEnv()
     })
   }
   warmAuto(){

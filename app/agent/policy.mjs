@@ -41,12 +41,18 @@ export function context(session,task,question,source='user',secret=''){
     if(!allowedIds&&s.version!==lib.version&&!(session.allowNewer===true&&Number.isSafeInteger(s.version)&&s.version>lib.version))throw Error('VERSION_MISMATCH')
   }
   const runId=randomUUID(),settings=store.settings;
+  const feedback=coach&&session.feedback;
+  if(feedback)allowedIds=(allowedIds??Object.values(lib.items).map(i=>i.id)).filter(id=>!feedback.skip.includes(id));
   const players=personal?s.players.map(({slot,hero,team,items,eventItems,levels,level,kills,deaths,assists,net,damage})=>
     ({slot,hero,team,items,eventItems,levels,level,kills,deaths,assists,net,damage})):[];
   const draft=personal&&s.draft?{cards:s.draft.cards,round:s.draft.round,dealId:String(s.draft.deal)}:null;
   const {style,execution,passive}=settings;
   const memory=personal&&settings.memory?{style,execution,passive,votes:profileFor(store).events.filter(e=>
     e.hero===me.hero&&e.mode===s.mode&&Date.now()-e.at<90*86400000).slice(-5)}:null;
+  if(coach&&memory){
+    const learned=session.personal?.recall(session,allowedIds);
+    if(learned)memory.learned=learned
+  }
   const standard=['recommend','skill'].includes(task);
   const strategy=standard?forHero(session.strategy,me.hero,x=>redact(secret?x.replaceAll(secret,'[已隐藏]'):x)):null;
   const last=session.lastPlan;
@@ -59,6 +65,7 @@ export function context(session,task,question,source='user',secret=''){
     gameSec:personal?s.sec:null,phase:personal?phase(s.sec):null,players,me:players.find(p=>p.slot===me?.slot),draft,memory,
     ap:personal?s.ap??null:null,covered:personal?s.covered:null,
     cases:personal?session.intel.cases.map(({id,title})=>({id,title,confirmed:session.intel.threats.some(t=>t.id===id)})):[]};
+  if(feedback)input.feedback=feedback;
   if(standard)input.trends=trendContext(session.trends?.data,lib,input,session.focusEnemy);
   return structuredClone({...input,runId,source,sessionEpoch:session.epoch,stateRevision:session.revision,tick:personal?s.tick:null,
     receivedAt:personal?s.at:null,inputDigest:digest(input),expiresAt:Math.min(Date.now()+limits(task).ms,personal?session.limit():Infinity)})
@@ -86,6 +93,11 @@ export function validatePlan(lib,ctx,d,evidence){
     const skill=d.kind==='skill'?d:d.skill;
     if(!oneSentence(d.reason))return 'ONE_SENTENCE';
     if(input.count&&(d.routes.length!==input.count||d.routes.some(r=>r.steps.length!==1)))return 'INVALID_RANKING';
+    if(ctx.feedback&&input.count){
+      const ids=d.routes.map(r=>r.steps[0]);
+      if(ctx.feedback.skip.some(id=>ids.includes(id))||
+         input.replacement.keep.some(k=>!ids.includes(trusted.get(k).itemId)))return 'KEEP_CANDIDATES'
+    }
     if(input.skillSlots.length?!input.skillSlots.includes(skill?.slot):!!skill)return 'INVALID_SKILL';
     if(skill){
       if(skill.action!=='direction'||skill.reason!==d.reason)return 'INVALID_SKILL';

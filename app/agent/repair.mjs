@@ -38,6 +38,7 @@ const hints={
  EXPLAIN_COUNTER:'写出该装的实际作用，例如降射速、减疗或缴械。',
  TOO_MUCH_UTILITY:'功能装超过 utilityLimit，替换备选为英雄输出装，避免重复辅助。',
  NEED_DAMAGE_OPTION:'必须包含至少一件常规输出装，以便继续发育。',
+ KEEP_CANDIDATES:'必须包含 replacement.keep 的所有装备键，只补空位，然后重新比较全部候选。',
  PROTECT_CORE:'输出需要先做核心装，请改用其他非辅助装备。',
  INVALID_ARGS:'按参数定义重填，检查类型、必填字段、数量和长度，删除额外字段及空值。',
  USE_ITEM_KEYS:'只用本轮 items 首列的 i 引用键，不用数字序号。查询整表时省略 itemKeys。',
@@ -164,7 +165,7 @@ export function slotRepair(spec,call,code,live){
 
 // A ranking or evidence error can require changing the entire proposal.
 // Keep all candidates and returned evidence, but never replay a stack of failed calls.
-export function retryPlan(base,spec,call,code,result){
+export function retryPlan(base,spec,call,code,result,live){
   const previous={};
   try{
     const raw=JSON.parse(call.function.arguments);
@@ -176,5 +177,9 @@ export function retryPlan(base,spec,call,code,result){
   const retry={code,fix:result.data?.correction??result.error?.message??correction(code),previous,
     instruction:'上次方案未通过。按错误提示单独调用 validate_plan，重交完整方案。加点和灌注分别填写。上次参数仅供参考。'};
   const input=JSON.parse(base[1].content);
+  if(code==='NEED_DAMAGE_OPTION'&&live?.damageKeys?.length){
+    retry.requireAny=live.damageKeys;
+    retry.instruction='上次三件都不是输出装，至少将一件换成 requireAny 列表中的键。重做比较并调用 validate_plan，不能原样重试。'
+  }
   return [base[0],{role:'user',content:JSON.stringify({...input,retry})},...base.slice(2)]
 }

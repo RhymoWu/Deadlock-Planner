@@ -44,6 +44,7 @@ export async function evaluate(args, env = process.env) {
       'app/agent/live.mjs', 'app/agent/skill-upgrade.mjs', 'app/agent/lookup-context.mjs',
       'app/agent/effect-claims.mjs', 'app/agent/coach-guidance.mjs', 'app/agent/battle.mjs',
       'app/agent/panel.mjs', 'app/agent/controller.mjs', 'app/agent/auto-graph.mjs',
+      'app/session.mjs', 'app/agent/long-memory.mjs', 'app/agent/personalization.mjs', 'app/agent/roles.mjs',
       'tests/agent/phase1.mjs', 'eval-engine.mjs', 'eval-metrics.mjs',
       'tests/agent/fixtures/phase1.json', 'tests/agent/fixtures/retrieval.json', 'package-lock.json']
       .map(file => [file, fingerprint(file)])),

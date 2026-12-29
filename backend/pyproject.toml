@@ -1,6 +1,6 @@
 [project]
 name = "deadlock-planner"
-version = "3.0.0a0"
+version = "3.0.0a1"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "langgraph>=1.0,<2", "pydantic>=2.10,<3", "httpx>=0.28,<1",

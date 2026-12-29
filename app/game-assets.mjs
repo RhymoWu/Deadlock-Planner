@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {installation,localPath} from '../m0/collector/install.mjs';
 const files=JSON.parse(fs.readFileSync(new URL('icons.json',import.meta.url)));
-export const gameRoot='R:/Steam/steamapps/common/Deadlock/game/citadel';
+const installed=installation().game;
+export let gameRoot=installed?path.join(installed,'game','citadel'):null;
 const wanted=new Set(Object.values(files));
 function index(root){
   const b=fs.readFileSync(path.join(root,'pak01_dir.vpk'));
@@ -60,21 +62,36 @@ function texture(src){
 export class GameAssets{
   cache=new Map();
   constructor(root=gameRoot){this.root=root}
+  useGame(folder){
+    if(!localPath(folder))return false;
+    const next=path.join(folder,'game','citadel');
+    if(next===this.root)return false;
+    gameRoot=this.root=next;this.cache.clear();this.entries=null;this.retryAt=0;return true
+  }
   fonts(){
     return ['notosanssc-bold.ttf'].map(f=>{
       try{return fs.readFileSync(path.join(this.root,'panorama/fonts',f))}catch{return null}
     })
   }
   icon(id){
+    if(!this.root)return null;
     if(this.cache.has(id))return this.cache.get(id);
-    this.entries??=index(this.root);
+    // Missing, locked or updating game files should leave text advice usable.
+    // Do not re-read a broken directory for every icon on every HUD update.
+    if(!this.entries){
+      if(this.retryAt>Date.now())return null;
+      try{this.entries=index(this.root)}
+      catch{this.retryAt=Date.now()+5000;return null}
+    }
     const rec=this.entries.get(files[id]);
     if(!rec||rec.size>2000000)return null;
-    const fd=fs.openSync(path.join(this.root,'pak01_'+String(rec.chunk).padStart(3,'0')+'.vpk'),'r');
+    let fd;
     try{
+      fd=fs.openSync(path.join(this.root,'pak01_'+String(rec.chunk).padStart(3,'0')+'.vpk'),'r');
       const b=Buffer.alloc(rec.size);
       if(fs.readSync(fd,b,0,b.length,rec.pos)!==rec.size)return null;
       const icon=texture(b);this.cache.set(id,icon);return icon
-    }finally{fs.closeSync(fd)}
+    }catch{return null}
+    finally{if(fd!==undefined)fs.closeSync(fd)}
   }
 }

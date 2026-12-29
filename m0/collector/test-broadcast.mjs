@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {Broadcast,clockAt,player} from './broadcast.mjs';
 import {summarize} from './broadcast-report.mjs';
-import {snapshot} from './api-state.mjs';
+import {catalogFor,snapshot} from './api-state.mjs';
 
 const anchor={ref:64,tick:128,paused:false,clock:100};
 assert.equal(clockAt(anchor,192),102);
@@ -23,12 +23,25 @@ assert(!('api_account_id' in extended));
 assert.equal(snapshot({players:[extended]}).teams[2].totalNet,null);
 assert.equal(snapshot({players:Array.from({length:6},(_,i)=>({...extended,slot:i+1}))}).teams[2].totalNet,1926);
 const root=fileURLToPath(new URL('..',import.meta.url));
-const history=JSON.parse(fs.readFileSync(path.join(root,'matches/123456789/broadcast-latest.json'),'utf8'));
-const expected=JSON.parse(fs.readFileSync(path.join(root,'matches/123456789/timeline.json'),'utf8'));
+// Exercise all four skill tiers without requiring a private match archive.
+// Keep the additional reference comparison when a recording is supplied.
+const sample=process.env.PLANNER_TEST_MATCH||'123456789';
+assert.match(sample,/^[1-9]\d{6,10}$/);
+const archive=path.join(process.env.PLANNER_MATCH_DIR||path.join(root,'matches'),sample);
+const skills=catalogFor(6916).signatures.get(3);
+const history={version:6916,players:Array.from({length:12},(_,i)=>({
+  hero:3,slot:i+1,skills:skills.slice().reverse(),upgrades:[983040,458752,196608,65536]
+}))};
 const replay=snapshot(history);
 assert.equal(Object.keys(replay.players).length,12);
-for(const p of expected.players)assert.deepEqual(replay.players[p.slot].levels,p.levels);
+for(const p of Object.values(replay.players))assert.deepEqual(p.levels,[0,1,2,3]);
 assert(snapshot({...history,version:999999}).players[1].levels.every(i=>i===null));
+if(process.env.PLANNER_TEST_MATCH||fs.existsSync(path.join(archive,'broadcast-latest.json'))){
+  const recorded=snapshot(JSON.parse(fs.readFileSync(path.join(archive,'broadcast-latest.json'),'utf8')));
+  const expected=JSON.parse(fs.readFileSync(path.join(archive,'timeline.json'),'utf8'));
+  assert.equal(Object.keys(recorded.players).length,12);
+  for(const p of expected.players)assert.deepEqual(recorded.players[p.slot].levels,p.levels)
+}
 
 const out=fs.mkdtempSync(path.join(root,'planner-offline-'));
 const id='123456789',dir=path.join(out,id),events=[];

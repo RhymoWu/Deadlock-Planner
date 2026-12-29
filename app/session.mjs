@@ -1,5 +1,5 @@
 import {scenarios,delta} from './frames.mjs';
-export const defaults=()=>({profile:1,memory:false,passive:false,style:'none',execution:'normal',engine:'graph',autoEngine:'graph',
+export const defaults=()=>({profile:1,localLearning:true,memory:false,passive:false,style:'none',execution:'normal',engine:'graph',autoEngine:'graph',
   provider:'deepseek',calls:480,tokens:1920000,agentConsent:false,publicSync:false,auto:false});
 export function migrateBudget(store){
   if(store.budgetRevision>=2)return false;
@@ -28,7 +28,31 @@ export class Session {
     this.change(source)
   }
   revoke(){
+    this.feedback=null;this.autoBuild=null;this.likes=new Set();
     this.revision++;this.decisions={};this.onChange()
+  }
+  canReact(runId){
+    const d=this.decisions.build;
+    return this.source==='live'&&this.snapshot?.mode==='standard'&&this.store.settings.auto&&
+      this.store.settings.agentConsent&&this.fresh()&&!!d&&d.expiresAt>Date.now()&&
+      d.runId===runId&&this.autoBuild===runId&&d.stateRevision===this.revision
+  }
+  react({runId,id,vote}){
+    if(!this.canReact(runId)||![1,-1].includes(vote))return false;
+    const ids=this.decisions.build.routes.map(r=>r.steps[0]);
+    if(!ids.includes(id))return false;
+    if(vote===1){
+      if(this.likes.has(id))return false;
+      this.likes.add(id);return true
+    }
+    const keep=ids.filter(i=>i!==id),skip=[...(this.feedback?.skip??[]),id];
+    const likes=new Set(keep.filter(i=>this.likes.has(i)));
+    // Revoke the signed plan before any new model call. Only the current
+    // recommendation chain carries this exclusion across repeated clicks.
+    this.lastPlan=null;
+    this.revoke();
+    this.likes=likes;this.feedback={keep,skip};
+    return true
   }
   change(source,frames,id){
     this.focusEnemy=null;this.lastPlan=null;this.source=source;this.id=id??source;this.manualAdvice=false;this.epoch++;this.goal='';this.noActive=false;
@@ -111,6 +135,7 @@ export class Session {
       expiresAt:Math.min(now+90000,this.limit()),referenceVersion:ctx.clientVersion!==this.lib.version?this.lib.version:null};
     audit(result);
     if(result.kind==='build'){
+      this.autoBuild=ctx.coach?ctx.runId:null;
       this.lastPlan={epoch:this.epoch,hero:this.me.hero,slot:this.slot,knowledgeId:this.lib.knowledgeId,version:ctx.clientVersion,
         sec:ctx.gameSec,items:result.routes.map(r=>r.steps[0]),skill:result.skill?.slot}
     }
@@ -128,6 +153,7 @@ export class Session {
     if(this.overrides.at&&this.current&&(this.overrides.ap!=null&&Date.now()-this.overrides.at>=15000||Date.now()-this.overrides.at>=90000)){this.refresh();return true}
     let changed=false;
     for(const [k,d] of Object.entries(this.decisions))if(d.expiresAt<=Date.now()||!this.fresh()){
+      if(k==='build'){this.feedback=null;this.autoBuild=null;this.likes.clear()}
       delete this.decisions[k];changed=true
     }
     return changed

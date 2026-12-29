@@ -35,6 +35,7 @@ try{
   };
   const tab=k=>page.locator('nav [data-val="'+k+'"]').click();
   await page.waitForSelector('#question');
+  assert.ok((await cmd('init')).state,'renderer should pass the installed path check');
   await page.waitForSelector('.statsRow');
   assert.equal(await page.locator('.investments progress').count(),3);
   assert.equal(await page.evaluate(()=>getComputedStyle(document.body,'::after').opacity),'0.05');
@@ -56,6 +57,10 @@ try{
   await tab(5);
   await page.mouse.move(20,106);
   await page.screenshot({timeout:20000,path:'.work/planner-settings.png',fullPage:true,scale:'css'});
+  await page.check('[data-setting="memory"]');
+  await waitState(s=>s.settings.localLearning&&s.settings.memory);
+  await page.uncheck('[data-setting="localLearning"]');
+  await waitState(s=>!s.settings.localLearning&&!s.settings.memory);
   await page.selectOption('[data-setting="autoEngine"]','legacy');
   assert.equal((await waitState(s=>s.settings.autoEngine==='legacy')).settings.engine,'graph');
   await page.selectOption('[data-setting="autoEngine"]','graph');

@@ -2,13 +2,14 @@ import {existingProfile} from '../app/agent/profile-path.mjs';
 // Offline test only. Reuse the archived Beta 7 picks and simulate comparisons and copy.
 import fs from 'node:fs';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {dir} from '../scripts/release-path.mjs';
 const match=process.env.PLANNER_TEST_MATCH;
 if(!/^[1-9]\d{6,10}$/.test(match??''))throw Error('Set PLANNER_TEST_MATCH for your local archive');
-const source=path.join(existingProfile(process.env.APPDATA),'matches',match);
+const source=path.join(process.env.PLANNER_MATCH_DIR||path.join(existingProfile(process.env.APPDATA),'matches'),match);
 const base=process.argv.includes('--pack')?dir+'/resources/app/':'';
-const load=p=>import(new URL('../'+base+'app/'+p+'.mjs',import.meta.url));
+const load=p=>import(pathToFileURL(path.resolve(base,'app',p+'.mjs')));
 const {Session,defaults}=await load('session'),{replay}=await load('frames'),{readSeed}=await load('knowledge/store');
 const {context}=await load('agent/policy'),{panel}=await load('agent/panel'),{run}=await load('agent/runtime');
 const {Trends}=await load('knowledge/trends');

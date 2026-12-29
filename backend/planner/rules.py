@@ -157,6 +157,13 @@ class Shop:
                 )
                 route["imbueTarget"] = slot
             routes.append(route)
+        if feedback := ctx.get("feedback"):
+            selected = {r["steps"][0] for r in routes}
+            legal = {hit.get("itemId") for k, hit in evidence.items() if re.fullmatch("i[0-9]+", k)}
+            check(
+                selected.isdisjoint(feedback["skip"]) and set(feedback["keep"]) & legal <= selected,
+                "KEEP_CANDIDATES",
+            )
         common = dict(
             reason=reason, limitations=["余额、抵扣和技能点以游戏为准"], replanOn=["装备或技能变化"]
         )

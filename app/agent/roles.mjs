@@ -14,7 +14,7 @@ const sacrifice=new Set(['缴械魔咒','天谴圣物',...protection]);
 
 export const utility=i=>protection.has(i.name)||lockdown.has(i.name);
 const expensive=i=>sacrifice.has(i.name)||lockdown.has(i.name)&&i.tier>=3;
-const offensive=i=>i&&i.type!=='vitality'&&!utility(i)&&i.name!=='元灵压制';
+export const offensive=i=>i&&i.type!=='vitality'&&!utility(i)&&i.name!=='元灵压制';
 export function development(lib,ctx){
   const bag=ctx.me.items.map(id=>lib.items[id]).filter(Boolean);
   const funds=investment(lib,bag.filter(offensive).map(i=>i.id));

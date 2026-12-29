@@ -33,7 +33,7 @@ def main():
 
     seed = kb = Knowledge()
     auto = build()
-    send(ready=True, version="3.0-alpha.0")
+    send(ready=True, version="3.0-alpha.1")
     while True:
         message = read()
         if message.get("ping") is True:

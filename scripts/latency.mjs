@@ -163,7 +163,8 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const json=file=>JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
   const lines=file=>fs.existsSync(file)?fs.readFileSync(file,'utf8').split('\n').slice(0,-1).filter(Boolean).map(JSON.parse):[];
   const latest=json('broadcast-latest.json');
-  const log='R:/Steam/steamapps/common/Deadlock/game/citadel/console.log';
+  const {gameRoot}=await import('../app/game-assets.mjs');
+  const log=gameRoot&&path.join(gameRoot,'console.log');
   const origin=fs.existsSync(log)?anchors(fs.readFileSync(log,'utf8'),latest.session,Date.now()):null;
   const post=fs.existsSync(path.join(dir,'timeline.json'))?json('timeline.json').players.find(p=>p.slot===latest.selfSlot&&p.heroId===latest.players[latest.selfSlot]?.hero)?.events:[];
   const rows=lines(path.join(dir,'broadcast.jsonl'));

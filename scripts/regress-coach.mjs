@@ -3,10 +3,11 @@ import {existingProfile} from '../app/agent/profile-path.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {dir} from './release-path.mjs';
 const prefix=process.argv.includes('--pack')?dir+'/resources/app/':'';
-const load=name=>import(new URL('../'+prefix+'app/'+name+'.mjs',import.meta.url));
-const root=process.env.PLANNER_MATCH_DIR=path.join(existingProfile(process.env.APPDATA),'matches');
+const load=name=>import(pathToFileURL(path.resolve(prefix,'app',name+'.mjs')));
+const root=process.env.PLANNER_MATCH_DIR||=path.join(existingProfile(process.env.APPDATA),'matches');
 const {unpackTrends}=await load('knowledge/trends');
 const {readSeed}=await load('knowledge/store'),pack=readSeed(),{lib}=pack;
 const {Session,defaults}=await load('session'),{replay}=await load('frames');
@@ -22,7 +23,8 @@ const latest=files[0],completed=files.find(f=>{
  // A completed Street Brawl has no standard build recommendations to validate.
  return JSON.parse(fs.readFileSync(roster,'utf8')).game_mode!==4&&JSON.parse(fs.readFileSync(f,'utf8')).mode!=='draft'
 });
-const log=fs.readFileSync(path.join(gameRoot,'console.log'),'utf8');
+let log='';
+try{if(gameRoot)log=fs.readFileSync(path.join(gameRoot,'console.log'),'utf8')}catch{/* Archive replay works without a local game log. */}
 const ticket=[...log.matchAll(/Received Steam datagram ticket .*?\bmatch_?id\s*[:=]\s*([1-9]\d{6,10})\b/g)].at(-1);
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 for(const file of new Set([latest,completed].filter(Boolean))){

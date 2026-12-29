@@ -19,12 +19,23 @@ globalShortcut.register=(key,cb)=>{hotkeys[key]=cb;return true};
 const spawn=child.spawn;
 let focusArgs;
 child.spawn=(cmd,...args)=>{
- if(cmd!=='powershell.exe')return spawn(cmd,...args);
+ if(path.basename(cmd)!=='PlannerWatch.exe'||args[0][0]!=='focus')return spawn(cmd,...args);
  focusArgs=args[0];return watcher
 };
 syncBuiltinESMExports();
 const fork=utilityProcess.fork.bind(utilityProcess);
-utilityProcess.fork=(file,...args)=>path.basename(file)==='worker.mjs'&&path.basename(path.dirname(file))==='agent'?fork(file,...args):relay;
+const coldFallback=process.argv.includes('--check-fallback');
+const warmed=Promise.withResolvers();
+utilityProcess.fork=(file,...args)=>{
+ if(path.basename(file)!=='worker.mjs'||path.basename(path.dirname(file))!=='agent')return relay;
+ const child=fork(file,...args);
+ child.on('message',m=>{if(m.type==='ready')warmed.resolve()});
+ if(coldFallback){
+   const send=child.postMessage.bind(child);
+   child.postMessage=m=>{if(m.type!=='warm')send(m)}
+ }
+ return child
+};
 fs.mkdirSync('.work',{recursive:true});
 const dir=fs.mkdtempSync(path.resolve('.work/sim-'));
 const bench=process.argv.includes('--bench-auto'),previous=process.argv.includes('--previous');
@@ -195,7 +206,8 @@ try{
        assert.match(interim[0],/上次建议/);assert.match(interim[1],/AI 正在/);assert.equal(interim[2],3);assert.ok(interim[3].includes('1 · '))
      }
    }
-   const args=name==='search_item_knowledge'?{query:names[0],scope:'item',topK:1}:name==='validate_plan'?{comparisons:[[3,2,1],[1,-1,2]],itemKeys:names.map(n=>input.items.find(r=>r[1]===n)[0]),skillSlot:input.skillSlots[0],reason}:input;
+   const chosen=input.replacement?[names[0],names[1],'元灵防护']:names;
+   const args=name==='search_item_knowledge'?{query:names[0],scope:'item',topK:1}:name==='validate_plan'?{comparisons:input.replacement?[[1,0,0],[0,0,0]]:[[3,2,1],[1,-1,2]],itemKeys:chosen.map(n=>input.items.find(r=>r[1]===n)[0]),skillSlot:input.skillSlots[0],reason}:input;
    if(!bench&&requests===2){
      const hit=JSON.parse(messages.at(-1).content).data.hits[0];
      assert.equal(hit.name,names[0]);args.citations=[hit.evidenceId]
@@ -215,8 +227,29 @@ try{
    snap({connection:99,players});
    relay.stdout.write('utc broadcast_self_update '+JSON.stringify({id,connection:99,tick:raw.tick-1})+'\n')
  };
+ // In normal play, the subscription arrives before a valid first snapshot.
+ if(process.argv.includes('--prewarm')){
+   snap({connection:99,players,paused:true});
+   await cmd('settings',{auto:true});
+   relay.stdout.write('utc broadcast_subscribing '+JSON.stringify({id,connection:99})+'\n');
+   await Promise.race([warmed.promise,sleep(12000).then(()=>{throw Error('worker did not warm')})]);
+   assert.equal(requests,0);
+   snap({connection:99,players});
+ }
  const enabledAt=Date.now();
  await cmd('settings',{auto:true});
+ if(coldFallback){
+   assert.ok(bench);
+   for(let i=0;i<65&&!(await view()).decisions.build;i++)await sleep(100);
+   const state=await view(),trace=await cmd('trace');
+   assert.ok(state.decisions.build&&state.decisions.skill&&hud.isVisible(),JSON.stringify(state.agent));
+   assert.ok(trace.find(e=>e.event==='run.started').fallback);
+   assert.equal(requests,2);
+   assert.equal(state.agent.engine,'legacy');
+   assert.equal(trace.filter(e=>e.event==='decision.published').length,1);
+   console.log('PASS cold fallback published once with equipment and skill');
+   app.quit();return
+ }
  if(bench){
    const rows=[];
    for(let i=0;i<=12;i++){
@@ -352,6 +385,45 @@ try{
  assert.equal(plans[0].strategy.hero,'优先团队控制');
  assert.equal(plans[0].strategy.general,'优先利用已有组件');
  assert.deepEqual(plans[1].battle.previous.items,names);
+ if(process.argv.includes('--feedback')){
+   const click=async (index,vote,visible=true)=>{
+     const selector='article:nth-of-type('+index+') button[data-vote="'+vote+'"]';
+     const point=await hud.webContents.executeJavaScript(`(()=>{
+       const b=document.querySelector('${selector}'),r=b.getBoundingClientRect();
+       return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),width:innerWidth,height:innerHeight,disabled:b.disabled}
+     })()`);
+     assert.ok(!point.disabled);
+     send({type:'cursor',visible,...point,at:Date.now()});await sleep(28);
+     await hud.webContents.executeJavaScript(`document.querySelector('${selector}').click()`);
+     send({type:'cursor',visible:false});await sleep(80)
+   };
+   assert.equal(await hud.webContents.executeJavaScript("document.querySelectorAll('article button').length"),6);
+   await click(1,1,false);
+   assert.equal((await view()).learning.votes,0);
+   await click(1,1);
+   assert.equal((await view()).learning.votes,1);
+   assert.equal(requests,3);
+   assert.equal(await hud.webContents.executeJavaScript('document.querySelectorAll(\'article button[aria-pressed="true"]\').length'),1);
+   await click(3,-1);
+   assert.doesNotMatch(await hud.webContents.executeJavaScript('document.body.innerText'),/武器防护/);
+   await published(4);
+   const state=await view(),plan=plans.at(-1);
+   assert.equal(state.learning.votes,2);
+   assert.deepEqual(state.decisions.build.routes.map(r=>r.steps[0]),[2356412290,3077079169,112198670]);
+   assert.equal(plan.replacement.add,1);
+   assert.equal(plan.preferences,null);
+   assert.ok(!plan.items.some(r=>r[1]==='武器防护'));
+   assert.deepEqual(state.decisions.build.weights,[37,32,31]);
+   assert.ok((await cmd('trace')).some(e=>e.event==='plan.adapted'&&e.retained===2&&e.additions===1));
+   assert.ok(!hud.isFocused());
+   relay.stdout.write('utc broadcast_drain '+JSON.stringify({id})+'\n');
+   relay.stdout.write('utc saved '+JSON.stringify({matchId:id})+'\n');
+   await sleep(200);
+   assert.equal((await view()).learning.pending,0);
+   assert.equal((await view()).learning.matches,1);
+   console.log('PASS visible cursor only, six buttons, no focus, one replacement, new weights, persisted votes and settled match');
+   app.quit();return
+ }
  const retained=async pattern=>{
    const state=await hud.webContents.executeJavaScript(`({
      heading:document.querySelector('header b').textContent,

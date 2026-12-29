@@ -193,7 +193,7 @@ wheels = [
 
 [[package]]
 name = "deadlock-planner"
-version = "3.0.0a0"
+version = "3.0.0a1"
 source = { virtual = "." }
 dependencies = [
     { name = "httpx" },

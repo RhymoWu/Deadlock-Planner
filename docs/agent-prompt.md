@@ -1,4 +1,6 @@
-# Deadlock Planner 3.0-alpha.0 系统提示词
+# Deadlock Planner 3.0-alpha.1 系统提示词
+
+当标准局玩家点踩时，`replacement.keep` 列出本轮必须保留的装备键，`add` 指定补选数量。模型对全部候选重新排序和比较。开启偏好摘要后，`preferences.learned` 只提供当前可选装备和技能的偏好分、置信度。偏好用于战术收益接近时的选择，不作为装备效果、胜率或购买条件的证据。具体拼接逻辑见 app/agent/runtime.mjs。
 
 ## 标准模式直播自动建议，选择阶段
 

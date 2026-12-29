@@ -27,18 +27,18 @@
       },
       "latency": {
         "n": 7,
-        "p95ms": 33.569,
-        "p95ActiveMs": 33.563
+        "p95ms": 67.871,
+        "p95ActiveMs": 67.86
       },
       "first": {
         "n": 1,
-        "p95ms": 22.978,
-        "p95ActiveMs": 22.978
+        "p95ms": 37.363,
+        "p95ActiveMs": 37.363
       },
       "warm": {
         "n": 6,
-        "p95ms": 33.569,
-        "p95ActiveMs": 33.563
+        "p95ms": 67.871,
+        "p95ActiveMs": 67.86
       },
       "usage": null
     },
@@ -66,18 +66,18 @@
       },
       "latency": {
         "n": 7,
-        "p95ms": 44.7,
-        "p95ActiveMs": 44.7
+        "p95ms": 92.946,
+        "p95ActiveMs": 92.946
       },
       "first": {
         "n": 1,
-        "p95ms": 44.7,
-        "p95ActiveMs": 44.7
+        "p95ms": 92.946,
+        "p95ActiveMs": 92.946
       },
       "warm": {
         "n": 6,
-        "p95ms": 28.041,
-        "p95ActiveMs": 28.033
+        "p95ms": 51.315,
+        "p95ActiveMs": 51.298
       },
       "usage": null
     }
@@ -100,8 +100,8 @@
       "rejected": 3,
       "versionErrors": 0,
       "misses": [],
-      "p50ms": 0.522,
-      "p95ms": 3.483
+      "p50ms": 0.873,
+      "p95ms": 3.799
     },
     {
       "mode": "vector",
@@ -116,8 +116,8 @@
         14,
         21
       ],
-      "p50ms": 0.85,
-      "p95ms": 1.173
+      "p50ms": 1.501,
+      "p95ms": 2.03
     },
     {
       "mode": "hybrid",
@@ -129,8 +129,8 @@
       "rejected": 3,
       "versionErrors": 0,
       "misses": [],
-      "p50ms": 0.572,
-      "p95ms": 0.716
+      "p50ms": 0.925,
+      "p95ms": 1.261
     }
   ],
   "retrievalPassed": true,

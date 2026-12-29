@@ -1,13 +1,14 @@
 // node m0/collector/compare-live.mjs <match ID> <connection timestamp> <verified player slot>
 import fs from 'node:fs';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import {stamp,write} from './timeline.mjs';
 import {fileURLToPath} from 'node:url';
 
 const [id,session,slot]=process.argv.slice(2).map(Number);
 assert([id,session,slot].every(x=>Number.isSafeInteger(x)&&x>0),'Expected match ID, session timestamp and local player slot');
-const base=new URL('../matches/'+id+'/',import.meta.url);
-const read=name=>fs.readFileSync(new URL(name,base),'utf8');
+const base=path.resolve(process.env.PLANNER_MATCH_DIR||fileURLToPath(new URL('../matches/',import.meta.url)),String(id));
+const read=name=>fs.readFileSync(path.join(base,name),'utf8');
 const m=JSON.parse(read('match.json'));
 const {players,coverage}=JSON.parse(read('timeline.json'));
 const me=players.find(p=>p.slot===slot);
@@ -127,4 +128,4 @@ ${table(['赛后时刻','本人净资产','装备总价','估算余额','局内�
 <h2>商店与伤害面板</h2><p>购买前后 3 秒内出现商店提示的比例为 ${result.shop}。同一提示可覆盖连续购买，不能用来确定买了哪件装备。死亡时段前后各放宽 1 秒，有伤害总额读数的死亡占 ${result.deaths}，落在这些时段的伤害读数占 ${result.damageFrames}，只核对时机。</p>
 ${table(['赛后购买时刻','装备','最近商店提示与购买的时间差'],shop.map(s=>[s.at,esc(s.name),Number.isFinite(s.delta)?seconds(s.delta):'未遇到']))}
 <p>仅使用连接文件 ${session}.jsonl。共 ${trace.length} 条，排除 ${result.preGame} 帧计时范围外的画面、${result.gaps} 条无画面记录。横线表示没有可比较的读数。</p></main></html>`;
-write(fileURLToPath(new URL('live-check.html',base)),html);
+write(path.join(base,'live-check.html'),html);

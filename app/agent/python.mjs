@@ -118,7 +118,7 @@ export class Backend {
               specs=[fix.repair];messages=fix.messages;
               emit(fix.field?'slot.repair':'reason.rewrite',{round,code,callId:call.id,...(fix.field?{field:fix.field}:{})})
             }else{
-              specs=[spec.original??spec];messages=retryPlan(base??compactLookup(input,initial,live),spec,call,code,result);
+              specs=[spec.original??spec];messages=retryPlan(base??compactLookup(input,initial,live),spec,call,code,result,live);
               if(spec.locked)emit('plan.reopened',{round,code})
             }
           }
@@ -154,7 +154,7 @@ export class Backend {
         default:fail('INVALID_TOOL')
       }
     };
-    emit('backend.started',{runtime:'python',version:'3.0-alpha.0'});
+    emit('backend.started',{runtime:'python',version:'3.0-alpha.1'});
     const payload={provider,runId:ctx.runId,task:ctx.task,ctx,messages:initial,tools:definitions(specs),cap,local,live:!!live,
       effects:Object.fromEntries(specs.map(t=>[t.name,t.effect]))};
     // A regenerated index can share a knowledge ID. Only reuse the exact snapshot.

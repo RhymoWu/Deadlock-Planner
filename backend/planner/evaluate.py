@@ -94,7 +94,7 @@ def summarize(report):
 
 
 def preview(live=False):
-    result = dict(version="3.0-alpha.0", retrieval=list(retrieval(Knowledge())))
+    result = dict(version="3.0-alpha.1", retrieval=list(retrieval(Knowledge())))
     if live:
         result["comparison"] = summarize(orjson.loads((ROOT / ".work/migration-paid.json").read_bytes()))
     # Do not pass through even a single user-supplied string, ID, prompt or tool payload.
