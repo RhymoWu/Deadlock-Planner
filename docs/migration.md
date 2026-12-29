@@ -12,7 +12,7 @@
 
 工作进程启动失败时，只允许在首次模型请求前切换执行器。自动推荐最多等待预热 950 毫秒，之后可在后台完成预热。手动和自动出装均保留 2.0 JavaScript 图与原流程。升级用户继续使用既有的设置、用量和对局目录，两个版本不应同时运行。
 
-## 验收记录
+## 3.0-alpha.0 发布时的验收记录
 
 | 项目 | 结果 |
 |---|---|
@@ -28,6 +28,10 @@
 
 本次没有连接正在进行的真人对局。网络链路在真实模型请求中验证，游戏转播使用归档和模拟事件。日常实时性还受转播延迟、资料版本与模型响应波动影响。原 2.0 架构图和测试记录保留为历史材料。
 
+## main 分支的后续修复
+
+追问恢复前复核原始局面、有效期和回答，禁止自动任务进入手动提交流程。预热的 Python 进程意外退出时会注销工作进程。只有在模型请求尚未发出且收到新一帧时，才会为后端退出安排一次重试。两个执行器的启动失败等待时间互相独立。工作进程在切换资料索引或移除统计快照后同步更新 Python 缓存。
+
 ## 开发验证
 
 在仓库根目录按 README 安装依赖后运行以下命令。涉及 Electron 的步骤需 Windows 桌面会话。
@@ -37,11 +41,11 @@ npm test
 npm run test:python
 npm run eval:python
 node scripts/verify-baseline.mjs
-npm run pack
-node scripts/agent-ui-test.mjs --pack
-node node_modules/electron/cli.js scripts/sim-game.mjs --pack --quiet-windows
-node node_modules/electron/cli.js scripts/sim-game.mjs --pack --bench-auto --quiet-windows
-node scripts/bench-python-ipc.mjs
+npm run pack:main
+node scripts/agent-ui-test.mjs --pack --main
+node node_modules/electron/cli.js scripts/sim-game.mjs --pack --main --quiet-windows
+node node_modules/electron/cli.js scripts/sim-game.mjs --pack --main --bench-auto --quiet-windows
+node scripts/bench-python-ipc.mjs --main
 ~~~
 
 历史数据仅保存在原用户本机。开发者在持有同一批历史记录、对应版本的公开目录和两份发行包时，可在并列的 v2 与 v3 目录下复现实验。源码提供 [历史回放](../scripts/verify-python-history.mjs)、[桌面对照](../scripts/bench-quality-live.mjs) 和 [显示复测](../scripts/verify-migration-hud.mjs)。带 --migration --check 的桌面对照不调用模型。改用 --migration --live --full 会实际计费，默认拒绝覆盖已有账本。

@@ -59,13 +59,15 @@ def main():
 
         try:
             pack = message.pop("pack", None)
+            market_changed = "market" in message
             market = message.pop("market", None)
+            use_seed = message.pop("useSeed", False)
             req = Request.model_validate(message)
-            if req.ctx["knowledgeId"] == seed.lib["knowledgeId"]:
+            if use_seed:
                 kb = seed
             elif pack:
                 kb = Knowledge(pack)
-            if market is not None:
+            if market_changed:
                 kb.market = market
             task = Task(req, kb, rpc)
             result = task.run(auto if req.local else build(True))

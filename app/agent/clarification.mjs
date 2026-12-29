@@ -29,3 +29,24 @@ export function applyClarification(ctx,pending,index){
   ctx.inputDigest=digest([ctx.inputDigest,pending.questionId,field,answer,ctx.noActive,ctx.question]);
   return ctx
 }
+
+// A pause must also expire in standalone replay tests, which have no Electron controller.
+export async function waitForAnswer(clarify,pending,signal){
+  if(signal?.aborted)throw Error('CANCELLED');
+  let timer,cancel;
+  try{
+    const deadline=new Promise((_,reject)=>{
+      cancel=()=>reject(Error('CANCELLED'));
+      signal?.addEventListener('abort',cancel,{once:true});
+      timer=setTimeout(()=>reject(Error('TIMEOUT')),Math.max(0,pending.expiresAt-Date.now()))
+    });
+    const index=await Promise.race([deadline,clarify(structuredClone(pending))]);
+    if(index===-1||signal?.aborted)throw Error('CANCELLED');
+    if(Date.now()>=pending.expiresAt)throw Error('TIMEOUT');
+    if(!Number.isInteger(index)||index<0||index>=pending.choices.length)throw Error('INVALID_ANSWER');
+    return index
+  }finally{
+    clearTimeout(timer);
+    signal?.removeEventListener('abort',cancel)
+  }
+}

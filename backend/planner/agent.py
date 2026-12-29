@@ -179,6 +179,7 @@ class Task:
                     check(effect in ("read", "compute"), "INVALID_BATCH")
                 if self.local and not self.live:
                     check(name != "validate_plan", "INVALID_BATCH")
+            check(name in allowed, "NOT_ALLOWED")
             effects.append(effect)
         if self.live and len(calls) > 1:
             self.emit("batch.split", count=len(calls), round=n)
@@ -326,6 +327,8 @@ class Task:
             self.emit("graph.node", node="wait", round=state["number"])
             answer = self.rpc("pause", state["pending"])
             self.fresh()
+            if answer is None:
+                return state["pending"]
             state = graph.invoke(Command(resume=answer), config, durability="exit")
         self.fresh()
         if self.local:

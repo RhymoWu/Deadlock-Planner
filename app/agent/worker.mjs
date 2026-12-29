@@ -4,7 +4,7 @@ import {readSeed} from '../knowledge/store.mjs';
 import {Backend} from './python.mjs';
 let backend;
 const port=process.parentPort;
-let reply,waiting,started=false,runId,automatic,catalog,market;
+let reply,waiting,started=false,runId,automatic,catalog,seed,market;
 const send=(type,data)=>port.postMessage({type,data,runId});
 const rpc=(type,data)=>new Promise((resolve,reject)=>{
   if(reply||waiting)throw Error('RPC_BUSY');
@@ -18,13 +18,14 @@ port.on('message',async({data:m})=>{
   if(m.type==='warm'&&!started&&!automatic){
     started=true;
     try{
+      if(!m.jsOnly)backend=new Backend();
+      seed=catalog=readSeed();
       if(m.jsOnly){
         automatic=(await import('./auto-graph.mjs')).runAutoGraph;
-        catalog=readSeed()
       }else{
-        backend=new Backend();
-        catalog=readSeed();
-        backend.seedId=catalog.lib.knowledgeId;
+        backend.seed=seed;
+        // Do not keep an apparently warm utility process after losing its idle child.
+        backend.onExit=()=>{if(automatic&&!started)process.exit(1)};
         if(!await backend.ready)throw Error('BACKEND_EXIT');
         automatic=opts=>backend.run(opts)
       }
@@ -51,14 +52,14 @@ port.on('message',async({data:m})=>{
     if(automatic){
       if(m.ctx.source!=='auto'||m.engine!=='graph')throw Error('INVALID_TASK');
       if(m.pack)catalog=m.pack;
-      if(catalog.lib.knowledgeId!==m.ctx.knowledgeId)catalog=readSeed();
+      if(catalog.lib.knowledgeId!==m.ctx.knowledgeId)catalog=seed;
       if(catalog.lib.knowledgeId!==m.ctx.knowledgeId)throw Error('STALE_STATE');
       if(!m.sameMarket)market=m.market
     }
     const pack=automatic?{...catalog,market}:{...(m.pack??readSeed()),market:m.market};
     const usePython=!m.jsOnly&&(m.engine==='graph'||['qa','update','skill','draft'].includes(m.ctx.task)&&!automatic&&m.ctx.source!=='auto');
     if(usePython&&!backend){
-      backend=new Backend();backend.seedId=readSeed().lib.knowledgeId;
+      backend=new Backend(m.pack?undefined:pack);
       if(!await backend.ready){
         // Manual compatibility fallback happens before the first model request.
         send('event',{event:'backend.unavailable',detail:{runtime:'python'}});

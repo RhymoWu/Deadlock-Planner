@@ -2,7 +2,7 @@ import '../../offline.mjs';
 import {Command, END, interrupt, MemorySaver, START, StateGraph, StateSchema} from '@langchain/langgraph';
 import {z} from 'zod';
 import {createRetriever,digest} from '../knowledge/retrieve.mjs';
-import {applyClarification} from './clarification.mjs';
+import {applyClarification,waitForAnswer} from './clarification.mjs';
 import {registry} from './contracts.mjs';
 import {limits} from './policy.mjs';
 import {abstention,assistantMessage,checkBatch,definitions,ensureFresh,executeTool,prepareMessages} from './runtime.mjs';
@@ -17,26 +17,6 @@ const State=new StateSchema({
   messages:z.array(z.unknown()),calls:z.array(z.unknown()),records:z.unknown(),
   pending:z.unknown(),answer:z.int().nullable(),terminal:z.unknown()
 });
-
-// A pause must also expire in standalone replay tests, which have no Electron controller.
-async function waitForAnswer(clarify,pending,signal){
-  let timer,cancel;
-  try{
-    const deadline=new Promise((_,reject)=>{
-      cancel=()=>reject(Error('CANCELLED'));
-      signal?.addEventListener('abort',cancel,{once:true});
-      timer=setTimeout(()=>reject(Error('TIMEOUT')),Math.max(0,pending.expiresAt-Date.now()))
-    });
-    const index=await Promise.race([deadline,clarify(structuredClone(pending))]);
-    if(index===-1||signal?.aborted)throw Error('CANCELLED');
-    if(Date.now()>=pending.expiresAt)throw Error('TIMEOUT');
-    if(!Number.isInteger(index)||index<0||index>=pending.choices.length)throw Error('INVALID_ANSWER');
-    return index
-  }finally{
-    clearTimeout(timer);
-    signal?.removeEventListener('abort',cancel)
-  }
-}
 
 function route({terminal,pending,calls}){
   if(terminal)return END;

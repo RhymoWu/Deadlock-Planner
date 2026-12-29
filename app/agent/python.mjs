@@ -7,17 +7,22 @@ import {definitions,prepareMessages,executeTool,abstention,ensureFresh} from './
 import {reasonRepair,slotRepair,retryPlan} from './repair.mjs';
 import {compactLookup} from './lookup-context.mjs';
 import {liveFacts} from './live.mjs';
-import {applyClarification} from './clarification.mjs';
+import {digest} from '../knowledge/retrieve.mjs';
+import {applyClarification,waitForAnswer} from './clarification.mjs';
 
 const fail=c=>{throw Error(c)};
 export class Backend {
-  constructor(){
+  constructor(seed){
+    this.seed=seed;
     this.ready=new Promise(resolve=>this.boot=resolve);
     const p=this.child=launch();
     const dead=()=>{
-      this.closed=true;this.boot(false);
+      if(this.closed)return;
+      clearTimeout(this.timer);this.closed=true;this.boot(false);
       this.nested?.reject(Error('BACKEND_EXIT'));
-      this.job?.reject(Error('BACKEND_EXIT'))
+      this.job?.reject(Error('BACKEND_EXIT'));
+      this.nested=this.job=null;
+      this.onExit?.()
     };
     p.on('error',dead);p.on('exit',dead);p.stdin.on('error',dead);
     this.reader=createInterface({input:p.stdout,crlfDelay:Infinity});
@@ -52,8 +57,11 @@ export class Backend {
       this.nested={resolve,reject};this.send({runId:this.job.runId,native:name,data})
     })
   }
-  async run({pack,provider,ctx,updates,gateway,emit,clarify,signal}){
+  async run({pack,provider,ctx,updates,gateway,emit=()=>{},clarify,signal}){
     if(!await this.ready||this.closed)fail('BACKEND_EXIT');
+    ensureFresh(ctx,signal);
+    if(ctx.knowledgeId!==pack.lib.knowledgeId)fail('STALE_STATE');
+    if(ctx.coach&&ctx.source!=='auto')fail('INVALID_TASK');
     if(ctx.source==='auto'&&!(ctx.task==='draft'&&ctx.mode==='draft'&&!ctx.coach||ctx.task==='recommend'&&ctx.mode==='standard'&&ctx.coach))fail('INVALID_TASK');
     if(this.job)fail('RPC_BUSY');
     const local=ctx.source==='auto',cap=limits(ctx.task,ctx.coach),all=registry(ctx.task);
@@ -72,6 +80,11 @@ export class Backend {
     const makeBox=saved=>toolbox(pack,ctx,updates,emit,live,saved,q=>native('search',q),native);
     let box=makeBox({});
     const pending=[],repeat=new Map();
+    let snapshot=ctx.task==='recommend'&&!local?digest(ctx):null;
+    function checkPausedContext(){
+      ensureFresh(ctx,signal);
+      if(pack.lib.knowledgeId!==ctx.knowledgeId||snapshot!==digest(ctx))fail('STALE_STATE')
+    }
     const handle=async(op,data)=>{
       ensureFresh(ctx,signal);
       switch(op){
@@ -111,9 +124,17 @@ export class Backend {
           }
           return {tools:definitions(specs),messages}
         }
-        case 'pause':return clarify(data);
+        case 'pause':{
+          checkPausedContext();
+          if(!clarify)return null;
+          const index=await waitForAnswer(clarify,data,signal);
+          checkPausedContext();
+          return index
+        }
         case 'apply':{
+          checkPausedContext();
           applyClarification(ctx,data.pending,data.index);
+          snapshot=digest(ctx);
           box=makeBox({...box.snapshot(),plans:[],routes:[]});
           return {question:ctx.question,noActive:ctx.noActive,inputDigest:ctx.inputDigest}
         }
@@ -136,13 +157,23 @@ export class Backend {
     emit('backend.started',{runtime:'python',version:'3.0-alpha.0'});
     const payload={provider,runId:ctx.runId,task:ctx.task,ctx,messages:initial,tools:definitions(specs),cap,local,live:!!live,
       effects:Object.fromEntries(specs.map(t=>[t.name,t.effect]))};
-    if(pack.market&&(pack.market!==this.market||pack.lib!==this.lib)){payload.market=pack.market;this.market=pack.market}
-    if(pack.lib!==this.lib){
-      if(pack.lib.knowledgeId!==this.seedId)payload.pack={lib:pack.lib,index:pack.index};
-      this.lib=pack.lib
+    // A regenerated index can share a knowledge ID. Only reuse the exact snapshot.
+    const changed=pack.lib!==this.lib||pack.index!==this.index;
+    if(changed){
+      if(pack.lib===this.seed?.lib&&pack.index===this.seed.index)payload.useSeed=true;
+      else payload.pack={lib:pack.lib,index:pack.index}
     }
+    if(changed||pack.market!==this.market)payload.market=pack.market??null;
     return new Promise((resolve,reject)=>{
-      this.job={runId:ctx.runId,handle,resolve,reject};this.send(payload)
+      this.job={runId:ctx.runId,handle,resolve,reject};
+      try{this.send(payload)}catch(e){this.job=null;reject(e)}
+    }).then(result=>{
+      this.lib=pack.lib;this.index=pack.index;this.market=pack.market;
+      return result
+    },error=>{
+      // A failed request might have switched the backend before failing.
+      this.lib=this.index=this.market=undefined;
+      throw error
     })
   }
 }

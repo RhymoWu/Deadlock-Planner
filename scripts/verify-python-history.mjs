@@ -13,8 +13,7 @@ const pack=readSeed();
 pack.market=unpack(readFileSync('app/trends.gz'));
 const reference={pack,Session,defaults,commitValidated,execute:runAutoGraph};
 const history=rebuildHistory().reverse();
-const agent=new Backend();
-agent.seedId=pack.lib.knowledgeId;
+const agent=new Backend(pack);
 let skipped=0,mismatches=0,bytes=0;
 const counts={},times=[];
 const body=({decision,...x})=>{

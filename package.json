@@ -19,6 +19,7 @@
     "test:history": "node scripts/verify-python-history.mjs",
     "mcp": "cd backend && .venv/Scripts/python.exe -m planner.mcp_server",
     "eval:python": "cd backend && .venv/Scripts/python.exe -m planner.evaluate",
+    "pack:main": "node scripts/pack.mjs --main",
     "pack": "node scripts/pack.mjs"
   },
   "devDependencies": {

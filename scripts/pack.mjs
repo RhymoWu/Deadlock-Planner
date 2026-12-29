@@ -3,7 +3,7 @@ import {gunzipSync} from 'node:zlib';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {dir,folder,version as displayVersion} from './release-path.mjs';
+import {dir,folder,mainBuild,version as displayVersion} from './release-path.mjs';
 import {bundleGraph} from './bundle-graph.mjs';
 if(process.argv.includes('--pack')||dir!=='release/'+folder)throw Error('Invalid pack arguments');
 const dst=dir+'/resources/app';
@@ -16,15 +16,17 @@ if(!process.argv.includes('--reuse-python')){
     '--copy-metadata','langgraph','--copy-metadata','langchain-core','--copy-metadata','langsmith','backend/entry.py'],{stdio:'inherit'})
 }
 if(!fs.existsSync(pythonDir+'/planner.exe'))throw Error('Missing Python agent');
-fs.cpSync(pythonDir,dst+'/backend',{recursive:true});
 const runtime='node_modules/electron/dist';
 if(process.arch!=='x64'||process.platform!=='win32')throw Error('Build on Windows x64');
 if(fs.readFileSync(runtime+'/version','utf8').trim()!==pkg.devDependencies.electron)throw Error('Unexpected Electron version');
+// A running Windows desktop locks its executable. Check this before replacing any app files.
+copy(runtime+'/electron.exe',dir+'/Deadlock Planner.exe');
 for(const entry of fs.readdirSync(runtime)){
-  if(entry==='resources')continue;
+  if(entry==='resources'||entry==='electron.exe')continue;
   if(entry==='locales')for(const name of ['zh-CN.pak','en-US.pak'])copy(runtime+'/locales/'+name,dir+'/locales/'+name);
-  else copy(runtime+'/'+entry,dir+'/'+(entry==='electron.exe'?'Deadlock Planner.exe':entry))
+  else copy(runtime+'/'+entry,dir+'/'+entry)
 }
+fs.cpSync(pythonDir,dst+'/backend',{recursive:true});
 for(const f of ['main.mjs','ui.mjs','frames.mjs','health.mjs','session.mjs','worker.mjs','preload.cjs','window.mjs','game-assets.mjs','icons.json','focus.ps1','Viewport.cs','quick.html','quick.js','overlay.js','overlay.html','overlay.css','index.html','theme.css','city.svg','paper.svg','seed.gz','trends.gz','sample.gz'])copy('app/'+f,dst+'/app/'+f);
 for(const f of ['collector.mjs','broadcast.mjs','broadcast-report.mjs','api-state.mjs','catalog.mjs','event-items.json','signals.ps1','timeline.mjs','viewer.html'])copy('m0/collector/'+f,dst+'/m0/collector/'+f);
 for(const sub of ['rules','knowledge','agent'])for(const f of fs.readdirSync('app/'+sub))if(f.endsWith('.mjs')&&!['graph.mjs','auto-graph.mjs'].includes(f))copy('app/'+sub+'/'+f,dst+'/app/'+sub+'/'+f);
@@ -41,7 +43,7 @@ copy('docs/agent-release.md',dir+'/README.txt');
 copy('docs/agent-prompt.md',dir+'/Agent-Prompt.txt');
 
 const zip='Deadlock-Planner-'+displayVersion+'-win-x64.zip';
-if(!process.argv.includes('--quick')){
+if(!mainBuild&&!process.argv.includes('--quick')){
   execFileSync('tar.exe',['-a','-cf',zip,folder],{cwd:'release'});
   const list=execFileSync('tar.exe',['-tf',zip],{cwd:'release',encoding:'utf8'});
   for(const name of ['coach-guidance','effect-claims'])

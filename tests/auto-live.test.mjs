@@ -57,7 +57,7 @@ test('temporary errors allow only one retry and only after backoff and another l
     now++;assert.ok(!a.due(s));s.snapshot.tick++;assert.ok(a.due(s));
     a.ended(code,{requested:true});now+=90000;s.snapshot.tick++;assert.ok(!a.due(s))
   }
-  for(const code of ['CANCELLED','HTTP_401','BUDGET_EXHAUSTED','INVALID_EVIDENCE','WORKER_EXIT']){
+  for(const code of ['CANCELLED','HTTP_401','BUDGET_EXHAUSTED','INVALID_EVIDENCE','WORKER_EXIT','BACKEND_EXIT']){
     a.reset();assert.ok(!a.due(s));now+=180;assert.ok(a.due(s));
     a.ended(code,{requested:true});s.snapshot.tick++;now+=90000;assert.ok(!a.due(s))
   }
@@ -145,4 +145,33 @@ test('graph metrics only include recognized steps and bounded worker timings',()
   ]).events;
   assert.ok(rows[0].workerReused);assert.equal(rows[0].workerWaitMs,undefined);
   assert.equal(rows[1].nodes,undefined);assert.equal(rows[2].nodes.length,3)
+});
+
+test('auto retry needs a newer tick and the backend must have exited before any model request',t=>{
+  const {session}=fixture(t);
+  let now=0;
+  const schedule=new AutoSchedule(()=>{},()=>now);
+  t.after(()=>schedule.reset());
+  assert.equal(schedule.due(session),false);
+  now=180;assert.equal(schedule.due(session),true);
+  schedule.ended('BACKEND_EXIT',{requested:false});
+  now+=3000;assert.equal(schedule.due(session),false);
+  session.snapshot.tick++;assert.equal(schedule.due(session),true);
+  schedule.ended('BACKEND_EXIT',{requested:false});
+  now+=3000;session.snapshot.tick++;assert.equal(schedule.due(session),false)
+});
+
+test('Python warmup backoff does not block an explicit switch to the JS graph',async t=>{
+  const workers=[],pool=new AutoWorker(()=>{const w=child();workers.push(w);return w});
+  t.after(()=>pool.stop());
+  const ready=pool.warm();
+  workers[0].answer('unavailable');
+  assert.equal(await ready,null);
+  assert.equal(await pool.warm(),null);
+  const compatibility=pool.warm(true);
+  assert.deepEqual(workers[1].sent,[{type:'warm',jsOnly:true}]);
+  workers[1].answer('ready');
+  assert.equal((await compatibility).child,workers[1]);
+  assert.equal(await pool.warm(false),null);
+  assert(workers[1].killed)
 });

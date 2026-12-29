@@ -4,6 +4,8 @@
 
 [Windows 便携版](https://github.com/RhymoWu/Deadlock-Planner/releases/tag/v3.0-alpha.0) · [3.0 架构与测试](docs/migration.md) · [DeepSeek 新旧对照](docs/v3-comparison.md) · [2.0 源码](https://github.com/RhymoWu/Deadlock-Planner/tree/v2.0-alpha.0)
 
+后续开发以本仓库的 `main` 分支为基线。已发布的便携包对应发布标签，分支上的修复可通过源码运行或本地打包使用。
+
 ## 玩一局
 
 从托盘退出旧版，下载并完整解压 [Windows x64 免安装包](https://github.com/RhymoWu/Deadlock-Planner/releases/download/v3.0-alpha.0/Deadlock-Planner-3.0-alpha.0-win-x64.zip)，启动 `Deadlock Planner.exe`。请保留同目录的文件。
@@ -45,10 +47,10 @@ npm run studio
 npm test
 npm run test:python
 npm run eval:python
-npm run pack
+npm run pack:main
 ```
 
-[启动DeadlockPlanner.cmd](启动DeadlockPlanner.cmd) 优先运行本地 3.0 便携版。打包时把 PyInstaller 的独立后端复制进 Electron 资源目录。使用发布包无需安装 Python、Node.js 或 uv。
+[启动DeadlockPlanner.cmd](启动DeadlockPlanner.cmd) 优先运行 `release/Deadlock Planner main` 中的本地构建，找不到时再使用 3.0 发布版或源码。更新主分支后重新运行 `npm run pack:main` 即可刷新本地构建，已发布 ZIP 保持不变。打包时把 PyInstaller 的独立后端复制进 Electron 资源目录。使用发布包无需安装 Python、Node.js 或 uv。
 
 [Python 评测与兼容版基线](docs/evaluation.md) · [本地 MCP](docs/mcp.md) · [原 2.0 评测记录](docs/coach-quality-live.md)
 

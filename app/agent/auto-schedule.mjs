@@ -33,7 +33,7 @@ export class AutoSchedule {
     if(code==='HTTP_429'||retryAfterMs>0)this.limitedUntil=now+Math.max(code==='HTTP_429'?30000:0,retryAfterMs);
     if(!j||j.retried)return;
     const transient=['NETWORK','TIMEOUT','HTTP_408','HTTP_429','HTTP_500','HTTP_502','HTTP_503','HTTP_504'].includes(code);
-    if(!transient&&!preempted&&!(code==='WORKER_EXIT'&&!requested))return;
+    if(!transient&&!preempted&&!(['WORKER_EXIT','BACKEND_EXIT'].includes(code)&&!requested))return;
     j.retried=true;j.sent=false;j.preempted=preempted;
     j.ready=now+(preempted?180:Math.max(3000,retryAfterMs))
   }
